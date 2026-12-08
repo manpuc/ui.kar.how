@@ -514,7 +514,17 @@ const intro = `<section class="site-section">
 </section>
 <section class="site-section">
   <h2>導入</h2>
-  <p>全部入りの CSS を 1 枚読み込むか、必要な部品だけを読み込みます。詳しい規則は <code>llms.txt</code> にあります。</p>
+  <p>全部入りの CSS を 1 枚読み込むのが基本です。JS は要りません。</p>
+  <h3>1. ファイルを用意する</h3>
+  <p><a href="./dist/karui.min.css" download>karui.min.css</a>（全部入り、gzip 約 11 KB）をダウンロードします。非圧縮版は <a href="./dist/karui.css">karui.css</a>、ソース一式は <a href="https://github.com/manpuc/ui.kar.how">GitHub リポジトリ</a> にあります。</p>
+  <h3>2. 読み込む</h3>
+  <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;</pre>
+  <h3>3. クラスを付ける</h3>
+  <p>適用したい範囲の要素に <code>kar-ui</code> クラスを付けます。通常は <code>body</code> で十分です。このクラスの中だけでスタイルが効くので、既存の CSS とは衝突しません。</p>
+  <pre>&lt;body class="kar-ui"&gt;</pre>
+  <p>ダークモードは任意です。<code>color-scheme: light dark</code> を指定した時だけ有効になります。詳しい規則は <a href="./llms.txt">llms.txt</a> にあります。</p>
+  <h3>部品ごとに読み込む場合</h3>
+  <p>必要な部品だけを使いたい時は、土台の 2 枚に部品の CSS を足します。</p>
   <pre>@import "base/tokens.css";
 @import "base/reset.css";
 @import "components/button/button.css";</pre>
