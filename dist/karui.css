@@ -966,7 +966,6 @@
     background: var(--kar-color-subtle);
     border: none;
     border-radius: var(--kar-radius-container);
-    background: var(--kar-color-bg);
     color: var(--kar-color-fg);
     max-width: min(90vw, 32rem);
     max-height: 90vh;
@@ -1285,7 +1284,7 @@
     cursor: pointer;
     padding: var(--kar-space-sm);
     font-family: var(--kar-font-ui);
-    font-size: inherit;
+    font-size: var(--kar-text-base);
     line-height: var(--kar-line-height);
     background-color: var(--kar-color-fill);
     border: none;
@@ -1320,7 +1319,7 @@
     background: var(--_bg, var(--kar-color-bg));
     box-shadow: var(--_hover, none);
     border: none;
-    border-radius: var(--kar-radius);
+    border-radius: 9999px;
     cursor: pointer;
     transition:
       background var(--kar-transition),
@@ -1331,10 +1330,12 @@
   :where(.kar-ui) input:where([type=file]:hover)::file-selector-button,
   .kar-input:where([type=file]:hover)::file-selector-button {
     --_hover: var(--kar-button-hover-shadow, none);
+    background-image: linear-gradient(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 10%, transparent));
   }
   :where(.kar-ui) input:where([type=file]:disabled)::file-selector-button,
   .kar-input:where([type=file]:disabled)::file-selector-button {
     --_hover: none;
+    background-image: none;
     cursor: not-allowed;
   }
   .kar-input--solid:where([type=file])::file-selector-button {
@@ -1575,7 +1576,7 @@
       background: var(--kar-color-fill);
       color: var(--kar-color-fg);
       font-family: var(--kar-font-mono);
-      font-size: 1.25em;
+      font-size: var(--kar-text-lg);
       text-align: center;
       caret-color: var(--kar-color-fg);
       transition: box-shadow var(--kar-transition), background var(--kar-transition);
@@ -1967,8 +1968,8 @@
     width: var(--kar-space-4);
     height: var(--kar-space-4);
     box-sizing: border-box;
-    background: var(--kar-color-bg);
-    border: calc(var(--kar-space-px) * 3) solid var(--kar-color-fg);
+    background: var(--kar-color-fg);
+    border: none;
     border-radius: 50%;
     box-shadow: none;
     cursor: pointer;
@@ -1980,8 +1981,8 @@
     width: var(--kar-space-4);
     height: var(--kar-space-4);
     box-sizing: border-box;
-    background: var(--kar-color-bg);
-    border: calc(var(--kar-space-px) * 3) solid var(--kar-color-fg);
+    background: var(--kar-color-fg);
+    border: none;
     border-radius: 50%;
     cursor: pointer;
     transition: background var(--kar-transition);
@@ -1996,12 +1997,10 @@
       forced-color-adjust: none;
       background: CanvasText;
       &::-webkit-slider-thumb {
-        background: Canvas;
-        border-color: CanvasText;
+        background: CanvasText;
       }
       &::-moz-range-thumb {
-        background: Canvas;
-        border-color: CanvasText;
+        background: CanvasText;
       }
     }
   }
@@ -2528,7 +2527,7 @@
     padding: 0.25em 0.5em;
     font-size: var(--kar-text-sm);
     line-height: 1;
-    background: var(--kar-color-subtle);
+    background: var(--kar-color-fill);
     border: none;
     border-radius: var(--kar-radius);
     color: var(--kar-tone, var(--kar-color-fg));

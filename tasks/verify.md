@@ -83,3 +83,10 @@
 - サイズ: 全部入り min 69.4KB / gzip 11.3KB（core のみは 8.8KB）。dist/karui.css と dist/karui.min.css を生成
 - サイト: scripts/build-site.mjs で site/ に生成（トップ / テーマ実験場 / 要素一覧 / 部品37ページ）。全ページ表示エラーなし、テーマ実験場はスライダーで角丸が追随することを実測
 - 公開（ドメイン、デプロイ、npm）は未実施で別途判断
+
+## 追記 2026-12-08 夜: 監査・修正・公開
+- Antigravity 監査（SPEC 10条項）で実在のずれ6件を確認。詳細は tasks/audit-2026-12-08.md
+- 修正は Antigravity の Draft PR #1（6ファイル +18/-18）、Muse が差分を全件レビューして可判定、2026-12-08 22:21 に main へマージ（9bc9a45）
+- dist 再ビルド（karui.min.css 69,393B）、サイト再生成、verify 全パス、deploy/ 更新して Vercel へ再デプロイ（karui-bgv9e84f7）。本番で dialog/tag の修正反映を確認
+- kar.how は Cloudflare で購入（$20.20/年）。Cloudflare に CNAME ui → a64e7e995eb56a4c.vercel-dns-017.com（DNS only）を追加済み。Vercel 側ドメイン verified だが、HTTPS 証明書は 22:22 時点で未発行（ブラウザ警告・接続不可を確認）。発行待ち
+- Vercel プロジェクト karui と GitHub manpuc/ui.kar.how の Git 接続は未完（link: None）。ダッシュボード接続はサインインコード待ちで保留中
