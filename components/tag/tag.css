@@ -8,7 +8,7 @@
     padding: 0.25em 0.5em;
     font-size: var(--kar-text-sm);
     line-height: 1;
-    background: var(--kar-color-subtle);
+    background: var(--kar-color-fill);
     border: none;
     border-radius: var(--kar-radius);
     color: var(--kar-tone, var(--kar-color-fg));

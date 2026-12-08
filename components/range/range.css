@@ -38,8 +38,8 @@
     width: var(--kar-space-4);
     height: var(--kar-space-4);
     box-sizing: border-box;
-    background: var(--kar-color-bg);
-    border: calc(var(--kar-space-px) * 3) solid var(--kar-color-fg);
+    background: var(--kar-color-fg);
+    border: none;
     border-radius: 50%;
     box-shadow: none;
     cursor: pointer;
@@ -54,8 +54,8 @@
     width: var(--kar-space-4);
     height: var(--kar-space-4);
     box-sizing: border-box;
-    background: var(--kar-color-bg);
-    border: calc(var(--kar-space-px) * 3) solid var(--kar-color-fg);
+    background: var(--kar-color-fg);
+    border: none;
     border-radius: 50%;
     cursor: pointer;
     transition: background var(--kar-transition);
@@ -75,13 +75,11 @@
       background: CanvasText;
 
       &::-webkit-slider-thumb {
-        background: Canvas;
-        border-color: CanvasText;
+        background: CanvasText;
       }
 
       &::-moz-range-thumb {
-        background: Canvas;
-        border-color: CanvasText;
+        background: CanvasText;
       }
     }
   }
