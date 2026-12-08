@@ -39,7 +39,7 @@
       background: var(--kar-color-fill);
       color: var(--kar-color-fg);
       font-family: var(--kar-font-mono);
-      font-size: 1.25em;
+      font-size: var(--kar-text-lg);
       text-align: center;
       caret-color: var(--kar-color-fg);
       transition: box-shadow var(--kar-transition), background var(--kar-transition);
