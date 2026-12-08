@@ -1,0 +1,126 @@
+@layer kar-ui.components {
+  /* Dropdown (Native Select) */
+
+  :where(.kar-ui) select,
+  .kar-dropdown {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    padding: var(--kar-space-sm);
+    padding-inline-end: calc(var(--kar-space-sm) + 1.2em);
+    font-family: var(--kar-font-ui);
+    /* 1rem floor, as with every field (iOS zoom). */
+    font-size: var(--kar-text-base);
+    line-height: var(--kar-line-height);
+    color: var(--kar-color-fg);
+    background-color: var(--kar-color-fill);
+    /* A single symmetrical down-pointing triangle, so it reads the same at
+       either edge */
+    background-image: conic-gradient(from -45deg at 50% 100%, var(--kar-color-fg) 90deg, transparent 0);
+    background-size: 0.6rem 0.3rem;
+    background-position: var(--_side) var(--kar-space-sm) center;
+    background-repeat: no-repeat;
+
+    /* The arrow sits at the end edge; flip it in RTL */
+    --_side: right;
+
+    &:dir(rtl) {
+      --_side: left;
+    }
+    border: none;
+    border-radius: var(--kar-radius);
+    cursor: pointer;
+    transition: box-shadow var(--kar-transition);
+  }
+
+  /* Option group labels: bold like the browser's, without its italic */
+
+  :where(.kar-ui) optgroup {
+    font-style: normal;
+  }
+
+  :where(.kar-ui) select:where(:is([aria-invalid="true"], :user-invalid)),
+  .kar-dropdown:is([aria-invalid="true"], :user-invalid) {
+    box-shadow: inset 0 0 0 2px var(--kar-color-danger);
+  }
+
+  :where(.kar-ui) select:where(:focus),
+  .kar-dropdown:focus {
+    box-shadow: inset 0 0 0 2px var(--kar-color-focus);
+  }
+
+  :where(.kar-ui) select:where(:focus-visible),
+  .kar-dropdown:focus-visible {
+    outline-offset: 0;
+  }
+
+  :where(.kar-ui) select:where(:disabled),
+  .kar-dropdown:disabled {
+    opacity: var(--kar-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Variants */
+
+  :where(.kar-ui) select.kar-dropdown--borderless,
+  .kar-dropdown.kar-dropdown--borderless {
+    background-color: transparent;
+  }
+
+  :where(.kar-ui) select.kar-dropdown--borderless:where(:hover),
+  .kar-dropdown.kar-dropdown--borderless:hover {
+    background-color: var(--kar-color-fill);
+  }
+
+  :where(.kar-ui) select.kar-dropdown--borderless:where(:focus),
+  .kar-dropdown.kar-dropdown--borderless:focus {
+    box-shadow: inset 0 0 0 2px var(--kar-color-focus);
+  }
+
+  /* Sizes */
+
+  :where(.kar-ui) select.kar-dropdown--sm,
+  .kar-dropdown.kar-dropdown--sm {
+    padding: var(--kar-space-xs) var(--kar-space-sm);
+    padding-inline-end: calc(var(--kar-space-sm) + 1.5em);
+    /* Padding only: a select never drops below 1rem (iOS zoom rule). */
+    background-position: var(--_side) var(--kar-space-sm) center;
+  }
+
+  :where(.kar-ui) select.kar-dropdown--lg,
+  .kar-dropdown.kar-dropdown--lg {
+    padding: var(--kar-space-md) var(--kar-space-md);
+    padding-inline-end: calc(var(--kar-space-md) + 1.2em);
+    background-position: var(--_side) var(--kar-space-md) center;
+  }
+
+  /* Inline variant (auto-width) */
+
+  :where(.kar-ui) select.kar-dropdown--inline,
+  .kar-dropdown.kar-dropdown--inline {
+    display: inline-block;
+    width: auto;
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    :where(.kar-ui) select,
+    .kar-dropdown {
+      forced-color-adjust: none;
+      color: CanvasText;
+      background-color: Canvas;
+      background-image: conic-gradient(from -45deg at 50% 100%, CanvasText 90deg, transparent 0);
+      border-color: CanvasText;
+    }
+  }
+
+  /* Multi-selects and list boxes show as an open list, so they get no
+     dropdown arrow. Last in the file so it also wins in forced colours. */
+  :where(.kar-ui) select:where([multiple], [size]:not([size="1"])),
+  .kar-dropdown:is([multiple], [size]:not([size="1"])) {
+    background-image: none;
+    padding-inline-end: var(--kar-space-sm);
+  }
+}

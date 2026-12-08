@@ -1,0 +1,193 @@
+# KarUI
+
+> A minimal, themeable CSS component library — personal fork of modest-ui v2.1.1 (MIT).
+> Changes from upstream: silver-ratio type scale, concentric radii, a 1rem floor for form controls, borderless surfaces, and round controls.
+
+IMPORTANT: The npm package of the upstream is "mdst-ui", NOT "modest-ui".
+This fork is not published; use the local files (index.css imports everything,
+dist/karui.min.css is the bundled build). Full set: gzip ~11 KB.
+
+- Based on: modest-ui 2.1.1 (https://modest-ui.com, GitHub: thisismodest/modest-ui)
+- License: MIT (see LICENSE)
+
+## Installation
+
+  <link rel="stylesheet" href="index.css">
+
+  Or cherry-pick (tokens first):
+
+  @import "base/tokens.css";
+  @import "components/button/button.css";
+
+This library is CSS only. JavaScript shown anywhere is example code for
+behaviour you own (switching tabs, showing a toast, revealing a password).
+
+## Rules for writing markup
+
+1. Put `class="kar-ui"` on `<body>` (or a wrapper) and write semantic HTML.
+   Bare elements inside it are styled with no classes.
+2. Add a modifier class only for a variant: `<button class="kar-button--solid">`.
+   Modifiers work on bare elements without the base class.
+3. Use the base class (`.kar-button`, `.kar-input`) outside `.kar-ui`, or for
+   components that have no native element (card, tag, toast…).
+4. Drive runtime state with data attributes (`data-state="active"`, `"visible"`,
+   `"completed"`), and ARIA where it exists (`aria-pressed`, `aria-invalid`,
+   `aria-selected`, `aria-disabled`). Never use data attributes for colour or size.
+5. Theme with `--kar-*` tokens. Don't restyle components to change colours.
+6. Put your own layout CSS outside any cascade layer; it always wins.
+7. Every `<input>` takes the same class, `.kar-input`, and is styled by its
+   `type`. A checkbox with `role="switch"` is drawn as a toggle. Labels need no
+   class. Only password has a wrapper (`.kar-password-input`).
+
+## Type scale — silver ratio (CHANGED from upstream)
+
+Font sizes follow the silver ratio 1 : sqrt(2) (~1.414) from a 1rem base.
+Every two steps exactly double. Never add an off-scale size (no 12px, no 14px).
+
+| Token            | Value    | Use |
+| ---------------- | -------- | --- |
+| --kar-text-xs   | 0.5rem   | Decorative only. Never for readable text. |
+| --kar-text-sm   | 0.707rem | Captions, labels, table headers. The readable floor. |
+| --kar-text-base | 1rem     | Body, inputs, buttons. |
+| --kar-text-lg   | 1.414rem | h3, card headings. |
+| --kar-text-xl   | 2rem     | h2. |
+| --kar-text-2xl  | 2.828rem | h1. |
+| --kar-text-3xl  | 4rem     | Hero display only. |
+
+Headings: h1 = 2xl, h2 = xl, h3 = lg, h4 = base, h5 = base, h6 = sm.
+Line height tightens as size grows: base 1.5, lg 1.3, xl 1.2, 2xl and up 1.1.
+
+Form controls (input, textarea, select) never go below 1rem — iOS Safari
+zooms into fields under 16px on focus. A size modifier on a field may shrink
+its padding, never its font size. Never disable zoom via the viewport
+(maximum-scale / user-scalable=no); that takes pinch zoom from the user.
+
+## Surfaces and spacing (the borderless system)
+
+Background colour is a step scale: the foreground mixed into the
+background at 0 / 4 / 8 / 12 percent. Neighbouring surfaces always differ
+by exactly one step; never put the same step against itself, and never
+nest past step 3 — separate with space instead.
+
+- Step 0 (--kar-color-bg): the page.
+- Step 1 (--kar-color-subtle, 4%): grouping surfaces — card-like groups,
+  banner, details, pre, striped table rows.
+- Step 2 (--kar-color-fill, 8%): operable surfaces — fields, buttons,
+  tags, switch tracks.
+- Step 3 (--kar-color-fill-strong, 12%): emphasis — hover, highlights
+  inside a surface.
+- Floating elements: a modal dialog separates by its backdrop and a step-1
+  surface; a popover takes the strongest step (step 3). Never a shadow.
+
+Spacing is defined by role, and the order never breaks (proximity):
+inner gap < group gap < section gap.
+
+- --kar-gap-related (8px): between related items (label and field).
+- --kar-gap-group (16px): between groups.
+- --kar-gap-section (32px): between sections.
+Component padding stays on the --kar-space-* scale; a flat, cardless
+layout is built from the three gap roles plus the surface steps.
+
+## Radii — concentric (CHANGED from upstream)
+
+A container's radius = the inner element's radius + the padding between
+them, so nested corners share one centre.
+
+- --kar-radius-inner: 0.5rem — standalone elements (buttons, fields).
+- --kar-radius: var(--kar-radius-inner) — the default element radius.
+- --kar-radius-container: calc(var(--kar-radius-inner) + var(--kar-space-md)) —
+  containers padded by --kar-space-md (card, dialog, fieldset, details,
+  popover, banner). Containers with other paddings derive their own with
+  the same calc (card--sm, popover--sm/--lg, toast).
+- Never write a fixed border-radius. Exceptions: 0 (square by design,
+  e.g. checkbox), 9999px (pill: badge, .kar-tag--pill), 50% (circle: radio).
+
+## Naming
+
+BEM with the `kar-` prefix:
+
+- Block: `.kar-card`
+- Element: `.kar-card__header`, `.kar-dialog__body`
+- Modifier: `.kar-card--sm`, `.kar-card__header--borderless`
+
+Status colour is one class for every component, not a modifier:
+`.kar-danger`, `.kar-success`, `.kar-warning`, `.kar-info`.
+
+Shared modifier vocabulary:
+
+- Fill and edge: `--solid`, `--subtle`, `--borderless`
+- Size: `--sm`, `--lg`
+- Direction: `--start`, `--end` (never left/right)
+
+## Classless elements
+
+Styled automatically inside `.kar-ui`: button, input (every type), textarea,
+select, form, fieldset, legend, label, details, dialog, [popover], table,
+progress, meter, code, pre, h1–h6, p, a, strong, em, small, mark, kbd,
+blockquote, hr, ul, ol, li, dl, figure, and media elements.
+
+## Borders — mostly none (CHANGED from upstream)
+
+Separation is by surface and space, not lines. Default components draw no
+border: grouping is a fill step (--kar-color-subtle 4%, --kar-color-fill
+8% for fields and controls) plus whitespace. Avoid cards in real screens —
+lay out flat sections (heading + space) and reach for a surface only when a
+group truly needs one; .kar-card remains, as a fill-only panel.
+Lines that remain, by design: the table header's one faint rule (fill
+colour), focus and error rings on fields (inset 2px), the tone accent edge
+on banner/toast when a status class is set, and opt-in bordered variants
+(.kar-table--bordered, banner border modifiers). Shadows are never used:
+the --kar-shadow tokens are pinned to none. Hover is a tint, never a ring.
+Controls are round: switch = pill track with a round thumb, checkbox =
+circle with a round dot when checked, radio and range thumb = circles.
+Buttons are pills too — shape carries the role: pill means pressable,
+the concentric radius means a field or container. Sizes: switch 48x26px,
+checkbox and radio 18px.
+
+## Class-only components (V2: the full set)
+
+avatar, badge, banner, breadcrumbs, card, color-picker, drawer, dropdown,
+otp-input, skeleton, spinner, stepper, table, tabs, tag, toast, toolbar,
+tooltip, utilities. (Plus form-control wrappers: password-input,
+date-input.)
+
+Notes that differ from upstream:
+
+- `select` is styled by the dropdown component: fill surface, no border,
+  inset ring on focus, conic chevron. Its --sm variant tightens padding
+  only — font size never drops below 1rem.
+- Tabs are pills: the active tab is a solid disc; --pills is a segmented
+  track (step-1 container, step-0 active disc); --vertical marks the
+  active tab with a step-2 fill.
+- OTP boxes are fill surfaces; focus is an inset ring, a filled box steps
+  up to fill-strong.
+- Drawer, tooltip, stepper, toolbar separators: no lines; the drawer is
+  separated by its backdrop, the tooltip is an inverted solid, stepper
+  indicators are fill discs joined by a fill-coloured line.
+- A component site lives in site/ (build: node scripts/build-site.mjs).
+
+## Behaviour to know
+
+- Cascade layer: everything is in `@layer kar-ui`. Any CSS outside a layer
+  beats it. To order against other layers: `@layer reset, kar-ui, utilities;`
+- Flow spacing: children of plain containers inside `.kar-ui` are spaced by
+  `--kar-flow-space` (1em).
+- Dark mode is opt-in: `:root { color-scheme: light dark; }` follows the
+  system. Without it pages stay light.
+- Form errors: a `<small>` straight after an invalid field turns the error colour.
+- Motion: dialogs, popovers, details, and banners appear instantly. Only
+  toasts fade. Transitions are 50 / 100 / 200ms.
+- Focus: one keyboard ring for everything.
+- Right-to-left: components use logical properties and mirror in `dir="rtl"`.
+- The reset only applies inside `.kar-ui`.
+
+## Design tokens (unchanged from upstream unless noted)
+
+Colors: --kar-color-fg #000, --kar-color-bg #fff, --kar-color-fill (fg 8% mixed into bg; field/control surface), --kar-color-border #000 (only the remaining lines above),
+--kar-color-muted #666, --kar-color-subtle (fg 4% mixed into bg),
+--kar-color-danger #dc2626, --kar-color-warning #9d6e00,
+--kar-color-success #15803d.
+Fonts: --kar-font-sans system-ui stack, --kar-font-mono ui-monospace stack.
+Spacing: --kar-space-1 0.25rem … --kar-space-8 2rem (0.25rem steps);
+aliases xs/sm/md/lg/xl. Border width: 0.0625em (~1px).
+Shadows, backdrop, z-overlay, disabled opacity: as upstream.

@@ -1,0 +1,50 @@
+@layer kar-ui.components {
+  /* Tooltip (Popover-based) */
+
+  .kar-tooltip {
+    padding: var(--kar-space-xs) var(--kar-space-sm);
+    border: none;
+    border-radius: var(--kar-radius);
+    background: var(--kar-color-fg);
+    color: var(--kar-color-bg);
+    font-size: var(--kar-text-sm);
+    box-shadow: var(--kar-shadow-sm);
+    max-width: 16rem;
+    text-align: center;
+
+    /* Centered fallback: browsers without CSS anchor positioning keep the
+       popover centered on screen rather than pinned to a corner. The @supports
+       block below pins it to the trigger where anchor positioning is available. */
+    margin: auto;
+
+    /* Anchor positioning links the tooltip to its invoking trigger.
+       Baseline Chrome 129 / Firefox 147 / Safari 26; older browsers keep the
+       centered fallback above. */
+    @supports (position-area: bottom) {
+      position-area: bottom;
+      margin: 0;
+      margin-top: var(--kar-space-xs);
+
+      /* Position modifiers (default is bottom) */
+
+      &.kar-tooltip--top {
+        position-area: top;
+        margin: 0;
+        margin-bottom: var(--kar-space-xs);
+      }
+
+      /* Start and end follow the text direction (left and right in LTR) */
+      &.kar-tooltip--start {
+        position-area: inline-start;
+        margin: 0;
+        margin-inline-end: var(--kar-space-xs);
+      }
+
+      &.kar-tooltip--end {
+        position-area: inline-end;
+        margin: 0;
+        margin-inline-start: var(--kar-space-xs);
+      }
+    }
+  }
+}

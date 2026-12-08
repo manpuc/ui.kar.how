@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toolbar</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="../button/button.css" />
+    <link rel="stylesheet" href="../input/input.css" />
+    <link rel="stylesheet" href="../dropdown/dropdown.css" />
+    <link rel="stylesheet" href="../details/details.css" />
+    <link rel="stylesheet" href="toolbar.css" />
+    <style>
+      .preview-editor {
+        min-height: 6rem;
+        margin-top: var(--kar-space-sm);
+        padding: var(--kar-space-md);
+        border: var(--kar-border-width) solid var(--kar-color-border);
+        font-size: var(--kar-text-sm);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Structure</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-toolbar</span>
+            </td>
+            <td>Wrapping row of controls. Form controls inside size to their content</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar</span>__group</span>
+            </td>
+            <td>Keeps related controls together with a tighter gap</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar</span>__spacer</span>
+            </td>
+            <td>Empty element that pushes everything after it to the far end</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar</span>__separator</span>
+            </td>
+            <td>Vertical rule between groups. Use on <code class="kar-code">&lt;hr&gt;</code> or an element with <code class="kar-code">role="separator"</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Modifiers &amp; States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class / Attribute</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar__group</span>--attached</span>
+            </td>
+            <td>
+              <div class="kar-toolbar">
+                <div class="kar-toolbar__group kar-toolbar__group--attached">
+                  <button type="button" class="kar-button kar-button--sm">Day</button>
+                  <button type="button" class="kar-button kar-button--sm">Week</button>
+                  <button type="button" class="kar-button kar-button--sm">Month</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">aria-pressed="true"</span>
+            </td>
+            <td>
+              <div class="kar-toolbar">
+                <div class="kar-toolbar__group kar-toolbar__group--attached">
+                  <button type="button" class="kar-button kar-button--sm" aria-pressed="true">List</button>
+                  <button type="button" class="kar-button kar-button--sm" aria-pressed="false">Grid</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar</span>--bordered</span>
+            </td>
+            <td>
+              <div class="kar-toolbar kar-toolbar--bordered">
+                <button type="button" class="kar-button kar-button--sm kar-button--borderless">Undo</button>
+                <button type="button" class="kar-button kar-button--sm kar-button--borderless">Redo</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Table Toolbar</div>
+      <div class="kar-toolbar">
+        <input type="search" class="kar-input" placeholder="Search customers…" aria-label="Search customers" />
+        <select class="kar-dropdown" aria-label="Status">
+          <option>All statuses</option>
+          <option>Active</option>
+          <option>Churned</option>
+        </select>
+        <div class="kar-toolbar__spacer"></div>
+        <div class="kar-toolbar__group">
+          <button type="button" class="kar-button">Export</button>
+          <button type="button" class="kar-button kar-button--solid">Add customer</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--kar-space-xl); padding-top: var(--kar-space-lg); border-top: 2px dashed var(--kar-color-border)">
+      <div class="section-header" style="margin-bottom: 0">Interactive Demo: Formatting Toolbar</div>
+      <p style="font-size: var(--kar-text-xs); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
+        <code class="kar-code">role="toolbar"</code> tells assistive tech to expect arrow-key navigation, so the JavaScript below toggles
+        <code class="kar-code">aria-pressed</code> and adds a roving <code class="kar-code">tabindex</code>: Tab enters the toolbar once,
+        arrows move between controls. It is <strong>not</strong> part of modest-ui. If you don&rsquo;t add arrow-key handling, leave
+        <code class="kar-code">role="toolbar"</code> off and use a plain container.
+      </p>
+
+      <div class="kar-toolbar kar-toolbar--bordered" role="toolbar" aria-label="Text formatting" id="demo-toolbar">
+        <div class="kar-toolbar__group kar-toolbar__group--attached">
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-style="fontWeight:bold">
+            <strong>B</strong>
+          </button>
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-style="fontStyle:italic">
+            <em>I</em>
+          </button>
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-style="textDecoration:underline">
+            <span style="text-decoration: underline">U</span>
+          </button>
+        </div>
+        <hr class="kar-toolbar__separator" />
+        <div class="kar-toolbar__group kar-toolbar__group--attached">
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="true" data-align="left">Left</button>
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-align="center">Center</button>
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-align="right">Right</button>
+        </div>
+        <div class="kar-toolbar__spacer"></div>
+        <button type="button" class="kar-button kar-button--sm kar-button--borderless" id="demo-reset">Reset</button>
+      </div>
+
+      <div class="preview-editor" id="demo-editor">The quick brown fox jumps over the lazy dog.</div>
+
+      <details class="kar-details kar-details--borderless" style="margin-top: var(--kar-space-md)">
+        <summary>Demo source</summary>
+        <pre class="kar-pre" style="margin-top: var(--kar-space-sm)"><code>const toolbar = document.querySelector("#toolbar");
+const items = [...toolbar.querySelectorAll("button")];
+
+// Roving tabindex: only one control is in the tab order at a time
+items.forEach((item, i) =&gt; (item.tabIndex = i === 0 ? 0 : -1));
+
+toolbar.addEventListener("keydown", (event) =&gt; {
+  const keys = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" };
+  if (!(event.key in keys)) return;
+  event.preventDefault();
+
+  const current = items.indexOf(document.activeElement);
+  const step = keys[event.key];
+  const next =
+    step === "first" ? 0 :
+    step === "last" ? items.length - 1 :
+    (current + step + items.length) % items.length;
+
+  items[current].tabIndex = -1;
+  items[next].tabIndex = 0;
+  items[next].focus();
+});
+
+// Independent toggles (bold, italic, underline)
+toolbar.querySelectorAll("[data-style]").forEach((button) =&gt; {
+  button.addEventListener("click", () =&gt; {
+    const pressed = button.getAttribute("aria-pressed") === "true";
+    button.setAttribute("aria-pressed", String(!pressed));
+  });
+});
+
+// Exclusive toggles (alignment): exactly one is pressed
+const alignButtons = toolbar.querySelectorAll("[data-align]");
+alignButtons.forEach((button) =&gt; {
+  button.addEventListener("click", () =&gt; {
+    alignButtons.forEach((b) =&gt; b.setAttribute("aria-pressed", String(b === button)));
+  });
+});</code></pre>
+      </details>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Filters on the left, actions pushed to the right --&gt;
+&lt;div class="kar-toolbar"&gt;
+  &lt;input type="search" class="kar-input" placeholder="Search…" aria-label="Search" /&gt;
+  &lt;div class="kar-toolbar__spacer"&gt;&lt;/div&gt;
+  &lt;div class="kar-toolbar__group"&gt;
+    &lt;button class="kar-button"&gt;Export&lt;/button&gt;
+    &lt;button class="kar-button kar-button--solid"&gt;Add&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Attached toggle group with a separator --&gt;
+&lt;div class="kar-toolbar kar-toolbar--bordered" role="toolbar" aria-label="Formatting"&gt;
+  &lt;div class="kar-toolbar__group kar-toolbar__group--attached"&gt;
+    &lt;button class="kar-button kar-button--sm" aria-pressed="true"&gt;B&lt;/button&gt;
+    &lt;button class="kar-button kar-button--sm" aria-pressed="false"&gt;I&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;hr class="kar-toolbar__separator" /&gt;
+  &lt;button class="kar-button kar-button--sm kar-button--borderless"&gt;Undo&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <script>
+      // Interactive demo — NOT part of modest-ui
+      const demoToolbar = document.querySelector("#demo-toolbar");
+      const demoEditor = document.querySelector("#demo-editor");
+      const demoItems = [...demoToolbar.querySelectorAll("button")];
+
+      demoItems.forEach((item, i) => {
+
+        item.tabIndex = i === 0 ? 0 : -1;
+
+      });
+
+      demoToolbar.addEventListener("keydown", (event) => {
+        const keys = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+
+        const current = demoItems.indexOf(document.activeElement);
+        const step = keys[event.key];
+        const next = step === "first" ? 0 : step === "last" ? demoItems.length - 1 : (current + step + demoItems.length) % demoItems.length;
+
+        demoItems[current].tabIndex = -1;
+        demoItems[next].tabIndex = 0;
+        demoItems[next].focus();
+      });
+
+      // Roving focus should follow clicks too
+      demoItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          demoItems.forEach((other) => {
+            other.tabIndex = other === item ? 0 : -1;
+          });
+        });
+      });
+
+      function renderEditor() {
+        demoEditor.removeAttribute("style");
+        demoToolbar.querySelectorAll('[data-style][aria-pressed="true"]').forEach((button) => {
+          const [prop, value] = button.dataset.style.split(":");
+          demoEditor.style[prop] = value;
+        });
+        const align = demoToolbar.querySelector('[data-align][aria-pressed="true"]');
+        demoEditor.style.textAlign = align ? align.dataset.align : "";
+      }
+
+      demoToolbar.querySelectorAll("[data-style]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const pressed = button.getAttribute("aria-pressed") === "true";
+          button.setAttribute("aria-pressed", String(!pressed));
+          renderEditor();
+        });
+      });
+
+      const demoAlign = demoToolbar.querySelectorAll("[data-align]");
+      demoAlign.forEach((button) => {
+        button.addEventListener("click", () => {
+          demoAlign.forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === button));
+          });
+          renderEditor();
+        });
+      });
+
+      document.querySelector("#demo-reset").addEventListener("click", () => {
+        demoToolbar.querySelectorAll("[data-style]").forEach((b) => {
+          b.setAttribute("aria-pressed", "false");
+        });
+        demoAlign.forEach((b, i) => {
+          b.setAttribute("aria-pressed", String(i === 0));
+        });
+        renderEditor();
+      });
+    </script>
+  </body>
+</html>

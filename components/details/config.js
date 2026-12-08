@@ -1,0 +1,7 @@
+export default {
+  title: "Details",
+  className: ".kar-details",
+  keywords: ["accordion", "disclosure", "collapse", "expand"],
+  description:
+    "Expandable details/accordion component with section variants.",
+};

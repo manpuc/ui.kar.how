@@ -1,0 +1,89 @@
+@layer kar-ui.components {
+  /* Progress Bar */
+
+  :where(.kar-ui) progress,
+  .kar-progress {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: var(--kar-space-sm);
+    border: none;
+    border-radius: var(--kar-radius);
+    overflow: hidden;
+    background: var(--kar-color-subtle);
+    /* Tone (.kar-danger and friends, or your own --kar-tone) colours the
+       fill. --kar-tone doesn't inherit, so it's copied into --_tone for the
+       fill pseudo-elements. */
+    --_tone: var(--kar-tone);
+    color: var(--_tone, var(--kar-color-fg));
+
+    /* Webkit (Chrome, Safari, Edge) - bar background */
+
+    &::-webkit-progress-bar {
+      background: var(--kar-color-subtle);
+      border-radius: var(--kar-radius);
+    }
+
+    /* Webkit - value fill */
+
+    &::-webkit-progress-value {
+      background: var(--_tone, var(--kar-color-fg));
+      border-radius: var(--kar-radius);
+      transition: width var(--kar-transition);
+    }
+
+    /* Firefox - value fill */
+
+    &::-moz-progress-bar {
+      background: var(--_tone, var(--kar-color-fg));
+      border-radius: var(--kar-radius);
+    }
+
+    /* Size: Small */
+
+    &.kar-progress--sm {
+      height: var(--kar-space-xs);
+    }
+
+    /* Size: Large */
+
+    &.kar-progress--lg {
+      height: var(--kar-space-md);
+    }
+  }
+
+  /* Deprecated: remove in 3.0. Use .kar-danger or .kar-success. */
+
+  .kar-progress--danger {
+    --kar-tone: var(--kar-color-danger);
+  }
+
+  .kar-progress--success {
+    --kar-tone: var(--kar-color-success);
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    :where(.kar-ui) progress,
+    .kar-progress,
+    .kar-progress[class*="--"] {
+      forced-color-adjust: none;
+      background: Canvas;
+      outline: 1px solid CanvasText;
+
+      &::-webkit-progress-bar {
+        background: Canvas;
+      }
+
+      &::-webkit-progress-value {
+        background: Highlight;
+      }
+
+      &::-moz-progress-bar {
+        background: Highlight;
+      }
+    }
+  }
+}

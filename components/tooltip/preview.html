@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tooltip</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="../button/button.css" />
+    <link rel="stylesheet" href="tooltip.css" />
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Positions</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-tooltip</span>
+            </td>
+            <td>
+              <button type="button" id="btn-bottom" class="kar-button" popovertarget="tip-bottom">Bottom (default)</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tooltip</span>--top</span>
+            </td>
+            <td>
+              <button type="button" id="btn-top" class="kar-button" popovertarget="tip-top">Top</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tooltip</span>--start</span>
+            </td>
+            <td>
+              <button type="button" id="btn-left" class="kar-button" popovertarget="tip-left">Left</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tooltip</span>--end</span>
+            </td>
+            <td>
+              <button type="button" id="btn-right" class="kar-button" popovertarget="tip-right">Right</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Attributes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">popover</span>
+            </td>
+            <td>Makes the tooltip a popover element</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">anchor="id"</span>
+            </td>
+            <td>Anchors tooltip to a trigger element</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">popovertarget="id"</span>
+            </td>
+            <td>On the trigger: toggles the tooltip on click</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Bottom (default) --&gt;
+&lt;button id="my-trigger" popovertarget="my-tooltip"&gt;
+  Hover or click me
+&lt;/button&gt;
+&lt;div id="my-tooltip" class="kar-tooltip" popover anchor="my-trigger"&gt;
+  Helpful tooltip text
+&lt;/div&gt;
+
+&lt;!-- Top --&gt;
+&lt;button id="top-trigger" popovertarget="top-tip"&gt;Top&lt;/button&gt;
+&lt;div id="top-tip" class="kar-tooltip kar-tooltip--top" popover anchor="top-trigger"&gt;
+  Above the trigger
+&lt;/div&gt;
+
+&lt;!-- Left --&gt;
+&lt;button id="left-trigger" popovertarget="left-tip"&gt;Left&lt;/button&gt;
+&lt;div id="left-tip" class="kar-tooltip kar-tooltip--start" popover anchor="left-trigger"&gt;
+  Left of the trigger
+&lt;/div&gt;
+
+&lt;!-- Right --&gt;
+&lt;button id="right-trigger" popovertarget="right-tip"&gt;Right&lt;/button&gt;
+&lt;div id="right-tip" class="kar-tooltip kar-tooltip--end" popover anchor="right-trigger"&gt;
+  Right of the trigger
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <!-- Tooltip elements -->
+    <div id="tip-bottom" class="kar-tooltip" popover anchor="btn-bottom">Default: below the trigger</div>
+    <div id="tip-top" class="kar-tooltip kar-tooltip--top" popover anchor="btn-top">Positioned above</div>
+    <div id="tip-left" class="kar-tooltip kar-tooltip--start" popover anchor="btn-left">Positioned left</div>
+    <div id="tip-right" class="kar-tooltip kar-tooltip--end" popover anchor="btn-right">Positioned right</div>
+  </body>
+</html>

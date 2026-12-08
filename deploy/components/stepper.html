@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stepper — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Stepper</h1>
+<p class="site-lead">Multi-step progress indicator driven by `data-state` for completed, active, upcoming, and error states.</p>
+<p><code>.kar-stepper</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Data Attribute</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">data-state="completed"</span>
+            </td>
+            <td>
+              <div class="kar-stepper">
+                <div class="kar-stepper__step" data-state="completed">
+                  <div class="kar-stepper__indicator">&#10003;</div>
+                  <div class="kar-stepper__label">Completed</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">2</div>
+                  <div class="kar-stepper__label">Next</div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">data-state="active"</span>
+            </td>
+            <td>
+              <div class="kar-stepper">
+                <div class="kar-stepper__step" data-state="active">
+                  <div class="kar-stepper__indicator">1</div>
+                  <div class="kar-stepper__label">Active</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">2</div>
+                  <div class="kar-stepper__label">Next</div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">data-state="upcoming"</span>
+            </td>
+            <td>
+              <div class="kar-stepper">
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">1</div>
+                  <div class="kar-stepper__label">Upcoming</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">2</div>
+                  <div class="kar-stepper__label">Upcoming</div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">data-state="error"</span>
+            </td>
+            <td>
+              <div class="kar-stepper">
+                <div class="kar-stepper__step" data-state="completed">
+                  <div class="kar-stepper__indicator">&#10003;</div>
+                  <div class="kar-stepper__label">Done</div>
+                </div>
+                <div class="kar-stepper__step" data-state="error">
+                  <div class="kar-stepper__indicator">2</div>
+                  <div class="kar-stepper__label">Error</div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-stepper</span>
+            </td>
+            <td>
+              <div class="kar-stepper">
+                <div class="kar-stepper__step" data-state="completed">
+                  <div class="kar-stepper__indicator">&#10003;</div>
+                  <div class="kar-stepper__label">Account</div>
+                </div>
+                <div class="kar-stepper__step" data-state="active">
+                  <div class="kar-stepper__indicator">2</div>
+                  <div class="kar-stepper__label">Profile</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">3</div>
+                  <div class="kar-stepper__label">Review</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">4</div>
+                  <div class="kar-stepper__label">Confirm</div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-stepper</span>--vertical</span>
+            </td>
+            <td>
+              <div class="kar-stepper kar-stepper--vertical">
+                <div class="kar-stepper__step" data-state="completed">
+                  <div class="kar-stepper__indicator">&#10003;</div>
+                  <div class="kar-stepper__label">Account</div>
+                </div>
+                <div class="kar-stepper__step" data-state="active">
+                  <div class="kar-stepper__indicator">2</div>
+                  <div class="kar-stepper__label">Profile</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">3</div>
+                  <div class="kar-stepper__label">Review</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">4</div>
+                  <div class="kar-stepper__label">Confirm</div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-stepper</span>--sm</span>
+            </td>
+            <td>
+              <div class="kar-stepper kar-stepper--sm">
+                <div class="kar-stepper__step" data-state="completed">
+                  <div class="kar-stepper__indicator">&#10003;</div>
+                  <div class="kar-stepper__label">Account</div>
+                </div>
+                <div class="kar-stepper__step" data-state="active">
+                  <div class="kar-stepper__indicator">2</div>
+                  <div class="kar-stepper__label">Profile</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">3</div>
+                  <div class="kar-stepper__label">Review</div>
+                </div>
+                <div class="kar-stepper__step" data-state="upcoming">
+                  <div class="kar-stepper__indicator">4</div>
+                  <div class="kar-stepper__label">Confirm</div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Examples</div>
+      <div class="examples">
+        <div>
+          <p style="font-size: var(--kar-text-sm); color: var(--kar-color-muted); margin-bottom: var(--kar-space-sm)">
+            Checkout flow: step 2 active
+          </p>
+          <div class="kar-stepper">
+            <div class="kar-stepper__step" data-state="completed">
+              <div class="kar-stepper__indicator">&#10003;</div>
+              <div class="kar-stepper__label">Cart</div>
+            </div>
+            <div class="kar-stepper__step" data-state="active">
+              <div class="kar-stepper__indicator">2</div>
+              <div class="kar-stepper__label">Shipping</div>
+            </div>
+            <div class="kar-stepper__step" data-state="upcoming">
+              <div class="kar-stepper__indicator">3</div>
+              <div class="kar-stepper__label">Payment</div>
+            </div>
+            <div class="kar-stepper__step" data-state="upcoming">
+              <div class="kar-stepper__indicator">4</div>
+              <div class="kar-stepper__label">Done</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size: var(--kar-text-sm); color: var(--kar-color-muted); margin-bottom: var(--kar-space-sm)">Error on step 2</p>
+          <div class="kar-stepper">
+            <div class="kar-stepper__step" data-state="completed">
+              <div class="kar-stepper__indicator">&#10003;</div>
+              <div class="kar-stepper__label">Cart</div>
+            </div>
+            <div class="kar-stepper__step" data-state="error">
+              <div class="kar-stepper__indicator">!</div>
+              <div class="kar-stepper__label">Shipping</div>
+            </div>
+            <div class="kar-stepper__step" data-state="upcoming">
+              <div class="kar-stepper__indicator">3</div>
+              <div class="kar-stepper__label">Payment</div>
+            </div>
+            <div class="kar-stepper__step" data-state="upcoming">
+              <div class="kar-stepper__indicator">4</div>
+              <div class="kar-stepper__label">Done</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size: var(--kar-text-sm); color: var(--kar-color-muted); margin-bottom: var(--kar-space-sm)">
+            Vertical: step 3 active
+          </p>
+          <div class="kar-stepper kar-stepper--vertical">
+            <div class="kar-stepper__step" data-state="completed">
+              <div class="kar-stepper__indicator">&#10003;</div>
+              <div class="kar-stepper__label">Select plan</div>
+            </div>
+            <div class="kar-stepper__step" data-state="completed">
+              <div class="kar-stepper__indicator">&#10003;</div>
+              <div class="kar-stepper__label">Create account</div>
+            </div>
+            <div class="kar-stepper__step" data-state="active">
+              <div class="kar-stepper__indicator">3</div>
+              <div class="kar-stepper__label">Enter payment</div>
+            </div>
+            <div class="kar-stepper__step" data-state="upcoming">
+              <div class="kar-stepper__indicator">4</div>
+              <div class="kar-stepper__label">Confirmation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--kar-space-xl); padding-top: var(--kar-space-lg); border-top: 2px dashed var(--kar-color-border)">
+      <div class="section-header" style="margin-bottom: 0">Interactive Demo</div>
+      <p style="font-size: var(--kar-text-xs); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
+        This demo uses vanilla JS to toggle <code class="kar-code">data-state</code> attributes. The JavaScript below is
+        <strong>not</strong> part of modest-ui &mdash; it&rsquo;s here to show how the CSS responds to state changes. Bring whatever JS you
+        want.
+      </p>
+
+      <div
+        style="
+          padding: var(--kar-space-md);
+          border: var(--kar-border-width) solid var(--kar-color-border);
+          border-radius: var(--kar-radius);
+        "
+      >
+        <div id="demo-stepper" class="kar-stepper" style="margin-bottom: var(--kar-space-lg)">
+          <div class="kar-stepper__step" data-state="active">
+            <div class="kar-stepper__indicator">1</div>
+            <div class="kar-stepper__label">Account</div>
+          </div>
+          <div class="kar-stepper__step" data-state="upcoming">
+            <div class="kar-stepper__indicator">2</div>
+            <div class="kar-stepper__label">Profile</div>
+          </div>
+          <div class="kar-stepper__step" data-state="upcoming">
+            <div class="kar-stepper__indicator">3</div>
+            <div class="kar-stepper__label">Review</div>
+          </div>
+          <div class="kar-stepper__step" data-state="upcoming">
+            <div class="kar-stepper__indicator">4</div>
+            <div class="kar-stepper__label">Confirm</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: var(--kar-space-sm); justify-content: center">
+          <button type="button" id="demo-back" class="kar-button kar-button--sm" disabled>Back</button>
+          <button type="button" id="demo-next" class="kar-button kar-button--sm">Next</button>
+          <button type="button" id="demo-reset" class="kar-button kar-button--sm kar-button--borderless">Reset</button>
+        </div>
+      </div>
+
+      <details class="kar-details kar-details--borderless" style="margin-top: var(--kar-space-md)">
+        <summary>Demo source</summary>
+        <pre
+          class="kar-pre"
+          style="margin-top: var(--kar-space-sm)"
+        ><code>const steps = document.querySelectorAll("#demo-stepper .kar-stepper__step");
+let current = 0;
+
+function update() {
+  steps.forEach((step, i) => {
+    if (i < current) {
+      step.dataset.state = "completed";
+      step.querySelector(".kar-stepper__indicator").textContent = "\u2713";
+    } else if (i === current) {
+      step.dataset.state = "active";
+      step.querySelector(".kar-stepper__indicator").textContent = String(i + 1);
+    } else {
+      step.dataset.state = "upcoming";
+      step.querySelector(".kar-stepper__indicator").textContent = String(i + 1);
+    }
+  });
+  backBtn.disabled = current === 0;
+  nextBtn.disabled = current >= steps.length;
+}
+
+nextBtn.addEventListener("click", () => { if (current < steps.length) { current++; update(); } });
+backBtn.addEventListener("click", () => { if (current > 0) { current--; update(); } });
+resetBtn.addEventListener("click", () => { current = 0; update(); });</code></pre>
+      </details>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Data Attribute Contract</div>
+      <pre class="kar-pre"><code>&lt;!-- Set data-state on each .kar-stepper__step --&gt;
+
+data-state="completed"  → Step is done (filled indicator, solid connector)
+data-state="active"     → Current step (bold indicator and label)
+data-state="upcoming"   → Not yet reached (muted indicator and label)
+data-state="error"      → Step has an error (error-colored indicator and label)
+
+&lt;!-- Your JS updates these attributes as the user progresses --&gt;
+step.dataset.state = "completed";
+step.dataset.state = "active";
+step.dataset.state = "error";</code></pre>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Horizontal stepper --&gt;
+&lt;div class="kar-stepper"&gt;
+  &lt;div class="kar-stepper__step" data-state="completed"&gt;
+    &lt;div class="kar-stepper__indicator"&gt;&amp;#10003;&lt;/div&gt;
+    &lt;div class="kar-stepper__label"&gt;Account&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-stepper__step" data-state="active"&gt;
+    &lt;div class="kar-stepper__indicator"&gt;2&lt;/div&gt;
+    &lt;div class="kar-stepper__label"&gt;Profile&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-stepper__step" data-state="upcoming"&gt;
+    &lt;div class="kar-stepper__indicator"&gt;3&lt;/div&gt;
+    &lt;div class="kar-stepper__label"&gt;Review&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Vertical variant --&gt;
+&lt;div class="kar-stepper kar-stepper--vertical"&gt;
+  &lt;div class="kar-stepper__step" data-state="completed"&gt;
+    &lt;div class="kar-stepper__indicator"&gt;&amp;#10003;&lt;/div&gt;
+    &lt;div class="kar-stepper__label"&gt;Step 1&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-stepper__step" data-state="active"&gt;
+    &lt;div class="kar-stepper__indicator"&gt;2&lt;/div&gt;
+    &lt;div class="kar-stepper__label"&gt;Step 2&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Compact variant --&gt;
+&lt;div class="kar-stepper kar-stepper--sm"&gt;
+  ...
+&lt;/div&gt;
+
+&lt;!-- Error state --&gt;
+&lt;div class="kar-stepper__step" data-state="error"&gt;
+  &lt;div class="kar-stepper__indicator"&gt;!&lt;/div&gt;
+  &lt;div class="kar-stepper__label"&gt;Failed&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

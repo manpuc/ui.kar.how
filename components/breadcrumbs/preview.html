@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breadcrumbs</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="breadcrumbs.css" />
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-breadcrumbs</span>
+            </td>
+            <td>
+              <nav class="kar-breadcrumbs" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="#home">Home</a></li>
+                  <li><a href="#products">Products</a></li>
+                  <li><span aria-current="page">Widget</span></li>
+                </ol>
+              </nav>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-breadcrumbs</span>--sm</span>
+            </td>
+            <td>
+              <nav class="kar-breadcrumbs kar-breadcrumbs--sm" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="#home">Home</a></li>
+                  <li><a href="#products">Products</a></li>
+                  <li><span aria-current="page">Widget</span></li>
+                </ol>
+              </nav>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-breadcrumbs</span>--arrow</span>
+            </td>
+            <td>
+              <nav class="kar-breadcrumbs kar-breadcrumbs--arrow" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="#home">Home</a></li>
+                  <li><a href="#products">Products</a></li>
+                  <li><span aria-current="page">Widget</span></li>
+                </ol>
+              </nav>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Current Page</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">aria-current="page"</span>
+            </td>
+            <td>
+              <nav class="kar-breadcrumbs" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="#dashboard">Dashboard</a></li>
+                  <li><a href="#settings">Settings</a></li>
+                  <li><a href="#account">Account</a></li>
+                  <li><span aria-current="page">Profile</span></li>
+                </ol>
+              </nav>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Examples</div>
+      <div class="examples" style="gap: var(--kar-space-lg)">
+        <nav class="kar-breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#home">Home</a></li>
+            <li><span aria-current="page">About</span></li>
+          </ol>
+        </nav>
+        <nav class="kar-breadcrumbs kar-breadcrumbs--arrow" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#store">Store</a></li>
+            <li><a href="#electronics">Electronics</a></li>
+            <li><a href="#phones">Phones</a></li>
+            <li><span aria-current="page">iPhone 15</span></li>
+          </ol>
+        </nav>
+        <nav class="kar-breadcrumbs kar-breadcrumbs--sm" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#admin">Admin</a></li>
+            <li><a href="#users">Users</a></li>
+            <li><a href="#roles">Roles</a></li>
+            <li><span aria-current="page">Editor</span></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Class-based breadcrumbs --&gt;
+&lt;nav class="kar-breadcrumbs" aria-label="Breadcrumb"&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#products"&gt;Products&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span aria-current="page"&gt;Widget&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;!-- Arrow separator --&gt;
+&lt;nav class="kar-breadcrumbs kar-breadcrumbs--arrow" aria-label="Breadcrumb"&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span aria-current="page"&gt;Page&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;!-- Compact --&gt;
+&lt;nav class="kar-breadcrumbs kar-breadcrumbs--sm" aria-label="Breadcrumb"&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span aria-current="page"&gt;Page&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+    </div>
+  </body>
+</html>

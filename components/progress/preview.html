@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progress</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="progress.css" />
+    <link rel="stylesheet" href="../tone/tone.css" />
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Default</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-progress</span>
+            </td>
+            <td>
+              <progress class="kar-progress" value="60" max="100" aria-label="Progress example">60%</progress>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-progress</span> (0%)
+            </td>
+            <td>
+              <progress class="kar-progress" value="0" max="100" aria-label="Progress example">0%</progress>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-progress</span> (100%)
+            </td>
+            <td>
+              <progress class="kar-progress" value="100" max="100" aria-label="Progress example">100%</progress>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-progress</span> (indeterminate)
+            </td>
+            <td>
+              <progress class="kar-progress" aria-label="Progress example">Loading…</progress>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Status</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-progress</span> .kar-success</span>
+            </td>
+            <td>
+              <progress class="kar-progress kar-success" value="100" max="100" aria-label="Progress example">100%</progress>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-progress</span> .kar-danger</span>
+            </td>
+            <td>
+              <progress class="kar-progress kar-danger" value="35" max="100" aria-label="Progress example">35%</progress>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Sizes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-progress</span>--sm</span>
+            </td>
+            <td>
+              <progress class="kar-progress kar-progress--sm" value="45" max="100" aria-label="Progress example">45%</progress>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-progress</span>
+            </td>
+            <td>
+              <progress class="kar-progress" value="45" max="100" aria-label="Progress example">45%</progress>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-progress</span>--lg</span>
+            </td>
+            <td>
+              <progress class="kar-progress kar-progress--lg" value="45" max="100" aria-label="Progress example">45%</progress>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Examples</div>
+      <div class="examples" style="gap: var(--kar-space-md)">
+        <div style="display: flex; flex-direction: column; gap: var(--kar-space-sm)">
+          <div style="display: flex; justify-content: space-between; font-size: var(--kar-text-sm)">
+            <span>Uploading…</span>
+            <span>72%</span>
+          </div>
+          <progress class="kar-progress" value="72" max="100" aria-label="Progress example">72%</progress>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--kar-space-sm)">
+          <div style="display: flex; justify-content: space-between; font-size: var(--kar-text-sm)">
+            <span>Complete</span>
+            <span>100%</span>
+          </div>
+          <progress class="kar-progress kar-success" value="100" max="100" aria-label="Progress example">100%</progress>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--kar-space-sm)">
+          <div style="display: flex; justify-content: space-between; font-size: var(--kar-text-sm)">
+            <span>Upload failed</span>
+            <span>35%</span>
+          </div>
+          <progress class="kar-progress kar-danger" value="35" max="100" aria-label="Progress example">35%</progress>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Default progress bar --&gt;
+&lt;progress class="kar-progress" value="60" max="100"&gt;60%&lt;/progress&gt;
+
+&lt;!-- Indeterminate (no value attribute) --&gt;
+&lt;progress class="kar-progress"&gt;Loading…&lt;/progress&gt;
+
+&lt;!-- Tones --&gt;
+&lt;progress class="kar-progress kar-success" value="100" max="100"&gt;100%&lt;/progress&gt;
+&lt;progress class="kar-progress kar-danger" value="35" max="100"&gt;35%&lt;/progress&gt;
+
+&lt;!-- Sizes --&gt;
+&lt;progress class="kar-progress kar-progress--sm" value="50" max="100"&gt;50%&lt;/progress&gt;
+&lt;progress class="kar-progress kar-progress--lg" value="50" max="100"&gt;50%&lt;/progress&gt;
+
+&lt;!-- Classless (inside .kar-ui container) --&gt;
+&lt;div class="kar-ui"&gt;
+  &lt;progress value="75" max="100"&gt;75%&lt;/progress&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </body>
+</html>

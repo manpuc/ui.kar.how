@@ -1,0 +1,64 @@
+/* Preview - Shared styles for component preview pages */
+
+body {
+  font-family: var(--kar-font-text);
+  padding: var(--kar-space-md);
+}
+
+.section {
+  margin-bottom: var(--kar-space-lg);
+}
+
+.section-header {
+  font-size: var(--kar-text-sm);
+  font-weight: 600;
+  color: var(--kar-color-fg);
+  margin-bottom: var(--kar-space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.class-name {
+  font-family: var(--kar-font-mono);
+  font-size: var(--kar-text-sm);
+  color: var(--kar-color-fg);
+  background: var(--kar-color-subtle);
+  padding: 0.125em 0.375em;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.class-name .dim {
+  opacity: 0.4;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kar-space-sm);
+  color: var(--kar-color-fg);
+  line-height: var(--kar-line-height);
+}
+
+.footnote {
+  font-size: var(--kar-text-xs);
+  /* Room for inline code boxes, so wrapped lines of them don't touch */
+  line-height: 1.8;
+  color: var(--kar-color-muted);
+  margin-top: var(--kar-space-md);
+  padding-top: var(--kar-space-md);
+  border-top: var(--kar-border-width) solid var(--kar-color-border);
+}
+
+.code-section {
+  margin-top: var(--kar-space-lg);
+}
+
+.code-section-header {
+  font-size: var(--kar-text-sm);
+  font-weight: 600;
+  color: var(--kar-color-fg);
+  margin-bottom: var(--kar-space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

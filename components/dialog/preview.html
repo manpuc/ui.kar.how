@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dialog</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="../button/button.css" />
+    <link rel="stylesheet" href="dialog.css" />
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Structure</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-dialog</span>
+            </td>
+            <td>Container, applied to <code class="kar-code">&lt;dialog&gt;</code> element</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-dialog</span>__header</span>
+            </td>
+            <td>Header section with title and close button</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-dialog</span>__title</span>
+            </td>
+            <td>Dialog heading text</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-dialog</span>__close</span>
+            </td>
+            <td>Close button in header</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-dialog</span>__body</span>
+            </td>
+            <td>Main content area</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-dialog</span>__footer</span>
+            </td>
+            <td>Footer with action buttons</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Sizes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-dialog</span>
+            </td>
+            <td><button type="button" class="kar-button" commandfor="modal-dialog" command="show-modal">Default (32rem)</button></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-dialog</span>--sm</span>
+            </td>
+            <td><button type="button" class="kar-button" commandfor="small-dialog" command="show-modal">Small (24rem)</button></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-dialog</span>--lg</span>
+            </td>
+            <td><button type="button" class="kar-button" commandfor="large-dialog" command="show-modal">Large (48rem)</button></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-dialog</span>--full</span>
+            </td>
+            <td><button type="button" class="kar-button" commandfor="full-dialog" command="show-modal">Full Width (90vw)</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;dialog id="my-dialog" class="kar-dialog"&gt;
+  &lt;div class="kar-dialog__header"&gt;
+    &lt;h2 class="kar-dialog__title"&gt;Dialog Title&lt;/h2&gt;
+    &lt;button class="kar-dialog__close" commandfor="my-dialog" command="close"&gt;✕&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-dialog__body"&gt;
+    &lt;p&gt;Dialog content goes here.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-dialog__footer"&gt;
+    &lt;button class="kar-button kar-button--borderless" commandfor="my-dialog" command="close"&gt;Cancel&lt;/button&gt;
+    &lt;button class="kar-button kar-button--solid" commandfor="my-dialog" command="close"&gt;Confirm&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;button commandfor="my-dialog" command="show-modal"&gt;Open Dialog&lt;/button&gt;
+
+&lt;!-- Plain dialog inside .kar-ui: no class and no parts, so it's padded
+     and its contents are spaced. Add a class to lay it out yourself. --&gt;
+&lt;dialog id="note"&gt;
+  &lt;p&gt;Saved.&lt;/p&gt;
+  &lt;button commandfor="note" command="close"&gt;Close&lt;/button&gt;
+&lt;/dialog&gt;</code></pre>
+    </div>
+
+    <!-- Modal Dialog -->
+    <dialog id="modal-dialog" class="kar-dialog">
+      <div class="kar-dialog__header">
+        <h2 class="kar-dialog__title">Modal Dialog</h2>
+        <button type="button" class="kar-dialog__close" commandfor="modal-dialog" command="close" aria-label="Close">✕</button>
+      </div>
+      <div class="kar-dialog__body">
+        <p>This is a modal dialog. It blocks interaction with the rest of the page.</p>
+        <p>Click outside or press ESC to close.</p>
+      </div>
+      <div class="kar-dialog__footer">
+        <button type="button" class="kar-button kar-button--borderless" commandfor="modal-dialog" command="close">Cancel</button>
+        <button type="button" class="kar-button kar-button--solid" commandfor="modal-dialog" command="close">Confirm</button>
+      </div>
+    </dialog>
+
+    <!-- Small Dialog -->
+    <dialog id="small-dialog" class="kar-dialog kar-dialog--sm">
+      <div class="kar-dialog__header">
+        <h2 class="kar-dialog__title">Small Dialog</h2>
+        <button type="button" class="kar-dialog__close" commandfor="small-dialog" command="close" aria-label="Close">✕</button>
+      </div>
+      <div class="kar-dialog__body">
+        <p>A smaller dialog for simple messages.</p>
+      </div>
+      <div class="kar-dialog__footer">
+        <button type="button" class="kar-button" commandfor="small-dialog" command="close">OK</button>
+      </div>
+    </dialog>
+
+    <!-- Large Dialog -->
+    <dialog id="large-dialog" class="kar-dialog kar-dialog--lg">
+      <div class="kar-dialog__header">
+        <h2 class="kar-dialog__title">Large Dialog</h2>
+        <button type="button" class="kar-dialog__close" commandfor="large-dialog" command="close" aria-label="Close">✕</button>
+      </div>
+      <div class="kar-dialog__body">
+        <p>A larger dialog for more content.</p>
+        <p>Perfect for forms or detailed information.</p>
+      </div>
+      <div class="kar-dialog__footer">
+        <button type="button" class="kar-button kar-button--borderless" commandfor="large-dialog" command="close">Cancel</button>
+        <button type="button" class="kar-button kar-button--solid" commandfor="large-dialog" command="close">Save</button>
+      </div>
+    </dialog>
+
+    <!-- Full Width Dialog -->
+    <dialog id="full-dialog" class="kar-dialog kar-dialog--full">
+      <div class="kar-dialog__header">
+        <h2 class="kar-dialog__title">Full Width Dialog</h2>
+        <button type="button" class="kar-dialog__close" commandfor="full-dialog" command="close" aria-label="Close">✕</button>
+      </div>
+      <div class="kar-dialog__body">
+        <p>A full-width dialog for maximum content space.</p>
+      </div>
+      <div class="kar-dialog__footer">
+        <button type="button" class="kar-button" commandfor="full-dialog" command="close">Close</button>
+      </div>
+    </dialog>
+  </body>
+</html>

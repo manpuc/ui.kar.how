@@ -1,0 +1,186 @@
+@layer kar-ui.components {
+  /* Table */
+
+  .kar-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  :where(.kar-ui) table,
+  .kar-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: inherit;
+  }
+
+  :where(.kar-ui) caption,
+  .kar-table caption {
+    caption-side: top;
+    padding-block-end: var(--kar-space-sm);
+    text-align: start;
+    font-size: var(--kar-text-sm);
+    color: var(--kar-color-muted);
+  }
+
+  :where(.kar-ui) th,
+  .kar-table th {
+    text-align: start;
+    font-size: var(--kar-text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--kar-color-muted);
+    padding: var(--kar-space-sm) var(--kar-space-md) var(--kar-space-sm) 0;
+    /* The one structural line kept in the borderless design, in the
+       faintest fill colour. */
+    border-bottom: var(--kar-border-width) solid var(--kar-color-fill);
+  }
+
+  :where(.kar-ui) th:where(:last-child),
+  .kar-table th:last-child {
+    padding-inline-end: 0;
+  }
+
+  :where(.kar-ui) td,
+  .kar-table td {
+    padding: var(--kar-space-md) var(--kar-space-md) var(--kar-space-md) 0;
+    vertical-align: middle;
+    border-bottom: none;
+  }
+
+  .kar-table td > .kar-pre {
+    overflow-x: auto;
+  }
+
+  :where(.kar-ui) td:where(:last-child),
+  .kar-table td:last-child {
+    padding-inline-end: 0;
+  }
+
+  :where(.kar-ui) tbody tr:where(:last-child) td,
+  .kar-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Footer: totals read as a summary, in bold under a rule. A th here is a
+     row label ("Total"), so it drops the column-heading style. */
+
+  :where(.kar-ui) tfoot :where(th, td),
+  .kar-table tfoot :where(th, td) {
+    padding-block: var(--kar-space-md);
+    font-size: inherit;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+    color: inherit;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  /* Variants */
+
+  :where(.kar-ui) table.kar-table--bordered,
+  .kar-table.kar-table--bordered {
+    border: var(--kar-border-width) solid var(--kar-color-border);
+  }
+
+  :where(.kar-ui) table.kar-table--bordered th,
+  :where(.kar-ui) table.kar-table--bordered td,
+  .kar-table.kar-table--bordered th,
+  .kar-table.kar-table--bordered td {
+    padding: var(--kar-space-sm) var(--kar-space-md);
+    border: var(--kar-border-width) solid var(--kar-color-border);
+  }
+
+  /* Row hover: one surface step up (see the surface steps in tokens). */
+
+  :where(.kar-ui) tbody tr:where(:hover),
+  .kar-table tbody tr:hover {
+    background: var(--kar-color-fill-strong);
+  }
+
+  :where(.kar-ui) table.kar-table--striped tbody tr:where(:nth-child(odd)),
+  .kar-table.kar-table--striped tbody tr:nth-child(odd) {
+    background: var(--kar-color-subtle);
+  }
+
+  :where(.kar-ui) table.kar-table--sm th,
+  .kar-table.kar-table--sm th {
+    padding: var(--kar-space-xs) var(--kar-space-sm) var(--kar-space-xs) 0;
+  }
+
+  :where(.kar-ui) table.kar-table--sm th:where(:last-child),
+  .kar-table.kar-table--sm th:last-child {
+    padding-inline-end: 0;
+  }
+
+  :where(.kar-ui) table.kar-table--sm td,
+  .kar-table.kar-table--sm td {
+    padding: var(--kar-space-sm) var(--kar-space-sm) var(--kar-space-sm) 0;
+  }
+
+  :where(.kar-ui) table.kar-table--sm td:where(:last-child),
+  .kar-table.kar-table--sm td:last-child {
+    padding-inline-end: 0;
+  }
+
+  /* Striped rows have a visible edge, so inset the first and last cells */
+
+  :where(.kar-ui) table.kar-table--striped :is(th, td):first-child,
+  .kar-table.kar-table--striped :is(th, td):first-child {
+    padding-inline-start: var(--kar-space-sm);
+  }
+
+  :where(.kar-ui) table.kar-table--striped :where(:is(th, td):last-child),
+  .kar-table.kar-table--striped :is(th, td):last-child {
+    padding-inline-end: var(--kar-space-sm);
+  }
+
+  /* Fixed/Equal column widths */
+
+  :where(.kar-ui) table.kar-table--fixed,
+  .kar-table.kar-table--fixed {
+    table-layout: fixed;
+  }
+
+  /* Stack variant - stacks rows on mobile */
+
+  @media (max-width: 480px) {
+    :where(.kar-ui) table.kar-table--stack thead,
+    .kar-table.kar-table--stack thead {
+      display: none;
+    }
+
+    :where(.kar-ui) table.kar-table--stack tbody,
+    :where(.kar-ui) table.kar-table--stack tr,
+    :where(.kar-ui) table.kar-table--stack td,
+    .kar-table.kar-table--stack tbody,
+    .kar-table.kar-table--stack tr,
+    .kar-table.kar-table--stack td {
+      display: block;
+      width: 100%;
+    }
+
+    :where(.kar-ui) table.kar-table--stack tr,
+    .kar-table.kar-table--stack tr {
+      padding: var(--kar-space-md) 0;
+      border-bottom: none;
+    }
+
+    :where(.kar-ui) table.kar-table--stack tbody tr:where(:last-child),
+    .kar-table.kar-table--stack tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    :where(.kar-ui) table.kar-table--stack td,
+    .kar-table.kar-table--stack td {
+      padding: 0;
+      border-bottom: none;
+    }
+
+    :where(.kar-ui) table.kar-table--stack td:where(:first-child),
+    .kar-table.kar-table--stack td:first-child {
+      margin-bottom: var(--kar-space-sm);
+    }
+  }
+}

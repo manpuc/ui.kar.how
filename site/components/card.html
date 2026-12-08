@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card — KarUI</title>
+<link rel="stylesheet" href="../../index.css">
+<link rel="stylesheet" href="../../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Card</h1>
+<p class="site-lead">A bordered container for grouping content with optional header, body, and footer sections.</p>
+<p><code>.kar-card</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Structure</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-card</span>
+            </td>
+            <td>
+              <div class="kar-card">
+                <div class="kar-card__body">
+                  <p class="kar-p" style="margin: 0">A simple card with body content only.</p>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-card</span>__header</span><br />
+              <span class="class-name"><span class="dim">.kar-card</span>__body</span><br />
+              <span class="class-name"><span class="dim">.kar-card</span>__footer</span>
+            </td>
+            <td>
+              <div class="kar-card">
+                <div class="kar-card__header">Card Title</div>
+                <div class="kar-card__body">
+                  <p class="kar-p" style="margin: 0">Card body content goes here. Use this for any grouped information.</p>
+                </div>
+                <div class="kar-card__footer">
+                  <button type="button" class="kar-button kar-button--sm">Action</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-card</span>--borderless</span>
+            </td>
+            <td>
+              <div class="kar-card kar-card--borderless">
+                <div class="kar-card__header">Borderless</div>
+                <div class="kar-card__body">
+                  <p class="kar-p" style="margin: 0">No outer border. Inner dividers remain.</p>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-card</span>--interactive</span>
+            </td>
+            <td>
+              <div class="kar-card kar-card--interactive">
+                <div class="kar-card__body">
+                  <p class="kar-p" style="margin: 0">Hover over this card to see the interactive state.</p>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-card</span>--sm</span>
+            </td>
+            <td>
+              <div class="kar-card kar-card--sm">
+                <div class="kar-card__header">Small</div>
+                <div class="kar-card__body">
+                  <p class="kar-p" style="margin: 0">Smaller padding for tighter layouts.</p>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-card</span>--flush</span>
+            </td>
+            <td>
+              <div class="kar-card kar-card--flush">
+                <div class="kar-card__header">Flush body</div>
+                <div class="kar-card__body">
+                  <p style="margin: 0; padding: var(--kar-space-sm); background: var(--kar-color-subtle); font-size: var(--kar-text-sm)">
+                    Body has no padding, ideal for embedding tables or images edge-to-edge.
+                  </p>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-card__header</span>--borderless</span>
+            </td>
+            <td>
+              <div class="kar-card">
+                <div class="kar-card__header kar-card__header--borderless">Borderless Header</div>
+                <div class="kar-card__body">
+                  <p class="kar-p" style="margin: 0">Header without a bottom border, useful for pricing cards or hero sections.</p>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-card__footer</span>--borderless</span>
+            </td>
+            <td>
+              <div class="kar-card">
+                <div class="kar-card__body">
+                  <p class="kar-p" style="margin: 0">Footer without a top border, useful for tags or metadata.</p>
+                </div>
+                <div class="kar-card__footer kar-card__footer--borderless" style="display: flex; gap: var(--kar-space-xs)">
+                  <span style="font-size: var(--kar-text-xs); color: var(--kar-color-muted)">No divider above</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Examples</div>
+      <div class="examples" style="gap: var(--kar-space-md)">
+        <div class="kar-card" style="max-width: 20rem">
+          <div class="kar-card__header">Notifications</div>
+          <div class="kar-card__body">
+            <p class="kar-p kar-p--sm" style="margin: 0 0 var(--kar-space-sm) 0">
+              You have 3 unread messages. Review them before they expire.
+            </p>
+            <p class="kar-p kar-p--sm kar-p--muted" style="margin: 0">Last updated 5 minutes ago</p>
+          </div>
+          <div class="kar-card__footer" style="display: flex; gap: var(--kar-space-sm)">
+            <button type="button" class="kar-button kar-button--solid kar-button--sm">View All</button>
+            <button type="button" class="kar-button kar-button--borderless kar-button--sm">Dismiss</button>
+          </div>
+        </div>
+
+        <div class="kar-card kar-card--sm" style="max-width: 20rem">
+          <div class="kar-card__body">
+            <p class="kar-p kar-p--sm kar-p--muted" style="margin: 0 0 var(--kar-space-xs) 0">Status</p>
+            <p class="kar-p" style="margin: 0; font-weight: 600">All systems operational</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Basic card --&gt;
+&lt;div class="kar-card"&gt;
+  &lt;div class="kar-card__body"&gt;Content&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- With header, body, and footer --&gt;
+&lt;div class="kar-card"&gt;
+  &lt;div class="kar-card__header"&gt;Title&lt;/div&gt;
+  &lt;div class="kar-card__body"&gt;Content goes here.&lt;/div&gt;
+  &lt;div class="kar-card__footer"&gt;
+    &lt;button class="kar-button kar-button--sm"&gt;Action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Interactive (hover state) --&gt;
+&lt;div class="kar-card kar-card--interactive"&gt;
+  &lt;div class="kar-card__body"&gt;Clickable card&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Compact padding --&gt;
+&lt;div class="kar-card kar-card--sm"&gt;
+  &lt;div class="kar-card__body"&gt;Tight content&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Flush body (no body padding, for tables/images) --&gt;
+&lt;div class="kar-card kar-card--flush"&gt;
+  &lt;div class="kar-card__header"&gt;Table card&lt;/div&gt;
+  &lt;div class="kar-card__body"&gt;
+    &lt;table class="kar-table"&gt;...&lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Borderless header (no bottom border) --&gt;
+&lt;div class="kar-card"&gt;
+  &lt;div class="kar-card__header kar-card__header--borderless"&gt;Title&lt;/div&gt;
+  &lt;div class="kar-card__body"&gt;Content&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Borderless footer (no top border) --&gt;
+&lt;div class="kar-card"&gt;
+  &lt;div class="kar-card__body"&gt;Content&lt;/div&gt;
+  &lt;div class="kar-card__footer kar-card__footer--borderless"&gt;
+    Tags or metadata here
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+@layer kar-ui.components {
+  /* Details (Toggle/Disclosure) */
+
+  :where(.kar-ui) details,
+  .kar-details {
+    position: relative;
+    background: var(--kar-color-subtle);
+    border: none;
+    border-radius: var(--kar-radius-container);
+  }
+
+  :where(.kar-ui) details > summary,
+  .kar-details > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--kar-space-sm);
+    padding: var(--kar-space-md);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    font-weight: 500;
+    transition: background var(--kar-transition);
+  }
+
+  :where(.kar-ui) details > summary::-webkit-details-marker,
+  .kar-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :where(.kar-ui) details > summary::before,
+  .kar-details > summary::before {
+    content: "";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    transition: transform var(--kar-transition);
+  }
+
+  :where(.kar-ui) details > summary:where(:hover),
+  .kar-details > summary:hover {
+    color: var(--kar-color-muted);
+  }
+
+  :where(.kar-ui) details > summary:where(:focus-visible),
+  .kar-details > summary:focus-visible {
+    outline-offset: -2px;
+  }
+
+  :where(.kar-ui) details:where([open]) > summary::before,
+  .kar-details[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  /* The chevron points towards the end edge, so mirror it in RTL. scale
+     combines with the open-state rotation, which still points down. */
+  :where(.kar-ui) details > summary:where(:dir(rtl))::before,
+  .kar-details > summary:dir(rtl)::before {
+    scale: -1 1;
+  }
+
+  /* Content area - only style when open */
+
+  :where(.kar-ui) details:where([open])::details-content,
+  .kar-details[open]::details-content {
+    padding: var(--kar-space-md);
+    border-top: none;
+  }
+
+  /* Variants */
+
+  :where(.kar-ui) details.kar-details--borderless,
+  .kar-details.kar-details--borderless {
+    border: none;
+  }
+
+  :where(.kar-ui) details.kar-details--borderless:where([open])::details-content,
+  .kar-details.kar-details--borderless[open]::details-content {
+    border-top: none;
+    padding-inline-start: calc(1em + var(--kar-space-sm));
+  }
+
+  :where(.kar-ui) details.kar-details--sm > summary,
+  .kar-details.kar-details--sm > summary {
+    padding: var(--kar-space-sm) var(--kar-space-md);
+  }
+
+  :where(.kar-ui) details.kar-details--sm:where([open])::details-content,
+  .kar-details.kar-details--sm[open]::details-content {
+    padding: var(--kar-space-sm) var(--kar-space-md);
+  }
+
+  /* Section variant - collapsible header style */
+
+  :where(.kar-ui) details.kar-details--section,
+  .kar-details.kar-details--section {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  :where(.kar-ui) details.kar-details--section > summary,
+  .kar-details.kar-details--section > summary {
+    padding: var(--kar-space-sm) 0;
+    font-size: var(--kar-text-lg);
+    font-weight: 600;
+    border-bottom: none;
+  }
+
+  :where(.kar-ui) details.kar-details--section > summary::before,
+  .kar-details.kar-details--section > summary::before {
+    order: 1;
+    margin-inline-start: auto;
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  :where(.kar-ui) details.kar-details--section:where([open]) > summary,
+  .kar-details.kar-details--section[open] > summary {
+    border-bottom-color: transparent;
+  }
+
+  :where(.kar-ui) details.kar-details--section:where([open])::details-content,
+  .kar-details.kar-details--section[open]::details-content {
+    padding: var(--kar-space-sm) 0 var(--kar-space-md);
+    border-top: none;
+    border-bottom: none;
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    :where(.kar-ui) details > summary::before,
+    .kar-details > summary::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

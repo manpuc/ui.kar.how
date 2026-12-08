@@ -1,0 +1,62 @@
+@layer kar-ui.components {
+  /* Color Picker
+     Classless (a bare input[type="color"] inside .kar-ui) and class-based
+     (.kar-input on the input) share every rule. To show the hex value next
+     to it, put a text .kar-input beside it. */
+
+  :where(.kar-ui) input:where([type="color"]),
+  .kar-input:where([type="color"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-block;
+    width: var(--kar-space-8);
+    height: var(--kar-space-8);
+    padding: 0;
+    /* --kar-border-width is in em, so match the surrounding text */
+    font-size: inherit;
+    vertical-align: middle;
+    background: none;
+    border: none;
+    border-radius: var(--_radius, 50%);
+    cursor: pointer;
+    transition: border-color var(--kar-transition);
+  }
+
+  :where(.kar-ui) input:where([type="color"]:focus-visible),
+  .kar-input:where([type="color"]:focus-visible) {
+    outline-offset: 0;
+  }
+
+  :where(.kar-ui) input:where([type="color"]:disabled),
+  .kar-input:where([type="color"]:disabled) {
+    opacity: var(--kar-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Webkit (Chrome, Safari, Edge) */
+
+  :where(.kar-ui) input:where([type="color"])::-webkit-color-swatch-wrapper,
+  .kar-input:where([type="color"])::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  :where(.kar-ui) input:where([type="color"])::-webkit-color-swatch,
+  .kar-input:where([type="color"])::-webkit-color-swatch {
+    border: none;
+    border-radius: var(--_radius, 50%);
+  }
+
+  /* Firefox */
+
+  :where(.kar-ui) input:where([type="color"])::-moz-color-swatch,
+  .kar-input:where([type="color"])::-moz-color-swatch {
+    border: none;
+    border-radius: var(--_radius, 50%);
+  }
+
+  /* Square variant: follows the theme's radius */
+
+  .kar-input--square:where([type="color"]) {
+    --_radius: var(--kar-radius);
+  }
+}

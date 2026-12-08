@@ -1,0 +1,90 @@
+@layer kar-ui.components {
+  /*
+   * OTP Input
+   *
+   * Usage:
+   * <div class="kar-otp-input">
+   *   <input type="text" maxlength="1" inputmode="numeric">
+   *   <input type="text" maxlength="1" inputmode="numeric">
+   *   <input type="text" maxlength="1" inputmode="numeric">
+   *   <input type="text" maxlength="1" inputmode="numeric">
+   * </div>
+   *
+   * With separator:
+   * <div class="kar-otp-input">
+   *   <input type="text" maxlength="1" inputmode="numeric">
+   *   <input type="text" maxlength="1" inputmode="numeric">
+   *   <span class="kar-otp-input__separator"></span>
+   *   <input type="text" maxlength="1" inputmode="numeric">
+   *   <input type="text" maxlength="1" inputmode="numeric">
+   * </div>
+   */
+
+  .kar-otp-input {
+    display: inline-flex;
+    gap: var(--kar-space-sm);
+    align-items: center;
+
+    /* Tone (.kar-danger and friends, or your own --kar-tone) colours every
+       box's border. --kar-tone doesn't inherit, so it's copied into --_tone
+       for the inputs. */
+    --_tone: var(--kar-tone);
+
+    & > input {
+      width: 1.5em;
+      height: 2em;
+      padding: 0;
+      border: none;
+      border-radius: var(--kar-radius);
+      background: var(--kar-color-fill);
+      color: var(--kar-color-fg);
+      font-family: var(--kar-font-mono);
+      font-size: 1.25em;
+      text-align: center;
+      caret-color: var(--kar-color-fg);
+      transition: box-shadow var(--kar-transition), background var(--kar-transition);
+
+      &:focus {
+        box-shadow: inset 0 0 0 2px var(--_tone, var(--kar-color-focus));
+      }
+
+      &:focus-visible {
+        outline-offset: 0;
+      }
+
+      &::placeholder {
+        color: var(--kar-color-muted);
+      }
+
+      &:disabled {
+        opacity: var(--kar-disabled-opacity);
+        cursor: not-allowed;
+      }
+
+      /* Filled state: a digit with a placeholder that's no longer showing.
+         Needs a placeholder (e.g. placeholder="0"); without one the browser
+         can't tell empty from filled. */
+      &[placeholder]:not(:placeholder-shown) {
+        background: var(--kar-color-fill-strong);
+      }
+    }
+
+    /* Separator (e.g., dash between groups) */
+
+    & .kar-otp-input__separator {
+      width: 0.5em;
+      height: 0.0625em;
+      background: var(--kar-color-muted);
+    }
+  }
+
+  /* Deprecated: remove in 3.0. Use .kar-danger or .kar-success. */
+
+  .kar-otp-input--danger {
+    --kar-tone: var(--kar-color-danger);
+  }
+
+  .kar-otp-input--success {
+    --kar-tone: var(--kar-color-success);
+  }
+}

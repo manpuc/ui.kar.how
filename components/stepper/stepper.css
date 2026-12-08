@@ -1,0 +1,219 @@
+@layer kar-ui.components {
+  /* Stepper / Wizard */
+
+  .kar-stepper {
+    /* --_dir flips sideways nudges in RTL */
+    --_dir: 1;
+
+    &:dir(rtl) {
+      --_dir: -1;
+    }
+
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    font-family: var(--kar-font-ui);
+
+    /* Step */
+
+    & .kar-stepper__step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative;
+      text-align: center;
+
+      /* Connector line between steps */
+
+      &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 1rem;
+        inset-inline-start: 50%;
+        inset-inline-end: -50%;
+        height: var(--kar-border-width);
+        background: var(--kar-color-fill);
+      }
+    }
+
+    /* Indicator (circle) */
+
+    & .kar-stepper__indicator {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      font-size: var(--kar-text-sm);
+      font-weight: 600;
+      background: var(--kar-color-fill);
+      color: var(--kar-color-fg);
+      position: relative;
+      z-index: 1;
+      transition:
+        background var(--kar-transition),
+        color var(--kar-transition),
+        border-color var(--kar-transition);
+    }
+
+    /* Label */
+
+    & .kar-stepper__label {
+      margin-top: var(--kar-space-xs);
+      font-size: var(--kar-text-sm);
+      color: var(--kar-color-fg);
+      padding: 0 var(--kar-space-xs);
+      transition: color var(--kar-transition);
+    }
+
+    /* Vertical variant */
+
+    &.kar-stepper--vertical {
+      flex-direction: column;
+      align-items: flex-start;
+
+      & .kar-stepper__step {
+        flex-direction: row;
+        align-items: flex-start;
+        flex: none;
+        width: 100%;
+        text-align: start;
+
+        /* Vertical connector */
+
+        &:not(:last-child)::after {
+          top: 2rem;
+          inset-inline-start: 1rem;
+          inset-inline-end: auto;
+          width: var(--kar-border-width);
+          height: calc(100% - 2rem + var(--kar-space-md));
+          transform: translateX(calc(-50% * var(--_dir, 1)));
+        }
+
+        &:not(:last-child) {
+          padding-bottom: var(--kar-space-md);
+        }
+      }
+
+      & .kar-stepper__label {
+        margin-top: 0;
+        margin-inline-start: var(--kar-space-sm);
+        padding: 0;
+        line-height: 2rem;
+      }
+    }
+
+    /* Compact variant */
+
+    &.kar-stepper--sm {
+      & .kar-stepper__indicator {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: var(--kar-text-sm);
+      }
+
+      & .kar-stepper__label {
+        font-size: var(--kar-text-sm);
+      }
+
+      & .kar-stepper__step:not(:last-child)::after {
+        top: 0.75rem;
+        inset-inline-start: 50%;
+        inset-inline-end: -50%;
+      }
+
+      /* Compact + vertical */
+
+      &.kar-stepper--vertical {
+        & .kar-stepper__step:not(:last-child)::after {
+          top: 1.5rem;
+          inset-inline-start: 0.75rem;
+          height: calc(100% - 1.5rem + var(--kar-space-sm));
+        }
+
+        & .kar-stepper__label {
+          line-height: 1.5rem;
+        }
+
+        & .kar-stepper__step:not(:last-child) {
+          padding-bottom: var(--kar-space-sm);
+        }
+      }
+    }
+
+    /* States last, so they refine the base and variant rules above */
+
+    /* Completed connector */
+
+    & .kar-stepper__step[data-state="completed"]:not(:last-child)::after {
+      background: var(--kar-color-fg);
+    }
+
+    /* States */
+
+    & .kar-stepper__step[data-state="completed"] {
+      & .kar-stepper__indicator {
+        background: var(--kar-color-fg);
+        color: var(--kar-color-bg);
+        border-color: var(--kar-color-fg);
+      }
+
+      & .kar-stepper__label {
+        color: var(--kar-color-fg);
+      }
+    }
+
+    & .kar-stepper__step[data-state="active"] {
+      & .kar-stepper__indicator {
+        border-color: var(--kar-color-fg);
+        font-weight: 700;
+      }
+
+      & .kar-stepper__label {
+        font-weight: 600;
+        color: var(--kar-color-fg);
+      }
+    }
+
+    & .kar-stepper__step[data-state="upcoming"] {
+      & .kar-stepper__indicator {
+        border-color: var(--kar-color-border);
+        color: var(--kar-color-muted);
+      }
+
+      & .kar-stepper__label {
+        color: var(--kar-color-muted);
+      }
+    }
+
+    & .kar-stepper__step[data-state="error"] {
+      & .kar-stepper__indicator {
+        border-color: var(--kar-color-danger);
+        color: var(--kar-color-danger);
+      }
+
+      & .kar-stepper__label {
+        color: var(--kar-color-danger);
+      }
+    }
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    .kar-stepper .kar-stepper__step:not(:last-child)::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+
+    .kar-stepper .kar-stepper__step[data-state="completed"] .kar-stepper__indicator {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+}

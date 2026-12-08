@@ -1,0 +1,19 @@
+/* KarUI site layout — unlayered, so it wins over the library (by design). */
+body { margin: 0; }
+.site-layout { display: flex; align-items: flex-start; }
+.site-nav {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  flex: 0 0 13rem; padding: 1rem;
+  background: var(--kar-color-subtle);
+}
+.site-logo { font-size: var(--kar-text-lg); font-weight: 700; text-decoration: none; }
+.site-nav nav { display: flex; flex-direction: column; gap: 0.125rem; margin-top: 1rem; }
+.site-nav nav a { padding: 0.25rem 0.5rem; border-radius: 9999px; text-decoration: none; color: var(--kar-color-fg); }
+.site-nav nav a:hover { background: var(--kar-color-fill); }
+.site-nav nav h2 { font-size: var(--kar-text-sm); color: var(--kar-color-muted); margin: 1rem 0.5rem 0.25rem; }
+.site-main { flex: 1; min-width: 0; max-width: 62rem; padding: 1rem 2rem 4rem; }
+.site-lead { color: var(--kar-color-muted); }
+@media (max-width: 48rem) {
+  .site-layout { flex-direction: column; }
+  .site-nav { position: static; height: auto; flex: none; width: 100%; }
+}

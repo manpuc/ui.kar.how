@@ -1,0 +1,125 @@
+@layer kar-ui.components {
+  /* Button
+
+     Variants only set these public variables. Make your own the same way, on
+     a class, a container, or an inline style:
+
+       --kar-button-tone     text / fill colour   (default: --kar-color-fg)
+       --kar-button-bg       background           (default: --kar-color-bg)
+       --kar-button-fg       text colour          (default: the tone)
+       --kar-button-border   border colour        (default: --kar-color-border)
+
+     Hover draws --kar-button-hover-shadow (a ring in the text colour by
+     default). Set it to none to turn hover off, or to any box-shadow.
+
+     The hover rule only sets the private --_hover, never a property, so other
+     components that reuse a bare <button> (a close icon, a tab) can opt out
+     with a plain box-shadow: none. */
+
+  :where(.kar-ui) button,
+  :where(.kar-ui) input:where([type="submit"]),
+  :where(.kar-ui) input:where([type="reset"]),
+  :where(.kar-ui) input:where([type="button"]),
+  .kar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kar-space-xs);
+    padding: var(--kar-space-sm) var(--kar-space-md);
+    font-family: var(--kar-font-ui);
+    font-size: inherit;
+    line-height: var(--kar-line-height);
+    text-decoration: none;
+    color: var(--kar-button-fg, var(--kar-tone, var(--kar-button-tone, var(--kar-color-fg))));
+    background: var(--kar-button-bg, var(--kar-color-fill));
+    border: none;
+    /* Pill: pressable things are pills in this fork, fields keep the
+       concentric radius — shape alone says which is which. */
+    border-radius: 9999px;
+    box-shadow: var(--_hover, none);
+    cursor: pointer;
+    transition:
+      background var(--kar-transition),
+      color var(--kar-transition),
+      border-color var(--kar-transition),
+      box-shadow var(--kar-transition);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  :where(.kar-ui) button:where(:hover),
+  :where(.kar-ui) input:where([type="submit"]:hover),
+  :where(.kar-ui) input:where([type="reset"]:hover),
+  :where(.kar-ui) input:where([type="button"]:hover),
+  .kar-button:hover {
+    --_hover: var(--kar-button-hover-shadow, none);
+    /* Borderless hover: a tint of the text colour over whatever fill the
+       variant set, instead of a ring. */
+    background-image: linear-gradient(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 10%, transparent));
+  }
+
+  /* aria-disabled covers links styled as buttons, which can't be disabled */
+
+  :where(.kar-ui) button:disabled,
+  :where(.kar-ui) input:where([type="submit"]:disabled),
+  :where(.kar-ui) input:where([type="reset"]:disabled),
+  :where(.kar-ui) input:where([type="button"]:disabled),
+  .kar-button:disabled,
+  .kar-button[aria-disabled="true"] {
+    --_hover: none;
+    opacity: var(--kar-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Variants: single classes that set variables, so they work on <button>,
+     <input>, and <a> alike and combine freely (e.g. .kar-danger + solid).
+     A tone class (.kar-danger and friends) sets --kar-tone, which colours
+     the text and border, and the fill when solid. */
+
+  .kar-button--borderless {
+    --kar-button-bg: transparent;
+    --kar-button-border: transparent;
+  }
+
+  /* Inverted fills the button with its tone. Toggle buttons use the same
+     treatment when pressed. */
+
+  .kar-button--solid,
+  :where(.kar-ui) :where([aria-pressed="true"]),
+  .kar-button[aria-pressed="true"] {
+    --kar-button-bg: var(--kar-tone, var(--kar-button-tone, var(--kar-color-fg)));
+    --kar-button-fg: var(--kar-color-bg);
+    --kar-button-border: var(--kar-tone, var(--kar-button-tone, var(--kar-color-fg)));
+  }
+
+  /* Sizes (input-qualified so they also beat the classless input rule) */
+
+  :where(.kar-ui) input.kar-button--sm,
+  .kar-button--sm {
+    padding: var(--kar-space-xs) var(--kar-space-sm);
+    font-size: var(--kar-text-sm);
+  }
+
+  :where(.kar-ui) input.kar-button--lg,
+  .kar-button--lg {
+    padding: var(--kar-space-md) var(--kar-space-lg);
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    :where(.kar-ui) [aria-pressed="true"],
+    .kar-button[aria-pressed="true"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+
+  /* Deprecated: remove in 3.0. Use .kar-danger. */
+
+  .kar-button--danger {
+    --kar-tone: var(--kar-color-danger);
+  }
+}

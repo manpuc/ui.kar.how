@@ -1,0 +1,161 @@
+@layer kar-ui.components {
+  /* Drawer */
+
+  .kar-drawer {
+    position: fixed;
+    top: 0;
+    inset-inline-end: 0;
+    bottom: 0;
+    inset-inline-start: auto;
+    width: 20rem;
+    max-width: 100vw;
+    max-height: none;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-inline-start: none;
+    border-radius: 0;
+    background: var(--kar-color-bg);
+    color: var(--kar-color-fg);
+    overflow: hidden;
+    flex-direction: column;
+
+    /* Slides in from the end edge; --_dir flips the direction in RTL */
+    --_dir: 1;
+
+    &:dir(rtl) {
+      --_dir: -1;
+    }
+
+    /* Closed state (exit animation target) */
+    transform: translateX(calc(100% * var(--_dir)));
+    transition:
+      transform var(--kar-transition-slow),
+      opacity var(--kar-transition-slow),
+      overlay var(--kar-transition-slow) allow-discrete,
+      display var(--kar-transition-slow) allow-discrete;
+
+    &[open] {
+      display: flex;
+      transform: translateX(0);
+
+      @starting-style {
+        transform: translateX(calc(100% * var(--_dir)));
+      }
+    }
+  }
+
+  /* Backdrop */
+
+  .kar-drawer::backdrop {
+    background: var(--kar-backdrop);
+    opacity: 0;
+    transition:
+      opacity var(--kar-transition-slow),
+      overlay var(--kar-transition-slow) allow-discrete,
+      display var(--kar-transition-slow) allow-discrete;
+  }
+
+  .kar-drawer[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* Position: start (the left edge in left-to-right pages) */
+
+  .kar-drawer.kar-drawer--start {
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+    border-inline-start: none;
+    border-inline-end: none;
+    transform: translateX(calc(-100% * var(--_dir)));
+
+    &[open] {
+      transform: translateX(0);
+
+      @starting-style {
+        transform: translateX(calc(-100% * var(--_dir)));
+      }
+    }
+  }
+
+  /* Sizes */
+
+  .kar-drawer.kar-drawer--sm {
+    width: 16rem;
+  }
+
+  .kar-drawer.kar-drawer--lg {
+    width: 28rem;
+  }
+
+  .kar-drawer.kar-drawer--full {
+    width: 100%;
+    border-inline-start: none;
+    border-inline-end: none;
+  }
+
+  /* Header */
+
+  .kar-drawer .kar-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kar-space-md);
+    padding: var(--kar-space-md);
+    border-bottom: none;
+    flex-shrink: 0;
+  }
+
+  /* Body */
+
+  .kar-drawer .kar-drawer__body {
+    padding: var(--kar-space-md);
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  /* Footer */
+
+  .kar-drawer .kar-drawer__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--kar-space-sm);
+    padding: var(--kar-space-md);
+    border-top: none;
+    flex-shrink: 0;
+  }
+
+  /* Close button */
+
+  .kar-drawer .kar-drawer__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Square around an icon, so the focus ring is a neat square; a word
+       instead of an icon widens it rather than spilling out */
+    height: 2em;
+    min-width: 2em;
+    padding: 0 0.125em;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: var(--kar-radius);
+    cursor: pointer;
+    color: var(--kar-color-muted);
+    transition: color var(--kar-transition);
+
+    &:hover {
+      color: var(--kar-color-fg);
+    }
+
+  }
+}

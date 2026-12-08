@@ -1,0 +1,219 @@
+@layer kar-ui.components {
+  /* Banner */
+
+  .kar-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kar-space-sm) var(--kar-space-md);
+    padding: var(--kar-space-md);
+    background: var(--kar-color-subtle);
+    border: none;
+    /* Concentric with the buttons it holds (padding --kar-space-md). */
+    border-radius: var(--kar-radius-container);
+    color: var(--kar-color-fg);
+    font-family: var(--kar-font-ui);
+
+    /* The start edge: the border modifiers below set --_start, and a tone
+       (.kar-danger and friends, or your own --kar-tone) replaces it with a
+       3px accent edge. With no tone, --_accent is invalid and --_start
+       applies. */
+    --_start: none;
+    --_accent: 3px solid var(--kar-tone);
+    font-size: var(--kar-text-sm);
+    line-height: var(--kar-line-height);
+
+    /* Content (grows to fill, pushes actions to the end) */
+
+    & .kar-banner__content {
+      flex: 1 1 16rem;
+      min-width: 0;
+
+      & > * + * {
+        margin-top: var(--kar-space-xs);
+      }
+    }
+
+    /* Actions (buttons, links) */
+
+    & .kar-banner__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--kar-space-sm);
+    }
+
+    /* Close button */
+
+    & .kar-banner__close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+
+      /* One text line tall, so the icon centres on the first line of content.
+         Square around an icon, so the focus ring is a neat square; a word
+         instead of an icon widens it rather than spilling out */
+      height: calc(1em * var(--kar-line-height));
+      min-width: calc(1em * var(--kar-line-height));
+      padding: 0 0.125em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin: 0;
+      border: none;
+      background: none;
+      box-shadow: none;
+      color: inherit;
+      cursor: pointer;
+      opacity: 0.6;
+      font-size: 1em;
+      line-height: 1;
+      transition: opacity var(--kar-transition-fast);
+
+      &:hover {
+        opacity: 1;
+      }
+
+    }
+
+    /* State: shown and hidden instantly (hidden removes it from layout) */
+
+    &[data-state="visible"] {
+      display: flex;
+    }
+
+    &[data-state="hidden"] {
+      display: none;
+    }
+
+    /* Sizes */
+
+    &.kar-banner--sm {
+      gap: var(--kar-space-xs) var(--kar-space-md);
+      padding: var(--kar-space-sm) var(--kar-space-md);
+      font-size: var(--kar-text-sm);
+
+      & .kar-banner__actions {
+        gap: var(--kar-space-xs);
+      }
+    }
+
+    /* Borders: remove all, or keep only the listed edges (combinable). A
+       tone's accent edge still shows. */
+
+    &:is(
+        .kar-banner--borderless,
+        .kar-banner--border-top,
+        .kar-banner--border-bottom,
+        .kar-banner--border-start,
+        .kar-banner--border-end
+      ) {
+      border: none;
+      --_start: none;
+    }
+
+    &.kar-banner--border-top {
+      border-top: var(--kar-border-width) solid var(--kar-color-border);
+    }
+
+    &.kar-banner--border-bottom {
+      border-bottom: var(--kar-border-width) solid var(--kar-color-border);
+    }
+
+    &.kar-banner--border-start {
+      --_start: var(--kar-border-width) solid var(--kar-color-border);
+    }
+
+    &.kar-banner--border-end {
+      border-inline-end: var(--kar-border-width) solid var(--kar-color-border);
+    }
+
+    /* Start edge: the doubled class outranks the border modifiers above */
+
+    &.kar-banner {
+      border-inline-start: var(--_accent, var(--_start));
+    }
+
+    /* Position: sticky to the top/bottom edge of its scrolling section.
+       Place --top as the section's first child and --bottom as its last. */
+
+    &.kar-banner--top,
+    &.kar-banner--bottom {
+      position: sticky;
+      z-index: 1;
+      /* Pinned banners hug their edge, so no flow spacing */
+      margin: 0;
+    }
+
+    &.kar-banner--top {
+      top: var(--kar-banner-offset, 0);
+    }
+
+    &.kar-banner--bottom {
+      bottom: var(--kar-banner-offset, 0);
+    }
+
+    /* Position: fixed to the viewport (combine with --top or --bottom) */
+
+    &.kar-banner--fixed {
+      position: fixed;
+      inset-inline-start: var(--kar-banner-offset, var(--kar-space-md));
+      inset-inline-end: var(--kar-banner-offset, var(--kar-space-md));
+      z-index: var(--kar-z-overlay);
+
+      /* Corner: a compact card at the start/end edge instead of full width */
+
+      &.kar-banner--start,
+      &.kar-banner--end {
+        max-width: var(--kar-banner-width, 28rem);
+      }
+
+      &.kar-banner--start {
+        inset-inline-end: auto;
+      }
+
+      &.kar-banner--end {
+        inset-inline-start: auto;
+      }
+
+      &.kar-banner--top {
+        top: var(--kar-banner-offset, var(--kar-space-md));
+      }
+
+      &.kar-banner--bottom {
+        bottom: var(--kar-banner-offset, var(--kar-space-md));
+      }
+    }
+  }
+
+  /* Corner banners go full width on narrow screens */
+
+  @media (max-width: 30rem) {
+    .kar-banner.kar-banner--fixed {
+      &.kar-banner--start,
+      &.kar-banner--end {
+        inset-inline-start: var(--kar-banner-offset, var(--kar-space-md));
+        inset-inline-end: var(--kar-banner-offset, var(--kar-space-md));
+        max-width: none;
+      }
+    }
+  }
+
+  /* Deprecated: remove in 3.0. Use the tone classes (.kar-danger, …). */
+
+  .kar-banner--danger {
+    --kar-tone: var(--kar-color-danger);
+  }
+
+  .kar-banner--success {
+    --kar-tone: var(--kar-color-success);
+  }
+
+  .kar-banner--warning {
+    --kar-tone: var(--kar-color-warning);
+  }
+
+  .kar-banner--info {
+    --kar-tone: var(--kar-color-info, var(--kar-color-fg));
+  }
+}

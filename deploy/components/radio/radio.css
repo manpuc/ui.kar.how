@@ -1,0 +1,136 @@
+@layer kar-ui.components {
+  /* Radio */
+
+  :where(.kar-ui) input:where([type="radio"]),
+  .kar-input:where([type="radio"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--kar-color-fill);
+    border: none;
+    /* Border included in the size, so a user's border-box reset changes nothing */
+    box-sizing: border-box;
+    /* --kar-border-width is in em, so match the surrounding text */
+    font-size: inherit;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+  }
+
+  :where(.kar-ui) input:where([type="radio"]:checked)::after,
+  .kar-input:where([type="radio"]:checked)::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: var(--kar-color-fg);
+    border-radius: 50%;
+  }
+
+  :where(.kar-ui) input:where([type="radio"]:disabled),
+  .kar-input:where([type="radio"]:disabled) {
+    opacity: var(--kar-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* A label wrapping a radio */
+
+  :where(.kar-ui) label:where(:has(> input[type="radio"])),
+  label:where(:has(> .kar-input[type="radio"])) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kar-space-sm);
+    font-size: inherit;
+    line-height: var(--kar-line-height);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  :where(.kar-ui) label:where(:has(> input[type="radio"]:disabled)),
+  label:where(:has(> .kar-input[type="radio"]:disabled)) {
+    opacity: var(--kar-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* The label already fades, so the radio inside doesn't fade twice */
+  :where(.kar-ui) label:where(:has(> input[type="radio"]:disabled)) > input,
+  label:where(:has(> .kar-input[type="radio"]:disabled)) > .kar-input {
+    opacity: 1;
+  }
+
+  /* Radio group */
+
+  .kar-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kar-space-sm);
+
+    &.kar-radio-group--horizontal {
+      flex-direction: row;
+      gap: var(--kar-space-md);
+    }
+  }
+
+  /* Radio card — content-rich selectable cards */
+
+  .kar-radio-card {
+    display: block;
+    background: var(--kar-color-subtle);
+    border: none;
+    padding: var(--kar-space-md);
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+    border-radius: var(--kar-radius);
+    overflow: hidden;
+
+    /* Visually hide the native radio input while keeping it keyboard-accessible */
+    & input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover {
+      background: var(--kar-color-subtle);
+    }
+
+    &:has(input[type="radio"]:checked) {
+      outline: calc(var(--kar-border-width) * 2) solid var(--kar-color-fg);
+      outline-offset: calc(-1 * var(--kar-border-width));
+    }
+
+    &:has(input[type="radio"]:focus-visible) {
+      outline: var(--kar-focus-ring, 2px solid var(--kar-color-focus));
+      outline-offset: var(--kar-focus-offset);
+    }
+
+    &:has(input[type="radio"]:disabled) {
+      opacity: var(--kar-disabled-opacity);
+      cursor: not-allowed;
+
+      &:hover {
+        background: transparent;
+      }
+    }
+  }
+
+  /* Radio card group — grid layout for cards */
+
+  .kar-radio-card-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--kar-space-sm);
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    :where(.kar-ui) input:where([type="radio"]:checked)::after,
+    .kar-input:where([type="radio"]:checked)::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+}

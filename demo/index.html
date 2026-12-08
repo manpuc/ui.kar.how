@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>modest-ui personal remake — demo</title>
+<link rel="stylesheet" href="../index.css">
+<style>
+  /* Demo layout only. Unlayered, so it wins over the library (by design). */
+  body { margin: 0 auto; max-width: 48rem; padding: 1rem 1rem 4rem; }
+  section { margin-top: var(--kar-gap-section); }
+  .swatches { display: grid; gap: var(--kar-gap-related); }
+  .swatch { padding: var(--kar-space-md); border-radius: var(--kar-radius-container); }
+  .swatch-0 { background: var(--kar-color-bg); }
+  .swatch-1 { background: var(--kar-color-subtle); }
+  .swatch-2 { background: var(--kar-color-fill); }
+  .swatch-3 { background: var(--kar-color-fill-strong); }
+  .flat-group > * + * { margin-top: var(--kar-gap-related); }
+  .flat-group + .flat-group { margin-top: var(--kar-gap-section); }
+  section > h2 { margin-bottom: 0.5rem; }
+  #demo-dialog { position: static; width: 100%; max-width: none; }
+  .demo-small-context { font-size: 11px; }
+</style>
+</head>
+<body class="kar-ui">
+
+<h1>modest-ui 自分用リメイク</h1>
+<p>検証用デモページ。白銀比の文字階梯、同心円の角丸、入力の16px下限、ボーダーレス（区切りは面と余白だけ）、丸いスイッチとチェックを確認するためのページです。</p>
+
+<section id="scale">
+  <h2>文字階梯（白銀比 1.414）</h2>
+  <p data-size="xs" style="font-size: var(--kar-text-xs)">text-xs 0.5rem / 8px — 装飾専用</p>
+  <p data-size="sm" style="font-size: var(--kar-text-sm)">text-sm 0.707rem / 11.3px — 注釈とラベルの下限</p>
+  <p data-size="base" style="font-size: var(--kar-text-base)">text-base 1rem / 16px — 本文</p>
+  <p data-size="lg" style="font-size: var(--kar-text-lg)">text-lg 1.414rem / 22.6px</p>
+  <p data-size="xl" style="font-size: var(--kar-text-xl)">text-xl 2rem / 32px</p>
+  <p data-size="2xl" style="font-size: var(--kar-text-2xl)">text-2xl 2.828rem</p>
+  <p data-size="3xl" style="font-size: var(--kar-text-3xl)">text-3xl 4rem</p>
+</section>
+
+<section id="headings">
+  <h2>見出し</h2>
+  <h1>h1 大見出し 45.3px</h1>
+  <h2>h2 見出し 32px</h2>
+  <h3>h3 小見出し 22.6px</h3>
+  <h4>h4 見出し 16px 太字</h4>
+  <h5>h5 見出し 16px</h5>
+  <h6>h6 見出し 11.3px</h6>
+  <p>本文は16pxです。PackBridgeのようなツール画面でも、階梯の段差で階層が付くかを見ます。</p>
+</section>
+
+<section id="nested">
+  <h2>同心円の角丸（入れ子）</h2>
+  <dialog id="demo-dialog" open>
+    <div class="kar-dialog__header">
+      <span class="kar-dialog__title">ダイアログ（外側 24px）</span>
+    </div>
+    <div class="kar-dialog__body">
+      <label for="demo-input">入力欄（内側 8px）</label>
+      <input id="demo-input" type="text" placeholder="ダイアログの余白16px + 8px = ダイアログ24px">
+      <button class="kar-button--solid" type="button">ボタン（8px）</button>
+      <p>ダイアログは段1の面です。中身は面で囲まず、余白と段2の操作面だけで組みます。</p>
+    </div>
+    <div class="kar-dialog__footer">
+      <button type="button">キャンセル</button>
+      <button class="kar-button--solid" type="button">保存</button>
+    </div>
+  </dialog>
+</section>
+
+<section id="form">
+  <h2>フォーム</h2>
+  <form>
+    <label for="f-name">名前</label>
+    <input id="f-name" type="text" placeholder="Ada">
+    <label for="f-role">役割</label>
+    <select id="f-role">
+      <option>Designer</option>
+      <option>Engineer</option>
+    </select>
+    <label for="f-note">メモ</label>
+    <textarea id="f-note" placeholder="textareaも16pxです"></textarea>
+    <label>
+      <input type="checkbox"> Subscribe
+    </label>
+    <label>
+      <input type="checkbox" role="switch"> 通知
+    </label>
+    <label>
+      <input type="checkbox" role="switch" checked> 通知オン（丸いスイッチ）
+    </label>
+    <label>
+      <input type="radio" name="demo-radio" checked> ラジオA
+    </label>
+    <label>
+      <input type="radio" name="demo-radio"> ラジオB
+    </label>
+    <div class="demo-small-context">
+      <label for="f-small">小さい文脈の中の入力欄（継承に引っ張られないか）</label>
+      <input id="f-small" type="text" placeholder="11pxの文脈でも16pxを保つ">
+    </div>
+    <button class="kar-button--solid" type="submit">送信</button>
+    <button type="button">通常ボタン</button>
+    <button class="kar-button--borderless" type="button">枠なし</button>
+    <button class="kar-button--sm" type="button">小さいボタン</button>
+  </form>
+</section>
+
+<section id="surfaces">
+  <h2>区切り: 面の段差と余白</h2>
+  <div class="swatches">
+    <div class="swatch swatch-0">段0: 地（ページ背景）</div>
+    <div class="swatch swatch-1">段1: まとまりの面 4%（グループ、バナー、details）</div>
+    <div class="swatch swatch-2">段2: 操作の面 8%（入力欄、ボタン、スイッチ）</div>
+    <div class="swatch swatch-3">段3: 強調 12%（ホバー、面の中の強調）</div>
+  </div>
+  <div class="flat-group">
+    <h3>フラットな区切りの例: グループA</h3>
+    <p>面で囲まず、見出しと余白だけで区切ります。グループ内は8px間隔です。</p>
+    <p>2つ目の要素です。</p>
+  </div>
+  <div class="flat-group">
+    <h3>グループB</h3>
+    <p>グループの間は32px空くので、線がなくても別グループだと分かります。</p>
+    <p>2つ目の要素です。</p>
+  </div>
+</section>
+
+<section id="components">
+  <h2>核コンポーネント</h2>
+
+  <div class="kar-card" id="demo-card">
+    <div class="kar-card__header">カード（使う場合だけ）</div>
+    <div class="kar-card__body">段1の面で、枠も影もありません。実画面ではまずフラットな区切りを検討します。</div>
+  </div>
+
+  <div class="kar-banner" data-state="visible">
+    <div class="kar-banner__content">バナーです。中のボタンと角が同心になっています。</div>
+    <div class="kar-banner__actions"><button type="button">確認</button></div>
+  </div>
+
+  <p>
+    <span class="kar-tag">タグ</span>
+    <span class="kar-tag kar-tag--pill">ピルタグ</span>
+    <span class="kar-tag kar-success">Live</span>
+    <span class="kar-badge">3</span>
+    <span class="kar-badge kar-badge--solid kar-danger">5</span>
+  </p>
+
+  <div class="kar-toast" data-state="visible">トースト: 変更を保存しました。<button class="kar-toast__close" type="button" aria-label="閉じる">x</button></div>
+
+  <details open>
+    <summary>details の開閉</summary>
+    <p>中身です。余白は16px、角丸は容器の24pxです。</p>
+  </details>
+
+  <table>
+    <caption>テーブルの見本</caption>
+    <thead>
+      <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ada King</td><td>Owner</td><td>Online</td></tr>
+      <tr><td>Linus T.</td><td>Engineer</td><td>Away</td></tr>
+      <tr><td>Grace H.</td><td>Engineer</td><td>Online</td></tr>
+    </tbody>
+  </table>
+
+  <p>進捗 <progress value="68" max="100">68%</progress></p>
+  <p>使用量 <meter value="0.7">70%</meter></p>
+  <p>インラインの <code>code</code> と、ブロックの例です。</p>
+  <pre>pre block
+  --kar-text-base: 1rem;</pre>
+</section>
+
+</body>
+</html>

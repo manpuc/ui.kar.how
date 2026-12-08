@@ -1,0 +1,58 @@
+@layer kar-ui.components {
+  /* Skeleton */
+
+  @keyframes kar-shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .kar-skeleton {
+    display: block;
+    height: 1em;
+    width: 100%;
+    border-radius: var(--kar-radius);
+    background: linear-gradient(
+      90deg,
+      var(--kar-color-subtle) 25%,
+      color-mix(in srgb, var(--kar-color-subtle) 50%, var(--kar-color-bg) 50%) 50%,
+      var(--kar-color-subtle) 75%
+    );
+    background-size: 200% 100%;
+    animation: kar-shimmer 1.5s ease-in-out infinite;
+
+    /* Text line placeholder */
+
+    &.kar-skeleton--text {
+      height: 1em;
+      width: 100%;
+    }
+
+    /* Heading placeholder */
+
+    &.kar-skeleton--heading {
+      height: 1.5em;
+    }
+
+    /* Circle shape — set size via inline style or custom class */
+
+    &.kar-skeleton--circle {
+      width: 1em;
+      height: 1em;
+      border-radius: 50%;
+    }
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    /* CanvasText, not GrayText: themes only promise that text colour
+       contrasts with the page, and GrayText can be close to it */
+    .kar-skeleton {
+      outline: 1px solid CanvasText;
+    }
+  }
+}

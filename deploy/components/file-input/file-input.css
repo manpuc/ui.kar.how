@@ -1,0 +1,93 @@
+@layer kar-ui.components {
+  /* File Input
+     Classless (a bare input[type="file"] inside .kar-ui) and class-based
+     (.kar-input on the input) share every rule, so both look the same. */
+
+  :where(.kar-ui) input:where([type="file"]),
+  .kar-input:where([type="file"]) {
+    display: block;
+    width: 100%;
+    color: var(--kar-color-muted);
+    cursor: pointer;
+    padding: var(--kar-space-sm);
+    font-family: var(--kar-font-ui);
+    font-size: inherit;
+    line-height: var(--kar-line-height);
+    background-color: var(--kar-color-fill);
+    border: none;
+    border-radius: var(--kar-radius);
+    transition: box-shadow var(--kar-transition);
+  }
+
+  :where(.kar-ui) input:where([type="file"]:focus),
+  .kar-input:where([type="file"]:focus) {
+    box-shadow: inset 0 0 0 2px var(--kar-color-focus);
+  }
+
+  :where(.kar-ui) input:where([type="file"]:focus-visible),
+  .kar-input:where([type="file"]:focus-visible) {
+    outline-offset: 0;
+  }
+
+  :where(.kar-ui) input:where([type="file"]:disabled),
+  .kar-input:where([type="file"]:disabled) {
+    opacity: var(--kar-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* The "Choose file" button follows the button component: same hover ring
+     and the same variables */
+
+  :where(.kar-ui) input:where([type="file"])::file-selector-button,
+  .kar-input:where([type="file"])::file-selector-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kar-space-xs);
+    padding: var(--kar-space-xs) var(--kar-space-md);
+    margin-inline-end: var(--kar-space-md);
+    font-family: var(--kar-font-ui);
+    font-size: inherit;
+    line-height: var(--kar-line-height);
+    color: var(--_fg, var(--kar-color-fg));
+    background: var(--_bg, var(--kar-color-bg));
+    box-shadow: var(--_hover, none);
+    border: none;
+    border-radius: var(--kar-radius);
+    cursor: pointer;
+    transition:
+      background var(--kar-transition),
+      color var(--kar-transition),
+      border-color var(--kar-transition),
+      box-shadow var(--kar-transition);
+  }
+
+  :where(.kar-ui) input:where([type="file"]:hover)::file-selector-button,
+  .kar-input:where([type="file"]:hover)::file-selector-button {
+    --_hover: var(--kar-button-hover-shadow, none);
+  }
+
+  :where(.kar-ui) input:where([type="file"]:disabled)::file-selector-button,
+  .kar-input:where([type="file"]:disabled)::file-selector-button {
+    --_hover: none;
+    cursor: not-allowed;
+  }
+
+  /* Variants: on the input, with or without .kar-input */
+
+  .kar-input--solid:where([type="file"])::file-selector-button {
+    --_bg: var(--kar-color-fg);
+    --_fg: var(--kar-color-bg);
+    border-color: var(--kar-color-fg);
+  }
+
+  .kar-input--borderless:where([type="file"]),
+  .kar-input--borderless:where([type="file"]):focus {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .kar-input--borderless:where([type="file"]) {
+    padding: 0;
+  }
+}

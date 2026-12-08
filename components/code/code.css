@@ -1,0 +1,14 @@
+@layer kar-ui.components {
+  /* Code - Inline code snippets */
+
+  :where(.kar-ui) code,
+  .kar-code {
+    font-family: var(--kar-font-mono);
+    font-size: 0.875em;
+    background: var(--kar-color-subtle);
+    border: none;
+    border-radius: var(--kar-radius);
+    padding: 0.125em 0.375em;
+    word-break: break-word;
+  }
+}

@@ -1,0 +1,70 @@
+@layer kar-ui.components {
+  /* Form
+
+     A light structure layer so plain forms read well: fields stack with a
+     small gap under their label and the flow gap between fields, and
+     fieldsets get a border and a legend.
+
+     Everything here has zero specificity, so any rule you write wins. Spacing
+     follows --kar-flow-space (between fields) and --kar-space-xs (label to
+     field). */
+
+  /* Fieldset */
+
+  :where(.kar-ui) fieldset,
+  .kar-fieldset {
+    min-inline-size: 0;
+    padding: var(--kar-space-md);
+    border: none;
+    border-radius: var(--kar-radius-container);
+  }
+
+  /* The content starts below the legend, not below the border line through
+     it, so the legend already adds space at the top. A smaller top padding
+     keeps the legend close to its content without the top looking heavy. */
+
+  :where(.kar-ui) fieldset:where(:has(> legend)),
+  .kar-fieldset:has(> legend) {
+    padding-block-start: var(--kar-space-sm);
+  }
+
+  :where(.kar-ui) legend,
+  .kar-legend {
+    padding-inline: var(--kar-space-xs);
+    font-weight: 600;
+  }
+
+  /* Stacking: fields get the flow gap from typography's flow rule. Here,
+     labels sit on their own line with a small gap to the field below, and a
+     <small> hint or error sits close to its field. These use a single element
+     in the selector so they beat the zero-specificity flow gap, while any
+     class you write still wins. */
+
+  :where(.kar-ui :is(form, fieldset):not([class]), .kar-form, .kar-fieldset) > label:where(:not(:has(input, select, textarea))) {
+    display: block;
+  }
+
+  :where(.kar-ui :is(form, fieldset):not([class]), .kar-form, .kar-fieldset) > label:where(:not(:has(input, select, textarea))) + * {
+    margin-block-start: var(--kar-space-xs);
+  }
+
+  :where(.kar-ui :is(form, fieldset):not([class]), .kar-form, .kar-fieldset) > :where(input, select, textarea) + small {
+    display: block;
+    margin-block-start: var(--kar-space-xs);
+  }
+
+  /* Output: a calculated value, in figures of equal width so it doesn't
+     shift about as it changes */
+
+  :where(.kar-ui) output {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Error text: when the field is invalid (aria-invalid="true", or the
+     browser's own validation once the user has interacted), the <small>
+     after it takes the error colour, matching the field's border. */
+
+  :where(.kar-ui :is(form, fieldset):not([class]), .kar-form, .kar-fieldset) > :where(input, select, textarea):where([aria-invalid="true"], :user-invalid) + small {
+    color: var(--kar-color-danger);
+  }
+}

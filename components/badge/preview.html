@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badge</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="../button/button.css" />
+    <link rel="stylesheet" href="badge.css" />
+    <link rel="stylesheet" href="../tone/tone.css" />
+    <style>
+      .badge-icon-wrapper {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5em;
+        height: 2.5em;
+        border: var(--kar-border-width) solid var(--kar-color-border);
+        border-radius: var(--kar-radius);
+        font-size: var(--kar-text-lg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-badge</span>
+            </td>
+            <td>
+              <span class="kar-badge">3</span>
+              <span class="kar-badge">12</span>
+              <span class="kar-badge">99+</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span>--solid</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-badge--solid">3</span>
+              <span class="kar-badge kar-badge--solid">12</span>
+              <span class="kar-badge kar-badge--solid">99+</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span>--subtle</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-badge--subtle">3</span>
+              <span class="kar-badge kar-badge--subtle">12</span>
+              <span class="kar-badge kar-badge--subtle">99+</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span>--dot</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-badge--dot"></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Status</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span> .kar-danger</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-danger">5</span>
+              <span class="kar-badge kar-danger kar-badge--solid">5</span>
+              <span class="kar-badge kar-danger kar-badge--subtle">5</span>
+              <span class="kar-badge kar-danger kar-badge--dot"></span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span> .kar-success</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-success">5</span>
+              <span class="kar-badge kar-success kar-badge--solid">5</span>
+              <span class="kar-badge kar-success kar-badge--subtle">5</span>
+              <span class="kar-badge kar-success kar-badge--dot"></span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span> .kar-warning</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-warning">5</span>
+              <span class="kar-badge kar-warning kar-badge--solid">5</span>
+              <span class="kar-badge kar-warning kar-badge--subtle">5</span>
+              <span class="kar-badge kar-warning kar-badge--dot"></span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span> .kar-info</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-info">5</span>
+              <span class="kar-badge kar-info kar-badge--solid">5</span>
+              <span class="kar-badge kar-info kar-badge--subtle">5</span>
+              <span class="kar-badge kar-info kar-badge--dot"></span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span>--muted</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-badge--muted">5</span>
+              <span class="kar-badge kar-badge--muted kar-badge--solid">5</span>
+              <span class="kar-badge kar-badge--muted kar-badge--subtle">5</span>
+              <span class="kar-badge kar-badge--muted kar-badge--dot"></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Sizes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span>--sm</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-badge--sm">3</span>
+              <span class="kar-badge kar-badge--solid kar-badge--sm">12</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-badge</span>
+            </td>
+            <td>
+              <span class="kar-badge">3</span>
+              <span class="kar-badge kar-badge--solid">12</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span>--lg</span>
+            </td>
+            <td>
+              <span class="kar-badge kar-badge--lg">3</span>
+              <span class="kar-badge kar-badge--solid kar-badge--lg">12</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Positioning</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-badge</span>--top-end</span>
+            </td>
+            <td>
+              <div style="display: flex; align-items: center; gap: var(--kar-space-lg)">
+                <div class="badge-icon-wrapper">
+                  &#9993;
+                  <span class="kar-badge kar-badge--solid kar-danger kar-badge--top-end">3</span>
+                </div>
+                <div class="badge-icon-wrapper">
+                  &#128276;
+                  <span class="kar-badge kar-danger kar-badge--dot kar-badge--top-end"></span>
+                </div>
+                <div style="position: relative; display: inline-flex">
+                  <button type="button" class="kar-button">Inbox</button>
+                  <span class="kar-badge kar-badge--solid kar-danger kar-badge--sm kar-badge--top-end">7</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Examples</div>
+      <div class="examples" style="gap: var(--kar-space-md)">
+        <div style="display: flex; align-items: center; gap: var(--kar-space-sm); flex-wrap: wrap">
+          <span class="kar-badge kar-badge--solid kar-danger">3</span>
+          <span class="kar-badge kar-badge--solid kar-success">✓</span>
+          <span class="kar-badge kar-badge--subtle">New</span>
+          <span class="kar-badge kar-badge--muted kar-badge--solid">0</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--kar-space-sm); flex-wrap: wrap">
+          <span style="display: inline-flex; align-items: center; gap: var(--kar-space-xs)"
+            >Online <span class="kar-badge kar-success kar-badge--dot"></span
+          ></span>
+          <span style="display: inline-flex; align-items: center; gap: var(--kar-space-xs)"
+            >Offline <span class="kar-badge kar-badge--muted kar-badge--dot"></span
+          ></span>
+          <span style="display: inline-flex; align-items: center; gap: var(--kar-space-xs)"
+            >Error <span class="kar-badge kar-danger kar-badge--dot"></span
+          ></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Default badge --&gt;
+&lt;span class="kar-badge"&gt;3&lt;/span&gt;
+
+&lt;!-- Variants --&gt;
+&lt;span class="kar-badge kar-badge--solid"&gt;12&lt;/span&gt;
+&lt;span class="kar-badge kar-badge--subtle"&gt;New&lt;/span&gt;
+&lt;span class="kar-badge kar-badge--dot"&gt;&lt;/span&gt;
+
+&lt;!-- Status colors --&gt;
+&lt;span class="kar-badge kar-danger kar-badge--solid"&gt;5&lt;/span&gt;
+&lt;span class="kar-badge kar-success"&gt;✓&lt;/span&gt;
+&lt;span class="kar-badge kar-warning"&gt;!&lt;/span&gt;
+&lt;span class="kar-badge kar-badge--muted"&gt;0&lt;/span&gt;
+
+&lt;!-- Sizes --&gt;
+&lt;span class="kar-badge kar-badge--sm"&gt;3&lt;/span&gt;
+&lt;span class="kar-badge kar-badge--lg"&gt;12&lt;/span&gt;
+
+&lt;!-- Positioned on an element --&gt;
+&lt;div style="position: relative; display: inline-flex;"&gt;
+  &lt;button class="kar-button"&gt;Inbox&lt;/button&gt;
+  &lt;span class="kar-badge kar-badge--solid kar-danger kar-badge--top-end"&gt;7&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Dot indicator --&gt;
+&lt;span class="kar-badge kar-success kar-badge--dot"&gt;&lt;/span&gt;</code></pre>
+    </div>
+  </body>
+</html>

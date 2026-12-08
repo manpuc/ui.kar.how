@@ -1,0 +1,45 @@
+@layer kar-ui.components {
+  /* Spinner */
+
+  @keyframes kar-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .kar-spinner {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: kar-spin 0.6s linear infinite;
+    vertical-align: middle;
+    flex-shrink: 0;
+
+    /* Sizes */
+
+    &.kar-spinner--sm {
+      width: 0.875em;
+      height: 0.875em;
+      border-width: 1.5px;
+    }
+
+    &.kar-spinner--lg {
+      width: 2em;
+      height: 2em;
+      border-width: 3px;
+    }
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    .kar-spinner {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      border-right-color: transparent;
+    }
+  }
+}

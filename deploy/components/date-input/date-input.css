@@ -1,0 +1,28 @@
+@layer kar-ui.components {
+  /* Date and time
+     date, time, datetime-local, month, and week inputs get the text field
+     styles from input.css (classless, or with .kar-input). These rules even
+     out what browsers add on top. */
+
+  /* Chrome pads its inner edit box, which makes these fields taller than
+     the other inputs */
+
+  :where(.kar-ui) input::-webkit-datetime-edit,
+  :where(.kar-ui) input::-webkit-datetime-edit-fields-wrapper,
+  .kar-input::-webkit-datetime-edit,
+  .kar-input::-webkit-datetime-edit-fields-wrapper {
+    padding-block: 0;
+  }
+
+  :where(.kar-ui) input::-webkit-calendar-picker-indicator,
+  .kar-input::-webkit-calendar-picker-indicator {
+    margin-block: 0;
+    padding-block: 0;
+    cursor: pointer;
+  }
+
+  :where(.kar-ui) input:where(:disabled)::-webkit-calendar-picker-indicator,
+  .kar-input:where(:disabled)::-webkit-calendar-picker-indicator {
+    cursor: not-allowed;
+  }
+}

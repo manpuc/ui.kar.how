@@ -1,0 +1,163 @@
+@layer kar-ui.components {
+  /* Tabs */
+
+  .kar-tabs {
+    display: flex;
+    flex-direction: column;
+
+    /* Tabs List */
+
+    & .kar-tabs__list {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      gap: var(--kar-space-xs);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Individual Tab */
+
+    & .kar-tabs__tab {
+      display: block;
+      padding: var(--kar-space-sm) var(--kar-space-md);
+      white-space: nowrap;
+      border: none;
+      background: none;
+      box-shadow: none;
+      cursor: pointer;
+      font-family: var(--kar-font-ui);
+      font-size: inherit;
+      line-height: var(--kar-line-height);
+      color: var(--kar-color-muted);
+      border-radius: 9999px;
+      padding: var(--kar-space-xs) var(--kar-space-md);
+      transition:
+        color var(--kar-transition),
+        background-color var(--kar-transition);
+
+      &:hover {
+        color: var(--kar-color-fg);
+        background: var(--kar-color-subtle);
+      }
+
+      /* Inside: the scrolling tab list would clip an outer ring */
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+
+      &[data-state="active"] {
+        color: var(--kar-color-bg);
+        background: var(--kar-color-fg);
+        font-weight: 600;
+      }
+
+      &[data-state="inactive"] {
+        color: var(--kar-color-muted);
+      }
+
+      &[data-disabled],
+      &[data-disabled="true"] {
+        opacity: var(--kar-disabled-opacity);
+        cursor: not-allowed;
+
+        &:hover {
+          color: var(--kar-color-muted);
+        }
+      }
+    }
+
+    /* Tab Panel */
+
+    & .kar-tabs__panel {
+      padding: var(--kar-space-md) 0;
+
+      &[data-state="inactive"] {
+        display: none;
+      }
+
+      &[data-state="active"] {
+        display: block;
+      }
+    }
+
+    /* Variant: Pills */
+
+    /* Segmented: the pills sit in a step-1 track, the active one is a
+       step-0 disc. (The plain default above is loose pills.) */
+    &.kar-tabs--pills {
+      & .kar-tabs__list {
+        background: var(--kar-color-subtle);
+        padding: var(--kar-space-xs);
+        border-radius: 9999px;
+        width: fit-content;
+      }
+
+      & .kar-tabs__tab {
+        &[data-state="active"] {
+          background: var(--kar-color-bg);
+          color: var(--kar-color-fg);
+        }
+
+        &:hover:not([data-state="active"]):not([data-disabled]) {
+          background: var(--kar-color-fill);
+          color: var(--kar-color-fg);
+        }
+      }
+    }
+
+    /* Variant: Vertical */
+
+    &.kar-tabs--vertical {
+      flex-direction: row;
+
+      & .kar-tabs__list {
+        flex-direction: column;
+        min-width: 10rem;
+      }
+
+      & .kar-tabs__tab {
+        text-align: start;
+
+        &[data-state="active"] {
+          background: var(--kar-color-fill);
+          color: var(--kar-color-fg);
+        }
+      }
+
+      & .kar-tabs__panel {
+        padding: 0 var(--kar-space-md);
+        flex: 1;
+      }
+    }
+
+    /* Variant: Compact */
+
+    &.kar-tabs--sm {
+      & .kar-tabs__tab {
+        padding: var(--kar-space-xs) var(--kar-space-sm);
+        font-size: var(--kar-text-sm);
+      }
+
+      & .kar-tabs__panel {
+        padding: var(--kar-space-sm) 0;
+      }
+    }
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    .kar-tabs.kar-tabs--pills .kar-tabs__tab[data-state="active"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

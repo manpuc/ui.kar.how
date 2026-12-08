@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="../button/button.css" />
+    <link rel="stylesheet" href="popover.css" />
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-popover</span>
+            </td>
+            <td>
+              <button type="button" class="kar-button" popovertarget="basic-popover">Default Popover</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-popover</span>--sm</span>
+            </td>
+            <td>
+              <button type="button" class="kar-button" popovertarget="small-popover">Small</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-popover</span>--lg</span>
+            </td>
+            <td>
+              <button type="button" class="kar-button" popovertarget="large-popover">Large</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-popover</span>--anchored</span>
+            </td>
+            <td>
+              <button type="button" id="anchor-btn" class="kar-button" popovertarget="anchored-popover">Anchored</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Attributes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">popover</span>
+            </td>
+            <td>Auto-dismiss popover (closes on outside click or ESC)</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">popover="manual"</span>
+            </td>
+            <td>Manual popover (requires explicit close)</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">popovertarget="id"</span>
+            </td>
+            <td>On a button: toggles the popover with that id, no JavaScript needed</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">commandfor="id" command="…"</span>
+            </td>
+            <td>On a button: <code class="kar-code">toggle-popover</code>, <code class="kar-code">show-popover</code>, or <code class="kar-code">hide-popover</code>. Also opens and closes dialogs</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">anchor="id"</span>
+            </td>
+            <td>Anchors popover to an element (use with --anchored)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Classless (inside .kar-ui container) --&gt;
+&lt;div class="kar-ui"&gt;
+  &lt;button popovertarget="my-popover"&gt;Toggle Popover&lt;/button&gt;
+
+  &lt;div id="my-popover" popover&gt;
+    &lt;p&gt;Popover content&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Class-based, opened with the command attributes (no JavaScript) --&gt;
+&lt;button commandfor="menu" command="toggle-popover"&gt;Open Menu&lt;/button&gt;
+
+&lt;div id="menu" class="kar-popover" popover&gt;
+  &lt;p&gt;Menu content&lt;/p&gt;
+  &lt;button commandfor="menu" command="hide-popover"&gt;Close&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- Anchored popover --&gt;
+&lt;button id="trigger" popovertarget="anchored"&gt;Open Menu&lt;/button&gt;
+
+&lt;div id="anchored" class="kar-popover kar-popover--anchored" popover anchor="trigger"&gt;
+  &lt;p&gt;Anchored below the button&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Manual popover --&gt;
+&lt;div id="manual" class="kar-popover" popover="manual"&gt;
+  &lt;p&gt;Won't close on outside click&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <!-- Popover elements -->
+    <div id="basic-popover" class="kar-popover" popover>
+      <p style="margin: 0">This is a default popover. Click outside or press ESC to close.</p>
+    </div>
+
+    <div id="small-popover" class="kar-popover kar-popover--sm" popover>Compact popover</div>
+
+    <div id="large-popover" class="kar-popover kar-popover--lg" popover>
+      <h3 style="margin: 0 0 0.5rem 0">Large Popover</h3>
+      <p style="margin: 0">This is a larger popover with more room for content.</p>
+    </div>
+
+    <div id="anchored-popover" class="kar-popover kar-popover--anchored kar-popover--sm" popover anchor="anchor-btn">
+      <div style="display: flex; flex-direction: column; gap: 0.25rem">
+        <a href="#edit" style="text-decoration: none; color: inherit">Edit</a>
+        <a href="#duplicate" style="text-decoration: none; color: inherit">Duplicate</a>
+        <a href="#delete" style="text-decoration: none; color: inherit">Delete</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+@layer kar-ui.components {
+  /* Badge */
+
+  .kar-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6em;
+    padding: 0.25em 0.375em;
+    font-size: var(--kar-text-sm);
+    font-family: var(--kar-font-ui);
+    line-height: 1;
+    border-radius: 9999px;
+    background: var(--kar-color-subtle);
+    border: none;
+    color: var(--kar-tone, var(--kar-color-fg));
+    white-space: nowrap;
+    vertical-align: middle;
+    box-sizing: border-box;
+
+    /* Tone (.kar-danger and friends, or your own --kar-tone) colours the
+       text and border, and each variant below. Subtle tints the background
+       with 10% of the tone; with no tone, --_tone-subtle is invalid and
+       falls back to --kar-color-subtle. */
+    --_tone-subtle: color-mix(in srgb, var(--kar-tone) 10%, transparent);
+
+    /* Variants */
+
+    &.kar-badge--solid {
+      background: var(--kar-tone, var(--kar-color-fg));
+      color: var(--kar-color-bg);
+      border-color: var(--kar-tone, var(--kar-color-fg));
+    }
+
+    &.kar-badge--subtle {
+      background: var(--_tone-subtle, var(--kar-color-subtle));
+      border-color: transparent;
+    }
+
+    &.kar-badge--dot {
+      width: 0.6em;
+      height: 0.6em;
+      min-width: 0;
+      padding: 0;
+      font-size: var(--kar-text-base);
+      background: var(--kar-tone, var(--kar-color-fg));
+      border-color: transparent;
+      overflow: hidden;
+      text-indent: -9999px;
+    }
+
+    /* Muted: a quieter badge rather than a status, so it stays a modifier */
+
+    &.kar-badge--muted {
+      --kar-tone: var(--kar-color-muted);
+      --_tone-subtle: var(--kar-color-subtle);
+    }
+
+    /* Sizes */
+
+    &.kar-badge--sm {
+      /* Padding only: 0.625rem was off-scale, and readable text bottoms
+         out at --kar-text-sm in the silver scale. */
+      min-width: 1.5em;
+      padding: 0.2em 0.3em;
+    }
+
+    &.kar-badge--lg {
+      font-size: var(--kar-text-sm);
+      padding: 0.3em 0.5em;
+    }
+
+    /* Positioning */
+
+    /* Corner badge at the top end; --_dir flips the nudge in RTL */
+    &.kar-badge--top-end {
+      --_dir: 1;
+
+      &:dir(rtl) {
+        --_dir: -1;
+      }
+
+      position: absolute;
+      top: 0;
+      inset-inline-end: 0;
+      transform: translate(calc(50% * var(--_dir)), -50%);
+      z-index: 1;
+    }
+  }
+
+  /* Deprecated: remove in 3.0. Use the tone classes (.kar-danger, …). */
+
+  .kar-badge--danger {
+    --kar-tone: var(--kar-color-danger);
+  }
+
+  .kar-badge--success {
+    --kar-tone: var(--kar-color-success);
+  }
+
+  .kar-badge--warning {
+    --kar-tone: var(--kar-color-warning);
+  }
+
+  .kar-badge--info {
+    --kar-tone: var(--kar-color-info, var(--kar-color-fg));
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    .kar-badge.kar-badge--dot {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+}

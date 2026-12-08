@@ -1,0 +1,104 @@
+@layer kar-ui.components {
+  /* Toast */
+
+  .kar-toast {
+    display: flex;
+    align-items: center;
+    gap: var(--kar-space-sm);
+    padding: var(--kar-space-sm) var(--kar-space-md);
+    background: var(--kar-color-subtle);
+    border: none;
+    /* A tone (.kar-danger and friends, or your own --kar-tone) draws a 3px
+       accent edge at the start. With no tone, --_accent is invalid and the
+       normal border applies. */
+    --_accent: 3px solid var(--kar-tone);
+    border-inline-start: var(--_accent, none);
+    /* Concentric: block padding is --kar-space-sm. */
+    border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
+    color: var(--kar-color-fg);
+    font-family: var(--kar-font-ui);
+    font-size: var(--kar-text-sm);
+    line-height: var(--kar-line-height);
+    transition:
+      opacity var(--kar-transition-slow),
+      visibility var(--kar-transition-slow);
+
+    /* State: visible */
+
+    &[data-state="visible"] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* State: hidden */
+
+    &[data-state="hidden"] {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  /* Toast close button */
+
+  .kar-toast__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.125em;
+    margin: 0;
+    margin-inline-start: auto;
+    /* Square around an icon, so the focus ring is a neat square; a word
+       instead of an icon widens it rather than spilling out */
+    height: 1.5em;
+    min-width: 1.5em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.6;
+    font-size: 1em;
+    line-height: 1;
+    transition: opacity var(--kar-transition-fast);
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  /* Toast group (stacking container) */
+
+  .kar-toast-group {
+    position: fixed;
+    bottom: var(--kar-space-md);
+    inset-inline-end: var(--kar-space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--kar-space-sm);
+    z-index: calc(var(--kar-z-overlay) + 1);
+  }
+
+  /* Deprecated: remove in 3.0. Use the tone classes (.kar-danger, …). */
+
+  .kar-toast--danger {
+    --kar-tone: var(--kar-color-danger);
+  }
+
+  .kar-toast--success {
+    --kar-tone: var(--kar-color-success);
+  }
+
+  .kar-toast--warning {
+    --kar-tone: var(--kar-color-warning);
+  }
+
+  .kar-toast--info {
+    --kar-tone: var(--kar-color-info, var(--kar-color-fg));
+  }
+}

@@ -1,0 +1,58 @@
+@layer kar-ui.components {
+  /* Pre — block code/JSON display */
+
+  :where(.kar-ui) pre,
+  .kar-pre {
+    display: block;
+    padding: var(--kar-space-md);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    font-family: var(--kar-font-mono);
+    font-size: var(--kar-text-sm);
+    line-height: var(--kar-line-height);
+    color: var(--kar-color-fg);
+    background-color: var(--kar-color-subtle);
+    border: none;
+    border-radius: var(--kar-radius);
+    tab-size: 2;
+  }
+
+  /* Nested code inside pre — reset styles */
+
+  :where(.kar-ui) pre code,
+  :where(.kar-ui) pre .kar-code,
+  .kar-pre code,
+  .kar-pre .kar-code {
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    font-size: inherit;
+    word-break: break-word;
+  }
+
+  /* Variants */
+
+  :where(.kar-ui) pre.kar-pre--borderless,
+  .kar-pre.kar-pre--borderless {
+    border: none;
+  }
+
+  :where(.kar-ui) pre.kar-pre--sm,
+  .kar-pre.kar-pre--sm {
+    padding: var(--kar-space-sm);
+  }
+
+  /* Allow horizontal scroll if explicitly needed */
+
+  :where(.kar-ui) pre.kar-pre--scroll,
+  .kar-pre.kar-pre--scroll {
+    overflow-x: auto;
+    overflow-wrap: normal;
+    word-wrap: normal;
+    word-break: normal;
+    white-space: pre;
+  }
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbar — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Toolbar</h1>
+<p class="site-lead">A wrapping row of controls with groups, attached (segmented) groups, separators, and a spacer to push actions to the end. Toggle buttons use aria-pressed.</p>
+<p><code>.kar-toolbar</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Structure</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-toolbar</span>
+            </td>
+            <td>Wrapping row of controls. Form controls inside size to their content</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar</span>__group</span>
+            </td>
+            <td>Keeps related controls together with a tighter gap</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar</span>__spacer</span>
+            </td>
+            <td>Empty element that pushes everything after it to the far end</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar</span>__separator</span>
+            </td>
+            <td>Vertical rule between groups. Use on <code class="kar-code">&lt;hr&gt;</code> or an element with <code class="kar-code">role="separator"</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Modifiers &amp; States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class / Attribute</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar__group</span>--attached</span>
+            </td>
+            <td>
+              <div class="kar-toolbar">
+                <div class="kar-toolbar__group kar-toolbar__group--attached">
+                  <button type="button" class="kar-button kar-button--sm">Day</button>
+                  <button type="button" class="kar-button kar-button--sm">Week</button>
+                  <button type="button" class="kar-button kar-button--sm">Month</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">aria-pressed="true"</span>
+            </td>
+            <td>
+              <div class="kar-toolbar">
+                <div class="kar-toolbar__group kar-toolbar__group--attached">
+                  <button type="button" class="kar-button kar-button--sm" aria-pressed="true">List</button>
+                  <button type="button" class="kar-button kar-button--sm" aria-pressed="false">Grid</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toolbar</span>--bordered</span>
+            </td>
+            <td>
+              <div class="kar-toolbar kar-toolbar--bordered">
+                <button type="button" class="kar-button kar-button--sm kar-button--borderless">Undo</button>
+                <button type="button" class="kar-button kar-button--sm kar-button--borderless">Redo</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Table Toolbar</div>
+      <div class="kar-toolbar">
+        <input type="search" class="kar-input" placeholder="Search customers…" aria-label="Search customers" />
+        <select class="kar-dropdown" aria-label="Status">
+          <option>All statuses</option>
+          <option>Active</option>
+          <option>Churned</option>
+        </select>
+        <div class="kar-toolbar__spacer"></div>
+        <div class="kar-toolbar__group">
+          <button type="button" class="kar-button">Export</button>
+          <button type="button" class="kar-button kar-button--solid">Add customer</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--kar-space-xl); padding-top: var(--kar-space-lg); border-top: 2px dashed var(--kar-color-border)">
+      <div class="section-header" style="margin-bottom: 0">Interactive Demo: Formatting Toolbar</div>
+      <p style="font-size: var(--kar-text-xs); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
+        <code class="kar-code">role="toolbar"</code> tells assistive tech to expect arrow-key navigation, so the JavaScript below toggles
+        <code class="kar-code">aria-pressed</code> and adds a roving <code class="kar-code">tabindex</code>: Tab enters the toolbar once,
+        arrows move between controls. It is <strong>not</strong> part of modest-ui. If you don&rsquo;t add arrow-key handling, leave
+        <code class="kar-code">role="toolbar"</code> off and use a plain container.
+      </p>
+
+      <div class="kar-toolbar kar-toolbar--bordered" role="toolbar" aria-label="Text formatting" id="demo-toolbar">
+        <div class="kar-toolbar__group kar-toolbar__group--attached">
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-style="fontWeight:bold">
+            <strong>B</strong>
+          </button>
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-style="fontStyle:italic">
+            <em>I</em>
+          </button>
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-style="textDecoration:underline">
+            <span style="text-decoration: underline">U</span>
+          </button>
+        </div>
+        <hr class="kar-toolbar__separator" />
+        <div class="kar-toolbar__group kar-toolbar__group--attached">
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="true" data-align="left">Left</button>
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-align="center">Center</button>
+          <button type="button" class="kar-button kar-button--sm" aria-pressed="false" data-align="right">Right</button>
+        </div>
+        <div class="kar-toolbar__spacer"></div>
+        <button type="button" class="kar-button kar-button--sm kar-button--borderless" id="demo-reset">Reset</button>
+      </div>
+
+      <div class="preview-editor" id="demo-editor">The quick brown fox jumps over the lazy dog.</div>
+
+      <details class="kar-details kar-details--borderless" style="margin-top: var(--kar-space-md)">
+        <summary>Demo source</summary>
+        <pre class="kar-pre" style="margin-top: var(--kar-space-sm)"><code>const toolbar = document.querySelector("#toolbar");
+const items = [...toolbar.querySelectorAll("button")];
+
+// Roving tabindex: only one control is in the tab order at a time
+items.forEach((item, i) =&gt; (item.tabIndex = i === 0 ? 0 : -1));
+
+toolbar.addEventListener("keydown", (event) =&gt; {
+  const keys = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" };
+  if (!(event.key in keys)) return;
+  event.preventDefault();
+
+  const current = items.indexOf(document.activeElement);
+  const step = keys[event.key];
+  const next =
+    step === "first" ? 0 :
+    step === "last" ? items.length - 1 :
+    (current + step + items.length) % items.length;
+
+  items[current].tabIndex = -1;
+  items[next].tabIndex = 0;
+  items[next].focus();
+});
+
+// Independent toggles (bold, italic, underline)
+toolbar.querySelectorAll("[data-style]").forEach((button) =&gt; {
+  button.addEventListener("click", () =&gt; {
+    const pressed = button.getAttribute("aria-pressed") === "true";
+    button.setAttribute("aria-pressed", String(!pressed));
+  });
+});
+
+// Exclusive toggles (alignment): exactly one is pressed
+const alignButtons = toolbar.querySelectorAll("[data-align]");
+alignButtons.forEach((button) =&gt; {
+  button.addEventListener("click", () =&gt; {
+    alignButtons.forEach((b) =&gt; b.setAttribute("aria-pressed", String(b === button)));
+  });
+});</code></pre>
+      </details>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Filters on the left, actions pushed to the right --&gt;
+&lt;div class="kar-toolbar"&gt;
+  &lt;input type="search" class="kar-input" placeholder="Search…" aria-label="Search" /&gt;
+  &lt;div class="kar-toolbar__spacer"&gt;&lt;/div&gt;
+  &lt;div class="kar-toolbar__group"&gt;
+    &lt;button class="kar-button"&gt;Export&lt;/button&gt;
+    &lt;button class="kar-button kar-button--solid"&gt;Add&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Attached toggle group with a separator --&gt;
+&lt;div class="kar-toolbar kar-toolbar--bordered" role="toolbar" aria-label="Formatting"&gt;
+  &lt;div class="kar-toolbar__group kar-toolbar__group--attached"&gt;
+    &lt;button class="kar-button kar-button--sm" aria-pressed="true"&gt;B&lt;/button&gt;
+    &lt;button class="kar-button kar-button--sm" aria-pressed="false"&gt;I&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;hr class="kar-toolbar__separator" /&gt;
+  &lt;button class="kar-button kar-button--sm kar-button--borderless"&gt;Undo&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

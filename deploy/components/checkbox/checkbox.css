@@ -1,0 +1,159 @@
+@layer kar-ui.components {
+  /* Checkbox
+     A checkbox with role="switch" is drawn as a toggle (below) instead. */
+
+  :where(.kar-ui) input:where([type="checkbox"]:not([role="switch"])),
+  .kar-input:where([type="checkbox"]:not([role="switch"])) {
+    -webkit-appearance: none;
+    appearance: none;
+    /* Border included in the size, so a user's border-box reset changes nothing */
+    box-sizing: border-box;
+    /* --kar-border-width is in em, so match the surrounding text even
+       outside .kar-ui, where inputs default to a smaller font */
+    font-size: inherit;
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--kar-color-fill);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: border-color var(--kar-transition);
+  }
+
+  :where(.kar-ui) input:where([type="checkbox"]:not([role="switch"]):checked)::after,
+  .kar-input:where([type="checkbox"]:not([role="switch"]):checked)::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: var(--kar-color-fg);
+    border-radius: 50%;
+  }
+
+  :where(.kar-ui) input:where([type="checkbox"]:disabled),
+  .kar-input:where([type="checkbox"]:disabled) {
+    opacity: var(--kar-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* A label wrapping a checkbox or toggle */
+
+  :where(.kar-ui) label:where(:has(> input[type="checkbox"])),
+  label:where(:has(> .kar-input[type="checkbox"])) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kar-space-sm);
+    font-size: inherit;
+    line-height: var(--kar-line-height);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  :where(.kar-ui) label:where(:has(> input[type="checkbox"]:disabled)),
+  label:where(:has(> .kar-input[type="checkbox"]:disabled)) {
+    opacity: var(--kar-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* The label already fades, so the control inside doesn't fade twice */
+  :where(.kar-ui) label:where(:has(> input[type="checkbox"]:disabled)) > input,
+  label:where(:has(> .kar-input[type="checkbox"]:disabled)) > .kar-input {
+    opacity: 1;
+  }
+
+  /* Toggle: a checkbox with role="switch", which is also what makes screen
+     readers announce it as a switch */
+
+  :where(.kar-ui) input:where([type="checkbox"][role="switch"]),
+  .kar-input:where([type="checkbox"][role="switch"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    /* Border included in the size, so a user's border-box reset changes nothing */
+    box-sizing: border-box;
+    /* --kar-border-width is in em, so match the surrounding text even
+       outside .kar-ui, where inputs default to a smaller font */
+    font-size: inherit;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 1.625rem;
+    background: var(--kar-color-fill);
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    position: relative;
+    transition:
+      background var(--kar-transition),
+      border-color var(--kar-transition);
+
+    /* The thumb slides towards the end edge; --_dir flips it in RTL */
+    --_dir: 1;
+
+    &:dir(rtl) {
+      --_dir: -1;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      height: 1.25rem;
+      width: 1.25rem;
+      inset-inline-start: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--kar-color-muted);
+      border-radius: 50%;
+      transition:
+        transform var(--kar-transition),
+        background var(--kar-transition);
+    }
+
+    &:checked {
+      background: var(--kar-color-fg);
+
+      &::before {
+        transform: translateY(-50%) translateX(calc(1.375rem * var(--_dir)));
+        background: var(--kar-color-bg);
+      }
+    }
+
+    &:disabled {
+      opacity: var(--kar-disabled-opacity);
+      cursor: not-allowed;
+    }
+
+  }
+
+  /* The switch is a pill by default (this fork); upstream's square track
+     and the .kar-input--pill variant are gone. */
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    :where(.kar-ui) input:where([type="checkbox"]:not([role="switch"]):checked)::after,
+    .kar-input:where([type="checkbox"]:not([role="switch"]):checked)::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+
+    :where(.kar-ui) input:where([type="checkbox"][role="switch"]),
+    .kar-input:where([type="checkbox"][role="switch"]) {
+      forced-color-adjust: none;
+      background: Canvas;
+      border-color: CanvasText;
+
+      &::before {
+        background: CanvasText;
+      }
+
+      &:checked {
+        background: Highlight;
+        border-color: Highlight;
+
+        &::before {
+          background: HighlightText;
+        }
+      }
+    }
+  }
+}

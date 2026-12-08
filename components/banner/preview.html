@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banner</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="../button/button.css" />
+    <link rel="stylesheet" href="../details/details.css" />
+    <link rel="stylesheet" href="banner.css" />
+    <link rel="stylesheet" href="../tone/tone.css" />
+    <style>
+      .preview-stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--kar-space-sm);
+      }
+
+      /* A scrolling "section" to show sticky positioning */
+      .preview-scroll {
+        height: 16rem;
+        overflow-y: auto;
+        border: var(--kar-border-width) dotted color-mix(in srgb, var(--kar-color-border) 30%, transparent);
+      }
+
+      .preview-scroll-body {
+        padding: var(--kar-space-md);
+        font-size: var(--kar-text-sm);
+        color: var(--kar-color-muted);
+
+        & > * + * {
+          margin-top: var(--kar-space-sm);
+        }
+      }
+
+      .preview-log {
+        min-height: 6rem;
+        margin-top: var(--kar-space-sm);
+      }
+
+      /* Leave room so the fixed demo banner never covers the usage block */
+      body {
+        padding-bottom: 10rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Structure</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-banner</span>
+            </td>
+            <td>
+              Banner container. Use a <code class="kar-code">&lt;section&gt;</code> with an <code class="kar-code">aria-label</code>
+              for persistent banners (cookies), or <code class="kar-code">role="status"</code> / <code class="kar-code">role="alert"</code>
+              for messages that appear at runtime
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>__content</span>
+            </td>
+            <td>Message text. Grows to fill the row and pushes actions to the end</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>__actions</span>
+            </td>
+            <td>Group of buttons or links. Wraps below the content on narrow screens</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>__close</span>
+            </td>
+            <td>Dismiss button</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Data Attribute</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">data-state="visible"</span>
+            </td>
+            <td>Banner is shown</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">data-state="hidden"</span>
+            </td>
+            <td>Banner is hidden and removed from layout (<code class="kar-code">display: none</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <div class="preview-stack">
+        <section class="kar-banner" aria-label="Announcement">
+          <div class="kar-banner__content">Default banner, no variant.</div>
+          <button type="button" class="kar-banner__close" aria-label="Dismiss">✕</button>
+        </section>
+
+        <section class="kar-banner kar-info" aria-label="Information">
+          <div class="kar-banner__content"><span class="class-name">info</span>: scheduled maintenance on Sunday at 02:00 UTC.</div>
+          <button type="button" class="kar-banner__close" aria-label="Dismiss">✕</button>
+        </section>
+
+        <section class="kar-banner kar-success" aria-label="Success">
+          <div class="kar-banner__content"><span class="class-name">success</span>: your account has been verified.</div>
+          <button type="button" class="kar-banner__close" aria-label="Dismiss">✕</button>
+        </section>
+
+        <section class="kar-banner kar-warning" aria-label="Warning">
+          <div class="kar-banner__content"><span class="class-name">warning</span>: your trial ends in 3 days.</div>
+          <div class="kar-banner__actions">
+            <button type="button" class="kar-button kar-button--sm">Upgrade</button>
+          </div>
+        </section>
+
+        <section class="kar-banner kar-danger" aria-label="Danger">
+          <div class="kar-banner__content"><span class="class-name">danger</span>: we couldn&rsquo;t process your last payment.</div>
+          <div class="kar-banner__actions">
+            <button type="button" class="kar-button kar-button--sm">Update card</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">With Actions</div>
+      <section class="kar-banner" aria-label="Cookie consent">
+        <div class="kar-banner__content">
+          <strong>We use cookies</strong>
+          <p>We use analytics cookies to understand how the site is used. You can accept or reject them.</p>
+        </div>
+        <div class="kar-banner__actions">
+          <button type="button" class="kar-button kar-button--sm">Reject</button>
+          <button type="button" class="kar-button kar-button--sm kar-button--solid">Accept</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Sizes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.kar-banner</span></td>
+            <td>
+              <div class="kar-banner">
+                <div class="kar-banner__content">Default size.</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>--sm</span>
+            </td>
+            <td>
+              <div class="kar-banner kar-banner--sm">
+                <div class="kar-banner__content">Compact padding and smaller text.</div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Borders</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>--borderless</span>
+            </td>
+            <td>
+              <div class="kar-banner kar-banner--borderless" style="background: var(--kar-color-subtle)">
+                <div class="kar-banner__content">No border.</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>--border-top</span>
+            </td>
+            <td>
+              <div class="kar-banner kar-banner--border-top">
+                <div class="kar-banner__content">Top edge only.</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>--border-bottom</span>
+            </td>
+            <td>
+              <div class="kar-banner kar-banner--border-bottom">
+                <div class="kar-banner__content">Bottom edge only.</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>--border-start</span><br />
+              <span class="class-name"><span class="dim">.kar-banner</span>--border-end</span>
+            </td>
+            <td>
+              <div class="kar-banner kar-banner--border-start kar-banner--border-end">
+                <div class="kar-banner__content">Start and end edges. Edge classes combine.</div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="footnote">
+        Any border class removes the other edges. A tone's accent edge (<code class="kar-code">.kar-success</code>, <code class="kar-code">.kar-danger</code>, and so on) is always kept.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Positions</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.kar-banner</span></td>
+            <td>In the flow of the page (default)</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>--top</span><br />
+              <span class="class-name"><span class="dim">.kar-banner</span>--bottom</span>
+            </td>
+            <td>
+              Sticks to the top or bottom edge of its section while it scrolls. Place <code class="kar-code">--top</code> as the
+              section&rsquo;s first child and <code class="kar-code">--bottom</code> as its last
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>--fixed</span>
+            </td>
+            <td>Fixed to the viewport. Combine with <code class="kar-code">--top</code> or <code class="kar-code">--bottom</code></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-banner</span>--start</span><br />
+              <span class="class-name"><span class="dim">.kar-banner</span>--end</span>
+            </td>
+            <td>
+              With <code class="kar-code">--fixed</code>: a compact card in the start or end corner instead of full width. Goes full
+              width below <code class="kar-code">30rem</code>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">--kar-banner-offset</span>
+            </td>
+            <td>
+              Distance from the edge. Defaults to <code class="kar-code">0</code> for sticky and
+              <code class="kar-code">var(--kar-space-md)</code> for fixed. Set to <code class="kar-code">0</code> for an edge-to-edge
+              fixed banner
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">--kar-banner-width</span>
+            </td>
+            <td>Maximum width of a corner banner. Defaults to <code class="kar-code">28rem</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Sticky in a Section</div>
+      <div class="preview-scroll">
+        <section class="kar-banner kar-banner--top kar-banner--border-bottom kar-info" aria-label="Section notice">
+          <div class="kar-banner__content"><span class="class-name">--top</span> stays pinned while this section scrolls.</div>
+        </section>
+        <div class="preview-scroll-body">
+          <p>Scroll this section. The banners stay attached to its top and bottom edges but never leave it.</p>
+          <p>Sticky banners take up space in the layout, so they never overlap the first or last line of content.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <section class="kar-banner kar-banner--bottom kar-banner--border-top" aria-label="Section actions">
+          <div class="kar-banner__content"><span class="class-name">--bottom</span> stays pinned to the bottom edge.</div>
+          <div class="kar-banner__actions">
+            <button type="button" class="kar-button kar-button--sm kar-button--solid">Continue</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--kar-space-xl); padding-top: var(--kar-space-lg); border-top: 2px dashed var(--kar-color-border)">
+      <div class="section-header" style="margin-bottom: 0">Interactive Demo: Cookie Consent</div>
+      <p style="font-size: var(--kar-text-xs); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
+        A fixed corner cookie banner (<code class="kar-code">--fixed --bottom --end --sm</code>) wired to Google Analytics
+        <a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank" rel="noopener">Consent Mode</a>. The
+        JavaScript below is <strong>not</strong> part of modest-ui &mdash; it&rsquo;s an example of the logic you&rsquo;d add where you use
+        the banner. The CSS only responds to <code class="kar-code">data-state</code>. This demo doesn&rsquo;t load Google Analytics; the
+        calls it would send are logged below instead.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--kar-space-sm)">
+        <button type="button" class="kar-button kar-button--sm" id="demo-cookie-reset">Reset consent</button>
+      </div>
+
+      <pre class="kar-pre preview-log"><code id="demo-cookie-log"></code></pre>
+
+      <details class="kar-details kar-details--borderless" style="margin-top: var(--kar-space-md)">
+        <summary>Demo source</summary>
+        <pre class="kar-pre" style="margin-top: var(--kar-space-sm)"><code>&lt;!-- 1. In &lt;head&gt;, before the GA tag: deny everything by default --&gt;
+&lt;script&gt;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+  });
+&lt;/script&gt;
+&lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"&gt;&lt;/script&gt;
+&lt;script&gt;
+  gtag("js", new Date());
+  gtag("config", "G-XXXXXXXXXX");
+&lt;/script&gt;
+
+&lt;!-- 2. The banner, hidden until we know there's no stored choice --&gt;
+&lt;section class="kar-banner kar-banner--sm kar-banner--fixed kar-banner--bottom kar-banner--end"
+     id="cookie-banner" data-state="hidden" aria-label="Cookie consent"&gt;
+  &lt;p class="kar-banner__content"&gt;
+    We use Google Analytics cookies to see how the site is used.
+    &lt;a href="/privacy/"&gt;Privacy&lt;/a&gt;
+  &lt;/p&gt;
+  &lt;div class="kar-banner__actions"&gt;
+    &lt;button class="kar-button kar-button--sm kar-button--solid" data-consent="granted"&gt;Accept&lt;/button&gt;
+    &lt;button class="kar-button kar-button--sm kar-button--borderless" data-consent="denied"&gt;Decline&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 3. Show the banner, store the choice, update GA --&gt;
+&lt;script&gt;
+  const STORAGE_KEY = "cookie-consent";
+  const banner = document.querySelector("#cookie-banner");
+
+  function readConsent() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
+  }
+
+  function applyConsent(value) {
+    gtag("consent", "update", {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value,
+    });
+  }
+
+  function choose(value) {
+    try { localStorage.setItem(STORAGE_KEY, value); } catch {}
+    applyConsent(value);
+    banner.setAttribute("data-state", "hidden");
+  }
+
+  banner.querySelectorAll("[data-consent]").forEach((btn) =&gt; {
+    btn.addEventListener("click", () =&gt; choose(btn.dataset.consent));
+  });
+
+  const stored = readConsent();
+  if (stored) {
+    applyConsent(stored);
+  } else {
+    banner.setAttribute("data-state", "visible");
+  }
+&lt;/script&gt;</code></pre>
+      </details>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- In the flow of the page --&gt;
+&lt;section class="kar-banner kar-info" aria-label="Announcement"&gt;
+  &lt;div class="kar-banner__content"&gt;Scheduled maintenance on Sunday.&lt;/div&gt;
+  &lt;button class="kar-banner__close" aria-label="Dismiss"&gt;✕&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;!-- Sticky to the top of a scrolling section --&gt;
+&lt;section style="overflow-y: auto"&gt;
+  &lt;div class="kar-banner kar-banner--top kar-banner--border-bottom"&gt;...&lt;/div&gt;
+  ...
+&lt;/section&gt;
+
+&lt;!-- Fixed to the bottom of the viewport (cookie consent) --&gt;
+&lt;section class="kar-banner kar-banner--fixed kar-banner--bottom"
+     data-state="visible" aria-label="Cookie consent"&gt;
+  &lt;div class="kar-banner__content"&gt;We use analytics cookies.&lt;/div&gt;
+  &lt;div class="kar-banner__actions"&gt;
+    &lt;button class="kar-button kar-button--sm"&gt;Reject&lt;/button&gt;
+    &lt;button class="kar-button kar-button--sm kar-button--solid"&gt;Accept&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- Compact card fixed to the bottom-right corner --&gt;
+&lt;section class="kar-banner kar-banner--sm kar-banner--fixed kar-banner--bottom kar-banner--end"
+     data-state="visible" aria-label="Cookie consent"&gt;...&lt;/section&gt;
+
+&lt;!-- Edge-to-edge fixed banner --&gt;
+&lt;div class="kar-banner kar-banner--fixed kar-banner--top" style="--kar-banner-offset: 0"&gt;...&lt;/div&gt;
+
+&lt;!-- Example JS --&gt;
+&lt;script&gt;
+  function showBanner(el) {
+    el.setAttribute("data-state", "visible");
+  }
+  function hideBanner(el) {
+    el.setAttribute("data-state", "hidden");
+  }
+&lt;/script&gt;</code></pre>
+    </div>
+
+    <!-- Interactive demo banner -->
+    <section
+      class="kar-banner kar-banner--sm kar-banner--fixed kar-banner--bottom kar-banner--end"
+      id="demo-cookie-banner"
+      data-state="hidden"
+      aria-label="Cookie consent"
+    >
+      <p class="kar-banner__content">
+        We use Google Analytics cookies to see how the site is used.
+        <a href="#privacy" style="color: inherit">Privacy</a>
+      </p>
+      <div class="kar-banner__actions">
+        <button type="button" class="kar-button kar-button--sm kar-button--solid" data-consent="granted">Accept</button>
+        <button type="button" class="kar-button kar-button--sm kar-button--borderless" data-consent="denied">Decline</button>
+      </div>
+    </section>
+
+    <script>
+      // Interactive demo — NOT part of modest-ui
+      const demoLog = document.querySelector("#demo-cookie-log");
+
+      // Stand-in for gtag.js: queue calls on dataLayer as the real snippet does,
+      // and log them so you can see what would be sent to Google Analytics.
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+        const [command, action, params] = window.dataLayer.at(-1);
+        demoLog.textContent += `gtag("${command}", "${action}", ${JSON.stringify(params)})\n`;
+      }
+
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied"
+      });
+
+      const STORAGE_KEY = "kar-demo-cookie-consent";
+      const demoBanner = document.querySelector("#demo-cookie-banner");
+
+      function readConsent() {
+        try {
+          return localStorage.getItem(STORAGE_KEY);
+        } catch {
+          return null;
+        }
+      }
+
+      function applyConsent(value) {
+        gtag("consent", "update", {
+          ad_storage: value,
+          ad_user_data: value,
+          ad_personalization: value,
+          analytics_storage: value
+        });
+      }
+
+      function choose(value) {
+        try {
+          localStorage.setItem(STORAGE_KEY, value);
+        } catch {}
+        applyConsent(value);
+        demoBanner.setAttribute("data-state", "hidden");
+      }
+
+      demoBanner.querySelectorAll("[data-consent]").forEach((btn) => {
+        btn.addEventListener("click", () => choose(btn.dataset.consent));
+      });
+
+      document.querySelector("#demo-cookie-reset").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {}
+        demoLog.textContent += "// consent cleared\n";
+        demoBanner.setAttribute("data-state", "visible");
+      });
+
+      const stored = readConsent();
+      if (stored) {
+        demoLog.textContent += `// restored "${stored}" from localStorage\n`;
+        applyConsent(stored);
+      } else {
+        demoBanner.setAttribute("data-state", "visible");
+      }
+
+      // Dismiss buttons on the static examples above
+      document.querySelectorAll(".section .kar-banner__close").forEach((btn) => {
+        btn.addEventListener("click", () => btn.closest(".kar-banner").setAttribute("data-state", "hidden"));
+      });
+    </script>
+  </body>
+</html>

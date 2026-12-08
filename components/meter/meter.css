@@ -1,0 +1,111 @@
+@layer kar-ui.components {
+  /* Meter */
+
+  /* The browser picks the fill colour from low / high / optimum:
+     optimum → foreground, sub-optimum → warning, least optimum → error.
+     A meter without those attributes always reads as optimum. */
+
+  :where(.kar-ui) meter,
+  .kar-meter {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: var(--kar-meter-height, var(--kar-space-sm));
+    border: none;
+    border-radius: var(--kar-radius);
+    overflow: hidden;
+    background: var(--kar-color-subtle);
+
+    /* Webkit (Chrome, Safari, Edge) - track */
+
+    /* WebKit won't resolve percentage heights inside a meter, so the bar and
+       fill take the same explicit length as the meter itself */
+
+    &::-webkit-meter-bar {
+      box-sizing: border-box;
+      height: var(--kar-meter-height, var(--kar-space-sm));
+      padding: 0;
+      border: none;
+      border-radius: var(--kar-radius);
+      background: var(--kar-color-subtle);
+    }
+
+    /* Webkit - fills */
+
+    &::-webkit-meter-optimum-value,
+    &::-webkit-meter-suboptimum-value,
+    &::-webkit-meter-even-less-good-value {
+      height: var(--kar-meter-height, var(--kar-space-sm));
+      border-radius: var(--kar-radius);
+      transition: width var(--kar-transition);
+    }
+
+    &::-webkit-meter-optimum-value {
+      background: var(--kar-color-fg);
+    }
+
+    &::-webkit-meter-suboptimum-value {
+      background: var(--kar-color-warning);
+    }
+
+    &::-webkit-meter-even-less-good-value {
+      background: var(--kar-color-danger);
+    }
+
+    /* Firefox - fills */
+
+    &::-moz-meter-bar {
+      border-radius: var(--kar-radius);
+      background: var(--kar-color-fg);
+    }
+
+    &:-moz-meter-sub-optimum::-moz-meter-bar {
+      background: var(--kar-color-warning);
+    }
+
+    &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+      background: var(--kar-color-danger);
+    }
+
+    /* Size: Small */
+
+    &.kar-meter--sm {
+      --kar-meter-height: var(--kar-space-xs);
+    }
+
+    /* Size: Large */
+
+    &.kar-meter--lg {
+      --kar-meter-height: var(--kar-space-md);
+    }
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    :where(.kar-ui) meter,
+    .kar-meter,
+    .kar-meter[class*="--"] {
+      forced-color-adjust: none;
+      background: Canvas;
+      outline: 1px solid CanvasText;
+
+      &::-webkit-meter-bar {
+        background: Canvas;
+      }
+
+      &::-webkit-meter-optimum-value,
+      &::-webkit-meter-suboptimum-value,
+      &::-webkit-meter-even-less-good-value {
+        background: Highlight;
+      }
+
+      /* Separate rule: a browser drops a whole selector list if one
+         vendor pseudo-element in it is unknown */
+      &::-moz-meter-bar {
+        background: Highlight;
+      }
+    }
+  }
+}

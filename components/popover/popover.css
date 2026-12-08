@@ -1,0 +1,56 @@
+@layer kar-ui.components {
+  /* Popover
+     Classless: any [popover] inside .kar-ui gets the panel look, at zero
+     specificity, so components built on popover (tooltip) and your own
+     classes replace it. Class-based: .kar-popover anywhere. */
+
+  :where(.kar-ui) :where([popover]),
+  .kar-popover {
+    padding: var(--kar-space-md);
+    border: none;
+    border-radius: var(--kar-radius-container);
+    background: var(--kar-color-bg);
+    color: var(--kar-color-fg);
+    /* No shadow: a floating surface takes the strongest step instead. */
+    background: var(--kar-color-fill-strong);
+
+    /* Default: centered on page */
+    margin: auto;
+    position: fixed;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+  }
+
+  /* Anchored positioning - use with anchor="" HTML attribute.
+     Guarded so browsers without CSS anchor positioning (Baseline Chrome 129 /
+     Firefox 147 / Safari 26) keep the centered default above instead of
+     mispositioning. */
+
+  @supports (position-area: bottom) {
+    :where(.kar-ui) [popover].kar-popover--anchored,
+    .kar-popover.kar-popover--anchored {
+      position: absolute;
+      inset: unset;
+      margin: 0;
+      position-area: bottom;
+      margin-top: var(--kar-space-xs);
+    }
+  }
+
+  /* Variants */
+
+  :where(.kar-ui) [popover].kar-popover--sm,
+  .kar-popover.kar-popover--sm {
+    border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
+    padding: var(--kar-space-sm);
+    font-size: var(--kar-text-sm);
+  }
+
+  :where(.kar-ui) [popover].kar-popover--lg,
+  .kar-popover.kar-popover--lg {
+    border-radius: calc(var(--kar-radius-inner) + var(--kar-space-lg));
+    padding: var(--kar-space-lg);
+    max-width: 24rem;
+  }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form — KarUI</title>
+<link rel="stylesheet" href="../../index.css">
+<link rel="stylesheet" href="../../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Form</h1>
+<p class="site-lead">A light structure layer for plain forms: fields stack under their labels, fieldsets get a border and legend, and invalid fields and the `<small>` after them show in the error colour. Zero specificity, so your own styles always win.</p>
+<p><code>.kar-form</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Plain HTML</div>
+      <p class="footnote">
+        No classes. Fields stack under their labels, and invalid fields turn the error colour, either with
+        <code class="kar-code">aria-invalid="true"</code> or after the user interacts with a field that fails the browser's validation. A
+        <code class="kar-code">&lt;small&gt;</code> straight after an invalid field turns the error colour too.
+      </p>
+      <div class="kar-ui preview-form">
+        <form onsubmit="return false">
+          <fieldset>
+            <legend>Account</legend>
+            <label for="form-email">Email</label>
+            <input id="form-email" type="email" placeholder="you@example.com" required />
+            <label for="form-plan">Plan</label>
+            <select id="form-plan">
+              <option>Free</option>
+              <option>Pro</option>
+            </select>
+            <label for="form-code">Invite code</label>
+            <input id="form-code" value="ABC" aria-invalid="true" aria-describedby="form-code-error" />
+            <small id="form-code-error">Codes are 6 characters.</small>
+          </fieldset>
+          <label for="form-message">Message</label>
+          <textarea id="form-message" rows="3"></textarea>
+          <label><input type="checkbox" /> Send me updates</label>
+          <div>
+            <button type="submit" class="kar-button--solid">Save</button>
+            <button type="reset">Reset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Spacing</div>
+      <p class="footnote">
+        The gap between fields follows <code class="kar-code">--kar-flow-space</code> (the same token that spaces headings and paragraphs).
+        Set it to <code class="kar-code">0</code> to turn it off. Every rule has zero specificity, so your own margins always win.
+      </p>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;body class="kar-ui"&gt;
+  &lt;form&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Account&lt;/legend&gt;
+      &lt;label for="email"&gt;Email&lt;/label&gt;
+      &lt;input id="email" type="email" required&gt;
+    &lt;/fieldset&gt;
+    &lt;button&gt;Save&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+
+&lt;!-- Outside .kar-ui, use the classes --&gt;
+&lt;form class="kar-form"&gt;…&lt;/form&gt;
+&lt;fieldset class="kar-fieldset"&gt;&lt;legend class="kar-legend"&gt;…&lt;/legend&gt;&lt;/fieldset&gt;
+
+&lt;!-- Mark a field invalid; the &lt;small&gt; after it turns the error colour --&gt;
+&lt;input aria-invalid="true" aria-describedby="email-error"&gt;
+&lt;small id="email-error"&gt;Enter a valid email address.&lt;/small&gt;
+
+/* Tighter or looser forms */
+form { --kar-flow-space: 0.75rem; }</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

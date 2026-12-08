@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typography</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="typography.css" />
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Headings</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.kar-h1</span></td>
+            <td><h1 class="kar-h1" style="margin: 0">Heading 1</h1></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-h2</span></td>
+            <td><h2 class="kar-h2" style="margin: 0">Heading 2</h2></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-h3</span></td>
+            <td><h3 class="kar-h3" style="margin: 0">Heading 3</h3></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-h4</span></td>
+            <td><h4 class="kar-h4" style="margin: 0">Heading 4</h4></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-h5</span></td>
+            <td><h5 class="kar-h5" style="margin: 0">Heading 5</h5></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-h6</span></td>
+            <td><h6 class="kar-h6" style="margin: 0">Heading 6</h6></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Paragraph</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.kar-p</span></td>
+            <td><p class="kar-p" style="margin: 0">Default paragraph text.</p></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-p</span>--sm</span>
+            </td>
+            <td><p class="kar-p kar-p--sm" style="margin: 0">Small paragraph text.</p></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-p</span>--lg</span>
+            </td>
+            <td><p class="kar-p kar-p--lg" style="margin: 0">Large paragraph text.</p></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-p</span>--muted</span>
+            </td>
+            <td><p class="kar-p kar-p--muted" style="margin: 0">Muted paragraph text.</p></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Inline Elements</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.kar-a</span></td>
+            <td><a href="#docs" class="kar-a">Link text</a></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-strong</span></td>
+            <td><strong class="kar-strong">Bold text</strong></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-em</span></td>
+            <td><em class="kar-em">Italic text</em></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-small</span></td>
+            <td><small class="kar-small">Small text</small></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-mark</span></td>
+            <td><mark class="kar-mark">Highlighted text</mark></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-kbd</span></td>
+            <td>Press <kbd class="kar-kbd">Ctrl</kbd> + <kbd class="kar-kbd">K</kbd> to search</td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-abbr</span></td>
+            <td><abbr class="kar-abbr" title="Cascading Style Sheets">CSS</abbr> (hover for the expansion)</td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-del</span></td>
+            <td><del class="kar-del">Removed text</del></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-ins</span></td>
+            <td><ins class="kar-ins">Added text</ins></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-s</span></td>
+            <td><s class="kar-s">£40</s> £32</td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-cite</span></td>
+            <td><cite class="kar-cite">The Elements of Style</cite></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-samp</span></td>
+            <td>Output: <samp class="kar-samp">File saved.</samp></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-var</span></td>
+            <td>Area = <var class="kar-var">w</var> × <var class="kar-var">h</var></td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-sub</span></td>
+            <td>H<sub class="kar-sub">2</sub>O</td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-sup</span></td>
+            <td>E = mc<sup class="kar-sup">2</sup>, see note<sup class="kar-sup">1</sup></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Block Elements</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.kar-blockquote</span></td>
+            <td>
+              <blockquote class="kar-blockquote">A quoted passage of text.</blockquote>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-hr</span></td>
+            <td>
+              <hr class="kar-hr" style="margin: var(--kar-space-sm) 0" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-hr</span>--flush</span>
+            </td>
+            <td>
+              <hr class="kar-hr kar-hr--flush" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Lists</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-ul</span><br />
+              <span class="class-name">.kar-li</span>
+            </td>
+            <td>
+              <ul class="kar-ul" style="margin: 0">
+                <li class="kar-li">Unordered item</li>
+                <li class="kar-li">Another item</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-ol</span><br />
+              <span class="class-name">.kar-li</span>
+            </td>
+            <td>
+              <ol class="kar-ol" style="margin: 0">
+                <li class="kar-li">First item</li>
+                <li class="kar-li">Second item</li>
+              </ol>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-ul</span>--unstyled</span>
+            </td>
+            <td>
+              <ul class="kar-ul kar-ul--unstyled" style="margin: 0">
+                <li class="kar-li">No bullets</li>
+                <li class="kar-li">No padding</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Classless only</div>
+      <p class="footnote">These elements have no class; they're styled inside <code class="kar-code">.kar-ui</code>.</p>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody class="kar-ui">
+          <tr>
+            <td><span class="class-name">dl</span></td>
+            <td>
+              <dl>
+                <dt>Plan</dt>
+                <dd>Pro, billed yearly</dd>
+                <dt>Renews</dt>
+                <dd>14 March</dd>
+              </dl>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">figure</span></td>
+            <td>
+              <figure>
+                <blockquote>Less, but better.</blockquote>
+                <figcaption>Dieter Rams</figcaption>
+              </figure>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">hgroup</span></td>
+            <td>
+              <hgroup>
+                <h3>Release notes</h3>
+                <p>Version 2.1</p>
+              </hgroup>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">nav a[aria-current]</span></td>
+            <td>
+              <nav aria-label="Example">
+                <a href="#home">Home</a> · <a href="#docs" aria-current="page">Docs</a> · <a href="#blog">Blog</a>
+              </nav>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">address</span></td>
+            <td>
+              <address>1 Example Street, London</address>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="footnote">
+        Also inside <code class="kar-code">.kar-ui</code>: headings balance their lines, paragraphs avoid a lone last word,
+        <code class="kar-code">menu</code> is styled like a list, <code class="kar-code">[aria-busy="true"]</code> shows a
+        progress cursor, iframes lose their border, and pages print in light mode without splitting code, quotes, figures, or
+        table rows across pages.
+      </p>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Headings --&gt;
+&lt;h1 class="kar-h1"&gt;Heading 1&lt;/h1&gt;
+&lt;h2 class="kar-h2"&gt;Heading 2&lt;/h2&gt;
+
+&lt;!-- Paragraph --&gt;
+&lt;p class="kar-p"&gt;Default paragraph.&lt;/p&gt;
+&lt;p class="kar-p kar-p--muted"&gt;Muted text.&lt;/p&gt;
+
+&lt;!-- Inline --&gt;
+&lt;a href="#docs" class="kar-a"&gt;Link&lt;/a&gt;
+&lt;strong class="kar-strong"&gt;Bold&lt;/strong&gt;
+&lt;em class="kar-em"&gt;Italic&lt;/em&gt;
+&lt;mark class="kar-mark"&gt;Highlight&lt;/mark&gt;
+&lt;kbd class="kar-kbd"&gt;Ctrl&lt;/kbd&gt; + &lt;kbd class="kar-kbd"&gt;K&lt;/kbd&gt;
+&lt;abbr title="Cascading Style Sheets"&gt;CSS&lt;/abbr&gt;
+&lt;del&gt;Removed&lt;/del&gt; &lt;ins&gt;Added&lt;/ins&gt;
+&lt;s&gt;£40&lt;/s&gt; £32
+&lt;cite&gt;The Elements of Style&lt;/cite&gt;
+&lt;samp&gt;File saved.&lt;/samp&gt; &lt;var&gt;w&lt;/var&gt;
+H&lt;sub&gt;2&lt;/sub&gt;O  mc&lt;sup&gt;2&lt;/sup&gt;
+
+&lt;!-- Blockquote --&gt;
+&lt;blockquote class="kar-blockquote"&gt;Quote&lt;/blockquote&gt;
+
+&lt;!-- Horizontal rule --&gt;
+&lt;hr class="kar-hr" /&gt;
+&lt;hr class="kar-hr kar-hr--flush" /&gt;
+
+&lt;!-- Lists --&gt;
+&lt;ul class="kar-ul"&gt;
+  &lt;li class="kar-li"&gt;Item&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Classless only, inside .kar-ui --&gt;
+&lt;dl&gt;&lt;dt&gt;Plan&lt;/dt&gt;&lt;dd&gt;Pro&lt;/dd&gt;&lt;/dl&gt;
+&lt;figure&gt;&lt;img src="…" alt="…"&gt;&lt;figcaption&gt;Caption&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;hgroup&gt;&lt;h2&gt;Title&lt;/h2&gt;&lt;p&gt;Subtitle&lt;/p&gt;&lt;/hgroup&gt;
+&lt;nav&gt;&lt;a href="/docs" aria-current="page"&gt;Docs&lt;/a&gt;&lt;/nav&gt;</code></pre>
+    </div>
+  </body>
+</html>

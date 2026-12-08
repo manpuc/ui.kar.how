@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Table</h1>
+<p class="site-lead">Table component with a muted caption, a bold footer for totals, and bordered, striped, small, equal, and stacked variants.</p>
+<p><code>.kar-table</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Basic Table</div>
+      <table class="kar-table">
+        <caption>Colour tokens</caption>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>--kar-color-fg</td>
+            <td>Color</td>
+            <td>Foreground / text color</td>
+          </tr>
+          <tr>
+            <td>--kar-color-bg</td>
+            <td>Color</td>
+            <td>Background color</td>
+          </tr>
+          <tr>
+            <td>--kar-color-border</td>
+            <td>Color</td>
+            <td>Border color</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-table</span>--bordered</span>
+            </td>
+            <td>Adds borders to all cells</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-table</span>--striped</span>
+            </td>
+            <td>Alternating row backgrounds</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-table</span>--sm</span>
+            </td>
+            <td>Smaller cell padding</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-table</span>--fixed</span>
+            </td>
+            <td>Fixed column widths</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-table</span>--stack</span>
+            </td>
+            <td>Stacks rows vertically on mobile</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Scroll Wrapper</div>
+      <p style="color: var(--kar-color-muted); margin-bottom: var(--kar-space-sm); font-size: var(--kar-text-sm)">
+        Wrap tables in <span class="class-name">.kar-table-wrap</span> for horizontal scrolling on overflow.
+      </p>
+      <div class="kar-table-wrap">
+        <table class="kar-table">
+          <thead>
+            <tr>
+              <th>Column 1</th>
+              <th>Column 2</th>
+              <th>Column 3</th>
+              <th>Column 4</th>
+              <th>Column 5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cell content</td>
+              <td>Cell content</td>
+              <td>Cell content</td>
+              <td>Cell content</td>
+              <td>Cell content</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Stack Variant (resize to see)</div>
+      <table class="kar-table kar-table--stack">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.kar-button</span></td>
+            <td><button type="button" class="kar-button">Default</button></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-button</span>--solid</span>
+            </td>
+            <td><button type="button" class="kar-button kar-button--solid">Solid</button></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-button</span>--borderless</span>
+            </td>
+            <td><button type="button" class="kar-button kar-button--borderless">Borderless</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Bordered Variant</div>
+      <div class="kar-table-wrap">
+        <table class="kar-table kar-table--bordered">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>radius</td>
+              <td>0</td>
+              <td>Border radius for components</td>
+            </tr>
+            <tr>
+              <td>border-width</td>
+              <td>1px</td>
+              <td>Default border thickness</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Striped Variant</div>
+      <table class="kar-table kar-table--striped">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Default</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>transition</td>
+            <td>150ms</td>
+          </tr>
+          <tr>
+            <td>line-height</td>
+            <td>1.5</td>
+          </tr>
+          <tr>
+            <td>radius</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>border-width</td>
+            <td>1px</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Basic table --&gt;
+&lt;table class="kar-table"&gt;
+  &lt;caption&gt;Optional caption&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Header&lt;/th&gt;
+      &lt;th&gt;Header&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Cell&lt;/td&gt;
+      &lt;td&gt;Cell&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Total&lt;/th&gt;
+      &lt;td&gt;£120&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;
+
+&lt;!-- With scroll wrapper --&gt;
+&lt;div class="kar-table-wrap"&gt;
+  &lt;table class="kar-table"&gt;...&lt;/table&gt;
+&lt;/div&gt;
+
+&lt;!-- Stack on mobile --&gt;
+&lt;table class="kar-table kar-table--stack"&gt;...&lt;/table&gt;
+
+&lt;!-- Combined variants --&gt;
+&lt;table class="kar-table kar-table--bordered kar-table--striped"&gt;...&lt;/table&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

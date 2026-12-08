@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+const exe = fs.readdirSync(new URL('./browsers', import.meta.url).pathname).find(d => d.startsWith('chromium_headless_shell'));
+const exePath = new URL(`./browsers/${exe}/chrome-headless-shell-linux64/chrome-headless-shell`, import.meta.url).pathname;
+const browser = await chromium.launch({ executablePath: exePath });
+const page = await (await browser.newContext()).newPage();
+const errors = [];
+page.on('pageerror', e => errors.push(String(e)));
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+await page.goto('http://localhost:8901/components/otp-input/preview.html');
+console.log(errors.length ? 'ERR ' + errors.join(' | ') : 'OK otp over http');
+await browser.close();

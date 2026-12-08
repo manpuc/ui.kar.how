@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Details</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="details.css" />
+    <style>
+      .examples {
+        gap: var(--kar-space-md);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-details</span>
+            </td>
+            <td>
+              <details class="kar-details">
+                <summary>Click to expand</summary>
+                <p>This is the content inside the details element.</p>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-details</span>--borderless</span>
+            </td>
+            <td>
+              <details class="kar-details kar-details--borderless">
+                <summary>Borderless details</summary>
+                <p>This variant has no border for a cleaner look.</p>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-details</span>--sm</span>
+            </td>
+            <td>
+              <details class="kar-details kar-details--sm">
+                <summary>Small details</summary>
+                <p>This variant uses less padding.</p>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-details</span>--section</span>
+            </td>
+            <td>
+              <details class="kar-details kar-details--section">
+                <summary>Section header style</summary>
+                <p>Ideal for collapsible page sections. Chevron on the right, underline style.</p>
+              </details>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">open</span>
+            </td>
+            <td>
+              <details class="kar-details" open>
+                <summary>Open by default</summary>
+                <p>The details element has the "open" attribute.</p>
+              </details>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Exclusive Open (Accordion)</div>
+      <div class="examples">
+        <p style="font-size: var(--kar-text-sm); color: var(--kar-color-muted)">
+          Give multiple details elements the same <code class="kar-code">name</code> attribute and the browser ensures only one is open at
+          a time. No JavaScript needed.
+        </p>
+        <details class="kar-details" name="faq" open>
+          <summary>What is modest-ui?</summary>
+          <p>A minimal, themeable CSS component library with no JavaScript.</p>
+        </details>
+        <details class="kar-details" name="faq">
+          <summary>How do I install it?</summary>
+          <p>Add the stylesheet via CDN or npm and put <code class="kar-code">.kar-ui</code> on the body.</p>
+        </details>
+        <details class="kar-details" name="faq">
+          <summary>Can I theme it?</summary>
+          <p>Override CSS custom properties to create your own theme.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Examples</div>
+      <div class="examples">
+        <details class="kar-details kar-details--section" open>
+          <summary>Colors</summary>
+          <p>Configure your color palette including foreground, background, and accent colors.</p>
+        </details>
+        <details class="kar-details kar-details--section">
+          <summary>Typography</summary>
+          <p>Set up your font families, sizes, and line heights for consistent text styling.</p>
+        </details>
+        <details class="kar-details kar-details--section">
+          <summary>Spacing</summary>
+          <p>Define your spacing scale for margins, padding, and gaps throughout your design.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Basic details --&gt;
+&lt;details class="kar-details"&gt;
+  &lt;summary&gt;Click to expand&lt;/summary&gt;
+  &lt;p&gt;Content goes here.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;!-- Open by default --&gt;
+&lt;details class="kar-details" open&gt;
+  &lt;summary&gt;Already open&lt;/summary&gt;
+  &lt;p&gt;Content goes here.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;!-- Section variant --&gt;
+&lt;details class="kar-details kar-details--section"&gt;
+  &lt;summary&gt;Section Title&lt;/summary&gt;
+  &lt;p&gt;Content goes here.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;!-- Exclusive open — only one open at a time --&gt;
+&lt;details class="kar-details" name="faq" open&gt;
+  &lt;summary&gt;Question 1&lt;/summary&gt;
+  &lt;p&gt;Answer 1&lt;/p&gt;
+&lt;/details&gt;
+&lt;details class="kar-details" name="faq"&gt;
+  &lt;summary&gt;Question 2&lt;/summary&gt;
+  &lt;p&gt;Answer 2&lt;/p&gt;
+&lt;/details&gt;
+&lt;details class="kar-details" name="faq"&gt;
+  &lt;summary&gt;Question 3&lt;/summary&gt;
+  &lt;p&gt;Answer 3&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+    </div>
+  </body>
+</html>

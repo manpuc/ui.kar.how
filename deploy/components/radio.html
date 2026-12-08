@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Radio</h1>
+<p class="site-lead">Radio button with label support, group layout, and selectable cards.</p>
+<p><code>.kar-input</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">With Label</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">&lt;label&gt;</span><br />
+              <span class="class-name">.kar-input</span>
+            </td>
+            <td>
+              <label>
+                <input type="radio" name="demo1" class="kar-input" />
+                Unselected
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">checked</span>
+            </td>
+            <td>
+              <label>
+                <input type="radio" name="demo2" class="kar-input" checked />
+                Selected
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">disabled</span>
+            </td>
+            <td>
+              <label>
+                <input type="radio" name="demo3" class="kar-input" disabled />
+                Disabled
+              </label>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Radio Group</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-radio-group</span>
+            </td>
+            <td>
+              <div class="kar-radio-group">
+                <label>
+                  <input type="radio" name="vertical" class="kar-input" checked />
+                  Option 1
+                </label>
+                <label>
+                  <input type="radio" name="vertical" class="kar-input" />
+                  Option 2
+                </label>
+                <label>
+                  <input type="radio" name="vertical" class="kar-input" />
+                  Option 3
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-radio-group</span>--horizontal</span>
+            </td>
+            <td>
+              <div class="kar-radio-group kar-radio-group--horizontal">
+                <label>
+                  <input type="radio" name="horizontal" class="kar-input" checked />
+                  Option 1
+                </label>
+                <label>
+                  <input type="radio" name="horizontal" class="kar-input" />
+                  Option 2
+                </label>
+                <label>
+                  <input type="radio" name="horizontal" class="kar-input" />
+                  Option 3
+                </label>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Standalone</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-input</span>
+            </td>
+            <td>
+              <input type="radio" name="standalone" class="kar-input" aria-label="Radio example" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Radio Card</div>
+      <table class="kar-table kar-table--stack">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-radio-card-group</span><br />
+              <span class="class-name">.kar-radio-card</span>
+            </td>
+            <td>
+              <div class="kar-radio-card-group">
+                <label class="kar-radio-card">
+                  <input type="radio" name="card-demo" class="kar-input" checked />
+                  Option A
+                </label>
+                <label class="kar-radio-card">
+                  <input type="radio" name="card-demo" class="kar-input" />
+                  Option B
+                </label>
+                <label class="kar-radio-card">
+                  <input type="radio" name="card-demo" class="kar-input" />
+                  Option C
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">disabled</span>
+            </td>
+            <td>
+              <div class="kar-radio-card-group">
+                <label class="kar-radio-card">
+                  <input type="radio" name="card-disabled" class="kar-input" disabled checked />
+                  Option A
+                </label>
+                <label class="kar-radio-card">
+                  <input type="radio" name="card-disabled" class="kar-input" disabled />
+                  Option B
+                </label>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footnote">
+      <strong>The class is optional inside <code class="kar-code">.kar-ui</code>.</strong> A bare <code class="kar-code">&lt;input type="radio"&gt;</code> there gets the same styles.
+    </p>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- With label (recommended) --&gt;
+&lt;label&gt;
+  &lt;input type="radio" name="group" class="kar-input" /&gt;
+  Label text
+&lt;/label&gt;
+
+&lt;!-- Radio group (vertical) --&gt;
+&lt;div class="kar-radio-group"&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="group" class="kar-input" checked /&gt;
+    Option 1
+  &lt;/label&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="group" class="kar-input" /&gt;
+    Option 2
+  &lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- Radio group (horizontal) --&gt;
+&lt;div class="kar-radio-group kar-radio-group--horizontal"&gt;
+  ...
+&lt;/div&gt;
+
+&lt;!-- Radio card --&gt;
+&lt;div class="kar-radio-card-group"&gt;
+  &lt;label class="kar-radio-card"&gt;
+    &lt;input type="radio" name="group" class="kar-input" checked /&gt;
+    Any content here
+  &lt;/label&gt;
+  &lt;label class="kar-radio-card"&gt;
+    &lt;input type="radio" name="group" class="kar-input" /&gt;
+    Any content here
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

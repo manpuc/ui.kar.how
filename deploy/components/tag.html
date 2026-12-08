@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Tag</h1>
+<p class="site-lead">Inline labels for status, categories, and metadata. Supports solid, subtle, and borderless variants, any tone (`.kar-danger` and friends), and an optional dismiss button.</p>
+<p><code>.kar-tag</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-tag</span>
+            </td>
+            <td>
+              <span class="kar-tag">Default</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span>--solid</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-tag--solid">Solid</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span>--subtle</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-tag--subtle">Subtle</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span>--borderless</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-tag--borderless">Borderless</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span>--pill</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-tag--pill">Pill</span>
+              <span class="kar-tag kar-tag--solid kar-tag--pill">Solid pill</span>
+              <span class="kar-tag kar-tag--subtle kar-tag--pill">Subtle pill</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Status</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span> .kar-danger</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-danger">Danger</span>
+              <span class="kar-tag kar-danger kar-tag--solid">Solid</span>
+              <span class="kar-tag kar-danger kar-tag--subtle">Subtle</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span> .kar-success</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-success">Success</span>
+              <span class="kar-tag kar-success kar-tag--solid">Solid</span>
+              <span class="kar-tag kar-success kar-tag--subtle">Subtle</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span> .kar-warning</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-warning">Warning</span>
+              <span class="kar-tag kar-warning kar-tag--solid">Solid</span>
+              <span class="kar-tag kar-warning kar-tag--subtle">Subtle</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span> .kar-info</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-info">Info</span>
+              <span class="kar-tag kar-info kar-tag--solid">Solid</span>
+              <span class="kar-tag kar-info kar-tag--subtle">Subtle</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span>--muted</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-tag--muted">Muted</span>
+              <span class="kar-tag kar-tag--muted kar-tag--solid">Solid</span>
+              <span class="kar-tag kar-tag--muted kar-tag--subtle">Subtle</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Sizes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span>--sm</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-tag--sm">Small</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-tag</span>
+            </td>
+            <td>
+              <span class="kar-tag">Default</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span>--lg</span>
+            </td>
+            <td>
+              <span class="kar-tag kar-tag--lg">Large</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Dismissible</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tag</span>__dismiss</span>
+            </td>
+            <td>
+              <span class="kar-tag">Tag <button type="button" class="kar-tag__dismiss" aria-label="Remove">&times;</button></span>
+              <span class="kar-tag kar-tag--subtle">Subtle <button type="button" class="kar-tag__dismiss" aria-label="Remove">&times;</button></span>
+              <span class="kar-tag kar-success kar-tag--pill">Active <button type="button" class="kar-tag__dismiss" aria-label="Remove">&times;</button></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Examples</div>
+      <div class="examples" style="gap: var(--kar-space-md)">
+        <div style="display: flex; align-items: center; gap: var(--kar-space-sm); flex-wrap: wrap">
+          <span class="kar-tag kar-success kar-tag--sm kar-tag--pill">Today</span>
+          <span class="kar-tag kar-tag--subtle kar-tag--sm">v0.1.0</span>
+          <span class="kar-tag kar-tag--muted kar-tag--sm">CSS</span>
+          <span class="kar-tag kar-tag--muted kar-tag--sm">UI</span>
+          <span class="kar-tag kar-tag--muted kar-tag--sm">Minimal</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--kar-space-sm); flex-wrap: wrap">
+          <span class="kar-tag kar-success kar-tag--solid kar-tag--pill kar-tag--sm">Operational</span>
+          <span class="kar-tag kar-danger kar-tag--solid kar-tag--pill kar-tag--sm">Outage</span>
+          <span class="kar-tag kar-tag--muted kar-tag--solid kar-tag--pill kar-tag--sm">Maintenance</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--kar-space-sm); flex-wrap: wrap">
+          <span class="kar-tag kar-tag--subtle">React <button type="button" class="kar-tag__dismiss" aria-label="Remove React">&times;</button></span>
+          <span class="kar-tag kar-tag--subtle">Vue <button type="button" class="kar-tag__dismiss" aria-label="Remove Vue">&times;</button></span>
+          <span class="kar-tag kar-tag--subtle">Svelte <button type="button" class="kar-tag__dismiss" aria-label="Remove Svelte">&times;</button></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Default tag --&gt;
+&lt;span class="kar-tag"&gt;Tag&lt;/span&gt;
+
+&lt;!-- Variants --&gt;
+&lt;span class="kar-tag kar-tag--solid"&gt;Solid&lt;/span&gt;
+&lt;span class="kar-tag kar-tag--subtle"&gt;Subtle&lt;/span&gt;
+&lt;span class="kar-tag kar-tag--borderless"&gt;Ghost&lt;/span&gt;
+
+&lt;!-- Pill shape --&gt;
+&lt;span class="kar-tag kar-tag--pill"&gt;Pill&lt;/span&gt;
+
+&lt;!-- Status colors --&gt;
+&lt;span class="kar-tag kar-success"&gt;Active&lt;/span&gt;
+&lt;span class="kar-tag kar-danger"&gt;Failed&lt;/span&gt;
+&lt;span class="kar-tag kar-tag--muted"&gt;Archived&lt;/span&gt;
+
+&lt;!-- Status + variant combos --&gt;
+&lt;span class="kar-tag kar-success kar-tag--solid"&gt;Online&lt;/span&gt;
+&lt;span class="kar-tag kar-danger kar-tag--subtle"&gt;Offline&lt;/span&gt;
+
+&lt;!-- Sizes --&gt;
+&lt;span class="kar-tag kar-tag--sm"&gt;Small&lt;/span&gt;
+&lt;span class="kar-tag kar-tag--lg"&gt;Large&lt;/span&gt;
+
+&lt;!-- Dismissible --&gt;
+&lt;span class="kar-tag"&gt;
+  Label
+  &lt;button class="kar-tag__dismiss" aria-label="Remove"&gt;&amp;times;&lt;/button&gt;
+&lt;/span&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

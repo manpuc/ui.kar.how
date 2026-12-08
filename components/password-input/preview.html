@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Input</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="../input/input.css" />
+    <link rel="stylesheet" href="password-input.css" />
+    <style>
+      .kar-table .kar-password-input {
+        max-width: 16rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Structure</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-password-input</span><br />
+              <span class="class-name"><span class="dim">.kar-input</span></span>
+            </td>
+            <td>
+              <div class="kar-password-input">
+                <input
+                  type="password"
+                  autocomplete="current-password"
+                  class="kar-input"
+                  placeholder="Enter password" aria-label="Password input example" />
+                <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">placeholder</span>
+            </td>
+            <td>
+              <div class="kar-password-input">
+                <input
+                  type="password"
+                  autocomplete="current-password"
+                  class="kar-input"
+                  placeholder="Placeholder text" aria-label="Password input example" />
+                <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">disabled</span>
+            </td>
+            <td>
+              <div class="kar-password-input">
+                <input
+                  type="password"
+                  autocomplete="current-password"
+                  class="kar-input"
+                  placeholder="Disabled"
+                  disabled aria-label="Password input example" />
+                <input
+                  type="checkbox"
+                  name="password-toggle"
+                  aria-label="Toggle password visibility"
+                  disabled
+                />
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Multiple Instances</div>
+      <div class="examples">
+        <div class="kar-password-input" style="max-width: 16rem">
+          <input type="password" autocomplete="current-password" class="kar-input" placeholder="Current password" aria-label="Password input example" />
+          <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
+        </div>
+        <div class="kar-password-input" style="max-width: 16rem">
+          <input type="password" autocomplete="new-password" class="kar-input" placeholder="New password" aria-label="Password input example" />
+          <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
+        </div>
+        <div class="kar-password-input" style="max-width: 16rem">
+          <input type="password" autocomplete="new-password" class="kar-input" placeholder="Confirm password" aria-label="Password input example" />
+          <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
+        </div>
+      </div>
+    </div>
+
+    <p class="footnote">
+      The field is a real <span class="class-name">type="password"</span>, so browsers, password managers, and screen readers treat it as
+      one. The eye toggle is a checkbox styled with CSS, and its icon swaps on its own. Showing the text needs a few lines of your own
+      JavaScript to switch the field's type; the script on this page is an example, not part of modest-ui. Without it, the field stays
+      a normal, masked password field.
+    </p>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Basic password input --&gt;
+&lt;div class="kar-password-input"&gt;
+  &lt;input type="password" autocomplete="current-password" class="kar-input" placeholder="Enter password" /&gt;
+  &lt;input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" /&gt;
+&lt;/div&gt;
+
+&lt;!-- Disabled --&gt;
+&lt;div class="kar-password-input"&gt;
+  &lt;input type="password" autocomplete="current-password" class="kar-input" placeholder="Disabled" disabled /&gt;
+  &lt;input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" disabled /&gt;
+&lt;/div&gt;
+
+&lt;!-- Multiple instances (no IDs needed) --&gt;
+&lt;div class="kar-password-input"&gt;
+  &lt;input type="password" autocomplete="current-password" class="kar-input" placeholder="Current password" /&gt;
+  &lt;input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" /&gt;
+&lt;/div&gt;
+
+&lt;div class="kar-password-input"&gt;
+  &lt;input type="password" autocomplete="new-password" class="kar-input" placeholder="New password" /&gt;
+  &lt;input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" /&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  // Example: show or hide the text when the eye toggle changes
+  document.querySelectorAll(".kar-password-input > input[type=checkbox]").forEach((toggle) =&gt; {
+    toggle.addEventListener("change", () =&gt; {
+      const field = toggle.parentElement.querySelector("input:not([type=checkbox])");
+      field.type = toggle.checked ? "text" : "password";
+    });
+  });
+&lt;/script&gt;</code></pre>
+    </div>
+    <script>
+      // Show or hide the password by switching the field's type when the eye
+      // toggle changes. Example code, not part of modest-ui (which is CSS only).
+      document.querySelectorAll(".kar-password-input > input[type=checkbox]").forEach((toggle) => {
+        toggle.addEventListener("change", () => {
+          const field = toggle.parentElement.querySelector("input:not([type=checkbox])");
+          field.type = toggle.checked ? "text" : "password";
+        });
+      });
+    </script>
+  </body>
+</html>

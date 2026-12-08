@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toast</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="../button/button.css" />
+    <link rel="stylesheet" href="../details/details.css" />
+    <link rel="stylesheet" href="toast.css" />
+    <link rel="stylesheet" href="../tone/tone.css" />
+    <style>
+      /* Preview overrides: show toast-group inline instead of fixed */
+      .preview-toast-group {
+        position: static;
+        z-index: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Structure</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-toast-group</span>
+            </td>
+            <td>Fixed container for stacking multiple toasts</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-toast</span>
+            </td>
+            <td>Individual toast notification, use with <code class="kar-code">&lt;output&gt;</code> for accessibility</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-toast</span>__close</span>
+            </td>
+            <td>Dismiss button inside a toast</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Data Attribute</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">data-state="visible"</span>
+            </td>
+            <td>Toast is shown (opacity 1, visible)</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">data-state="hidden"</span>
+            </td>
+            <td>Toast is hidden (opacity 0, visibility hidden)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <div class="kar-toast-group preview-toast-group">
+        <output class="kar-toast" data-state="visible">
+          Default toast, no variant
+          <button type="button" class="kar-toast__close" aria-label="Dismiss">✕</button>
+        </output>
+
+        <output class="kar-toast kar-info" data-state="visible">
+          <span class="class-name">info</span>: something noteworthy happened.
+          <button type="button" class="kar-toast__close" aria-label="Dismiss">✕</button>
+        </output>
+
+        <output class="kar-toast kar-success" data-state="visible">
+          <span class="class-name">success</span>: your changes have been saved.
+          <button type="button" class="kar-toast__close" aria-label="Dismiss">✕</button>
+        </output>
+
+        <output class="kar-toast kar-danger" data-state="visible">
+          <span class="class-name">danger</span>: something went wrong.
+          <button type="button" class="kar-toast__close" aria-label="Dismiss">✕</button>
+        </output>
+
+        <output class="kar-toast kar-warning" data-state="visible">
+          <span class="class-name">warning</span>: please review before continuing.
+          <button type="button" class="kar-toast__close" aria-label="Dismiss">✕</button>
+        </output>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--kar-space-xl); padding-top: var(--kar-space-lg); border-top: 2px dashed var(--kar-color-border)">
+      <div class="section-header" style="margin-bottom: 0">Interactive Demo</div>
+      <p style="font-size: var(--kar-text-xs); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
+        This demo uses vanilla JS to toggle <code class="kar-code">data-state</code> attributes. The JavaScript below is
+        <strong>not</strong> part of modest-ui &mdash; it&rsquo;s here to show how the CSS responds to state changes. Bring whatever JS you
+        want.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--kar-space-sm)">
+        <button type="button" class="kar-button kar-button--sm" data-demo-variant="">Default</button>
+        <button type="button" class="kar-button kar-button--sm" data-demo-variant="info">Info</button>
+        <button type="button" class="kar-button kar-button--sm" data-demo-variant="success">Success</button>
+        <button type="button" class="kar-button kar-button--sm" data-demo-variant="danger">Danger</button>
+        <button type="button" class="kar-button kar-button--sm" data-demo-variant="warning">Warning</button>
+      </div>
+
+      <div id="demo-toast-group" class="kar-toast-group"></div>
+
+      <details class="kar-details kar-details--borderless" style="margin-top: var(--kar-space-md)">
+        <summary>Demo source</summary>
+        <pre class="kar-pre" style="margin-top: var(--kar-space-sm)"><code>const group = document.querySelector("#demo-toast-group");
+const messages = {
+  "":        "Something happened.",
+  info:      "Here\u2019s something you should know.",
+  success:   "Your changes have been saved.",
+  danger:    "Something went wrong.",
+  warning:   "Please review before continuing.",
+};
+
+function showToast(variant) {
+  const toast = document.createElement("output");
+  toast.className = "kar-toast";
+  toast.setAttribute("data-state", "visible");
+  if (variant) toast.classList.add("kar-toast--" + variant);
+  toast.textContent = messages[variant] + " ";
+
+  const close = document.createElement("button");
+  close.className = "kar-toast__close";
+  close.setAttribute("aria-label", "Dismiss");
+  close.textContent = "\u2715";
+  close.addEventListener("click", () => dismiss(toast));
+  toast.appendChild(close);
+
+  group.appendChild(toast);
+  setTimeout(() => dismiss(toast), 3000);
+}
+
+function dismiss(toast) {
+  toast.setAttribute("data-state", "hidden");
+  toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+}</code></pre>
+      </details>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Toast group (fixed container) --&gt;
+&lt;div class="kar-toast-group"&gt;
+
+  &lt;!-- A visible success toast --&gt;
+  &lt;output class="kar-toast kar-success" data-state="visible"&gt;
+    Your changes have been saved.
+    &lt;button class="kar-toast__close" aria-label="Dismiss"&gt;✕&lt;/button&gt;
+  &lt;/output&gt;
+
+  &lt;!-- A hidden toast (waiting to be shown) --&gt;
+  &lt;output class="kar-toast kar-danger" data-state="hidden"&gt;
+    Something went wrong.
+    &lt;button class="kar-toast__close" aria-label="Dismiss"&gt;✕&lt;/button&gt;
+  &lt;/output&gt;
+
+&lt;/div&gt;
+
+&lt;!-- Example JS --&gt;
+&lt;script&gt;
+  function showToast(el) {
+    el.setAttribute("data-state", "visible");
+  }
+  function hideToast(el) {
+    el.setAttribute("data-state", "hidden");
+  }
+&lt;/script&gt;</code></pre>
+    </div>
+    <script>
+      // Interactive demo — NOT part of modest-ui
+      const demoGroup = document.querySelector("#demo-toast-group");
+      const demoMessages = {
+        "": "Something happened.",
+        info: "Here\u2019s something you should know.",
+        success: "Your changes have been saved.",
+        danger: "Something went wrong.",
+        warning: "Please review before continuing."
+      };
+
+      function showDemoToast(variant) {
+        const toast = document.createElement("output");
+        toast.className = "kar-toast";
+        toast.setAttribute("data-state", "visible");
+        if (variant) toast.classList.add(`kar-toast--${variant}`);
+        toast.textContent = `${demoMessages[variant]} `;
+
+        const close = document.createElement("button");
+        close.className = "kar-toast__close";
+        close.setAttribute("aria-label", "Dismiss");
+        close.textContent = "\u2715";
+        close.addEventListener("click", () => dismissDemoToast(toast));
+        toast.appendChild(close);
+
+        demoGroup.appendChild(toast);
+        setTimeout(() => dismissDemoToast(toast), 3000);
+      }
+
+      function dismissDemoToast(toast) {
+        if (toast.getAttribute("data-state") === "hidden") return;
+        toast.setAttribute("data-state", "hidden");
+        toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+      }
+
+      document.querySelectorAll("[data-demo-variant]").forEach((btn) => {
+        btn.addEventListener("click", () => showDemoToast(btn.dataset.demoVariant));
+      });
+    </script>
+  </body>
+</html>

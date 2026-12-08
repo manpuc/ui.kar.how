@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Tabs</h1>
+<p class="site-lead">Tabbed interface driven by `data-state`, with pills, vertical, and small variants.</p>
+<p><code>.kar-tabs</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Data Attribute</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">data-state="active"</span>
+            </td>
+            <td>
+              <div class="kar-tabs">
+                <div class="kar-tabs__list" role="tablist">
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">Active</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Inactive</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Inactive</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">data-disabled</span>
+            </td>
+            <td>
+              <div class="kar-tabs">
+                <div class="kar-tabs__list" role="tablist">
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">Active</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Normal</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" data-disabled="true" aria-selected="false">Disabled</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-tabs</span>
+            </td>
+            <td>
+              <div class="kar-tabs">
+                <div class="kar-tabs__list" role="tablist">
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">Overview</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Settings</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Billing</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tabs</span>--pills</span>
+            </td>
+            <td>
+              <div class="kar-tabs kar-tabs--pills">
+                <div class="kar-tabs__list" role="tablist">
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">Overview</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Settings</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Billing</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tabs</span>--sm</span>
+            </td>
+            <td>
+              <div class="kar-tabs kar-tabs--sm">
+                <div class="kar-tabs__list" role="tablist">
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">Overview</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Settings</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Billing</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tabs</span>--vertical</span>
+            </td>
+            <td>
+              <div class="kar-tabs kar-tabs--vertical">
+                <div class="kar-tabs__list" role="tablist">
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">Overview</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Settings</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Billing</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-tabs</span>--pills</span>
+              <span class="class-name"><span class="dim">.kar-tabs</span>--sm</span>
+            </td>
+            <td>
+              <div class="kar-tabs kar-tabs--pills kar-tabs--sm">
+                <div class="kar-tabs__list" role="tablist">
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">All</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Published</button>
+                  <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Drafts</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: var(--kar-space-xl); padding-top: var(--kar-space-lg); border-top: 2px dashed var(--kar-color-border)">
+      <div class="section-header" style="margin-bottom: 0">Interactive Demo</div>
+      <p style="font-size: var(--kar-text-xs); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
+        This demo uses vanilla JS to toggle <code class="kar-code">data-state</code> attributes. The JavaScript below is
+        <strong>not</strong> part of modest-ui &mdash; it&rsquo;s here to show how the CSS responds to state changes. Bring whatever JS you
+        want.
+      </p>
+
+      <div
+        style="
+          padding: var(--kar-space-md);
+          border: var(--kar-border-width) solid var(--kar-color-border);
+          border-radius: var(--kar-radius);
+        "
+      >
+        <div id="demo-tabs" class="kar-tabs">
+          <div class="kar-tabs__list" role="tablist">
+            <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">Overview</button>
+            <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Features</button>
+            <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Pricing</button>
+          </div>
+          <div class="kar-tabs__panel" role="tabpanel" data-state="active">
+            <p>This is the overview panel. Click the tabs above to switch content.</p>
+          </div>
+          <div class="kar-tabs__panel" role="tabpanel" data-state="inactive">
+            <p>Here are the features. Notice how the active underline and panel switch together.</p>
+          </div>
+          <div class="kar-tabs__panel" role="tabpanel" data-state="inactive">
+            <p>Pricing information goes here. The JS is just toggling data attributes.</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="kar-details kar-details--borderless" style="margin-top: var(--kar-space-md)">
+        <summary>Demo source</summary>
+        <pre class="kar-pre" style="margin-top: var(--kar-space-sm)"><code>const tabs = document.querySelector("#demo-tabs");
+const buttons = tabs.querySelectorAll(".kar-tabs__tab");
+const panels = tabs.querySelectorAll(".kar-tabs__panel");
+
+buttons.forEach((btn, i) => {
+  btn.addEventListener("click", () => {
+    if (btn.hasAttribute("data-disabled")) return;
+    buttons.forEach(b => b.dataset.state = "inactive");
+    panels.forEach(p => p.dataset.state = "inactive");
+    btn.dataset.state = "active";
+    panels[i].dataset.state = "active";
+  });
+});</code></pre>
+      </details>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Data Attribute Contract</div>
+      <pre class="kar-pre"><code>&lt;!-- On .kar-tabs__tab (tab buttons) --&gt;
+data-state="active"          Tab is selected
+data-state="inactive"        Tab is not selected
+data-disabled                Tab cannot be selected (boolean attribute)
+data-disabled="true"         Same as above (explicit value)
+
+&lt;!-- On .kar-tabs__panel (content panels) --&gt;
+data-state="active"          Panel is visible
+data-state="inactive"        Panel is hidden (display: none)
+
+&lt;!-- Your JS toggles these attributes to switch tabs.
+     modest-ui provides all the visual states. --&gt;</code></pre>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;div class="kar-tabs"&gt;
+  &lt;div class="kar-tabs__list" role="tablist"&gt;
+    &lt;button class="kar-tabs__tab" role="tab" data-state="active"&gt;Tab 1&lt;/button&gt;
+    &lt;button class="kar-tabs__tab" role="tab" data-state="inactive"&gt;Tab 2&lt;/button&gt;
+    &lt;button class="kar-tabs__tab" role="tab" data-state="inactive" data-disabled&gt;Disabled&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-tabs__panel" role="tabpanel" data-state="active"&gt;
+    &lt;p&gt;Tab 1 content&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-tabs__panel" role="tabpanel" data-state="inactive"&gt;
+    &lt;p&gt;Tab 2 content&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Pills variant --&gt;
+&lt;div class="kar-tabs kar-tabs--pills"&gt;...&lt;/div&gt;
+
+&lt;!-- Vertical variant --&gt;
+&lt;div class="kar-tabs kar-tabs--vertical"&gt;...&lt;/div&gt;
+
+&lt;!-- Compact variant --&gt;
+&lt;div class="kar-tabs kar-tabs--sm"&gt;...&lt;/div&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

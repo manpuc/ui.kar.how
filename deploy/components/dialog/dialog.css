@@ -1,0 +1,123 @@
+@layer kar-ui.components {
+  /* Dialog */
+
+  :where(.kar-ui) dialog,
+  .kar-dialog {
+    padding: 0;
+    /* No border, no shadow: a modal separates by its backdrop, and the
+       surface itself is step 1. */
+    background: var(--kar-color-subtle);
+    border: none;
+    /* Concentric: header/body/footer padding is --kar-space-md. */
+    border-radius: var(--kar-radius-container);
+    background: var(--kar-color-bg);
+    color: var(--kar-color-fg);
+    max-width: min(90vw, 32rem);
+    max-height: 90vh;
+
+    /* Center the dialog */
+    margin: auto;
+    position: fixed;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+  }
+
+  /* A bare dialog (no class, no .kar-dialog__ parts) has nothing to pad it,
+     so it gets padding of its own, and its children get flow spacing (see
+     typography). Give it a class, or build it from the parts, and the
+     inside is yours. */
+
+  :where(.kar-ui) dialog:where(:not([class], [style], :has(> [class*="kar-dialog__"]))) {
+    padding: var(--kar-space-md);
+  }
+
+  :where(.kar-ui) dialog::backdrop,
+  .kar-dialog::backdrop {
+    background: var(--kar-backdrop);
+  }
+
+  /* Dialog Header */
+
+  :where(.kar-ui) dialog .kar-dialog__header,
+  .kar-dialog .kar-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kar-space-md);
+    padding: var(--kar-space-md);
+    border-bottom: none;
+  }
+
+  :where(.kar-ui) dialog .kar-dialog__title,
+  .kar-dialog .kar-dialog__title {
+    margin: 0;
+    font-size: var(--kar-text-lg);
+    font-weight: 600;
+    line-height: var(--kar-line-height);
+  }
+
+  :where(.kar-ui) dialog .kar-dialog__close,
+  .kar-dialog .kar-dialog__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Square around an icon, so the focus ring is a neat square; a word
+       instead of an icon widens it rather than spilling out */
+    height: 2em;
+    min-width: 2em;
+    padding: 0 0.125em;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: var(--kar-radius);
+    cursor: pointer;
+    color: var(--kar-color-muted);
+    transition: color var(--kar-transition);
+  }
+
+  :where(.kar-ui) dialog .kar-dialog__close:where(:hover),
+  .kar-dialog .kar-dialog__close:hover {
+    color: var(--kar-color-fg);
+  }
+
+  /* Dialog Body */
+
+  :where(.kar-ui) dialog .kar-dialog__body,
+  .kar-dialog .kar-dialog__body {
+    padding: var(--kar-space-md);
+    overflow-y: auto;
+  }
+
+  /* Dialog Footer */
+
+  :where(.kar-ui) dialog .kar-dialog__footer,
+  .kar-dialog .kar-dialog__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--kar-space-sm);
+    padding: var(--kar-space-md);
+    border-top: none;
+  }
+
+  /* Variants */
+
+  :where(.kar-ui) dialog.kar-dialog--sm,
+  .kar-dialog.kar-dialog--sm {
+    max-width: min(90vw, 24rem);
+  }
+
+  :where(.kar-ui) dialog.kar-dialog--lg,
+  .kar-dialog.kar-dialog--lg {
+    max-width: min(90vw, 48rem);
+  }
+
+  :where(.kar-ui) dialog.kar-dialog--full,
+  .kar-dialog.kar-dialog--full {
+    max-width: 90vw;
+  }
+}

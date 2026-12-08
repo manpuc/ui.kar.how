@@ -1,0 +1,82 @@
+@layer kar-ui.components {
+  /* Card */
+
+  .kar-card {
+    background: var(--kar-color-subtle);
+    border: none;
+    /* Concentric: body padding is --kar-space-md, so the card's radius is
+       the inner radius plus that padding. */
+    border-radius: var(--kar-radius-container);
+
+    & .kar-card__header {
+      padding: var(--kar-space-md);
+      border-bottom: none;
+      font-weight: 600;
+
+      /* Borderless header — removes the bottom border from the header */
+      &.kar-card__header--borderless {
+        border-bottom: none;
+      }
+    }
+
+    & .kar-card__body {
+      padding: var(--kar-space-md);
+    }
+
+    & .kar-card__footer {
+      margin-top: auto;
+      padding: var(--kar-space-md);
+      border-top: none;
+
+      /* Borderless footer — removes the top border from the footer */
+      &.kar-card__footer--borderless {
+        border-top: none;
+      }
+    }
+
+    /* Variants */
+
+    /* Only the outer border goes; header and footer dividers stay unless they
+       are borderless too */
+    &.kar-card--borderless {
+      border: none;
+    }
+
+    &.kar-card--interactive {
+      transition: background var(--kar-transition);
+      cursor: pointer;
+
+      &:hover {
+        /* One surface step up instead of a shadow. */
+        background: var(--kar-color-fill);
+      }
+    }
+
+    /* A card can be a link, making the whole card the click target */
+    &:is(a) {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Padding variants */
+
+    &.kar-card--sm {
+      border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
+
+      & > .kar-card__header,
+      & > .kar-card__body,
+      & > .kar-card__footer {
+        padding: var(--kar-space-sm);
+      }
+    }
+
+    /* Flush — no padding, for embedding raw content like tables or images */
+
+    &.kar-card--flush {
+      & > .kar-card__body {
+        padding: 0;
+      }
+    }
+  }
+}

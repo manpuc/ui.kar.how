@@ -1,0 +1,399 @@
+@layer kar-ui.components {
+  /* Typography */
+
+  /* Reading face and colours — set once on the container so every element
+     inside .kar-ui inherits them (td, li, summary included, with nothing left
+     to fall back to browser defaults). Zero specificity: any user rule on the
+     container wins. Components opt into --kar-font-ui or --kar-font-mono
+     explicitly. */
+  :where(.kar-ui) {
+    font-family: var(--kar-font-text);
+    line-height: var(--kar-line-height);
+    color: var(--kar-color-fg);
+    background-color: var(--kar-color-bg);
+    /* Native controls modest-ui doesn't draw itself pick up the text colour */
+    accent-color: var(--kar-color-fg);
+  }
+
+  /* Flow — space between the children of plain containers, so plain HTML
+     reads as a page. Runs in the .kar-ui root and in unclassed sectioning,
+     form, and wrapper elements, popovers, and dialogs not built from the
+     .kar-dialog__ parts. Give a container a class or an inline style
+     (usually because you lay it out with flex or grid) and its spacing is
+     yours. Zero specificity; tune or turn off with --kar-flow-space. */
+  :where(
+      .kar-ui,
+      .kar-ui :is(main, article, section, header, footer, aside, div, form, fieldset, details, blockquote, dd, [popover]):not([class], [style]),
+      .kar-ui dialog:not([class], [style], :has(> [class*="kar-dialog__"])),
+      .kar-form,
+      .kar-fieldset,
+      /* Component part containers stack their content too — upstream left
+         these to the author, which left fields touching inside dialogs
+         and cards. */
+      .kar-dialog__body,
+      .kar-card__body
+    )
+    /* Spacing goes above an element only when something visible comes
+       before it. Scripts, styles, hidden elements, inline links and spans
+       (a skip link), a fieldset's legend, and a details element's summary
+       (its content sits in a padded box of its own) don't count, so the
+       first thing you see never gets a top margin. */
+    > :where(:not(script, style, template, link, meta, noscript, a, span, br, [hidden], dialog, [popover], legend, summary))
+    ~ :where(:not(dialog, [popover])) {
+    margin-block-start: var(--kar-flow-space);
+  }
+
+  :where(.kar-ui) h1,
+  :where(.kar-ui) h2,
+  :where(.kar-ui) h3,
+  :where(.kar-ui) h4,
+  :where(.kar-ui) h5,
+  :where(.kar-ui) h6,
+  .kar-h1,
+  .kar-h2,
+  .kar-h3,
+  .kar-h4,
+  .kar-h5,
+  .kar-h6 {
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  :where(.kar-ui) h1,
+  .kar-h1 {
+    font-size: var(--kar-text-2xl);
+    line-height: var(--kar-line-height-2xl);
+  }
+
+  :where(.kar-ui) h2,
+  .kar-h2 {
+    font-size: var(--kar-text-xl);
+    line-height: var(--kar-line-height-xl);
+  }
+
+  :where(.kar-ui) h3,
+  .kar-h3 {
+    font-size: var(--kar-text-lg);
+    line-height: var(--kar-line-height-lg);
+  }
+
+  :where(.kar-ui) h4,
+  .kar-h4 {
+    font-size: var(--kar-text-base);
+  }
+
+  :where(.kar-ui) h5,
+  .kar-h5 {
+    font-size: var(--kar-text-base);
+  }
+
+  :where(.kar-ui) h6,
+  .kar-h6 {
+    font-size: var(--kar-text-sm);
+  }
+
+  /* Paragraph — inherits size and colour, so text inside components that set
+     their own (a tooltip, a small banner, a coloured tag) keeps them */
+
+  :where(.kar-ui) p,
+  .kar-p {
+    line-height: var(--kar-line-height);
+    text-wrap: pretty;
+  }
+
+  :where(.kar-ui) p.kar-p--sm,
+  .kar-p--sm {
+    font-size: var(--kar-text-sm);
+  }
+
+  :where(.kar-ui) p.kar-p--lg,
+  .kar-p--lg {
+    font-size: var(--kar-text-lg);
+  }
+
+  :where(.kar-ui) p.kar-p--muted,
+  .kar-p--muted {
+    color: var(--kar-color-muted);
+  }
+
+  /* Links — inherit the text colour; the underline marks them */
+
+  :where(.kar-ui) a,
+  .kar-a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  /* The current page's link in a nav: bold, and no underline since it goes
+     nowhere new */
+
+  :where(.kar-ui) nav a:where([aria-current]:not([aria-current="false"])) {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Strong / Bold */
+
+  :where(.kar-ui) strong,
+  .kar-strong {
+    font-weight: 600;
+  }
+
+  /* Emphasis / Italic */
+
+  :where(.kar-ui) em,
+  .kar-em {
+    font-style: italic;
+  }
+
+  /* Small */
+
+  :where(.kar-ui) small,
+  .kar-small {
+    font-size: var(--kar-text-sm);
+  }
+
+  /* Mark / Highlight */
+
+  :where(.kar-ui) mark,
+  .kar-mark {
+    background-color: var(--kar-color-subtle);
+    padding: 0.1em 0.2em;
+  }
+
+  /* Keyboard */
+
+  :where(.kar-ui) kbd,
+  .kar-kbd {
+    font-family: var(--kar-font-mono);
+    font-size: 0.875em;
+    padding: 0.125em 0.375em;
+    border: none;
+    border-radius: var(--kar-radius);
+    background: var(--kar-color-subtle);
+    white-space: nowrap;
+  }
+
+  /* Abbreviation — only when it carries an expansion */
+
+  :where(.kar-ui) abbr:where([title]),
+  .kar-abbr {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.15em;
+    cursor: help;
+  }
+
+  /* Edits — deleted and inserted text */
+
+  :where(.kar-ui) del,
+  .kar-del {
+    text-decoration: line-through;
+    background-color: color-mix(in srgb, var(--kar-color-danger) 12%, transparent);
+  }
+
+  :where(.kar-ui) ins,
+  .kar-ins {
+    text-decoration: none;
+    background-color: color-mix(in srgb, var(--kar-color-success) 12%, transparent);
+  }
+
+  /* Strikethrough — no longer accurate, but not an edit */
+
+  :where(.kar-ui) s,
+  .kar-s {
+    text-decoration: line-through;
+    color: var(--kar-color-muted);
+  }
+
+  /* Citation */
+
+  :where(.kar-ui) cite,
+  .kar-cite {
+    font-style: italic;
+    color: var(--kar-color-muted);
+  }
+
+  /* Sample output and variables */
+
+  :where(.kar-ui) samp,
+  .kar-samp {
+    font-family: var(--kar-font-mono);
+    font-size: 0.875em;
+    padding: 0.125em 0.375em;
+    border-radius: var(--kar-radius);
+    background: var(--kar-color-subtle);
+  }
+
+  :where(.kar-ui) var,
+  .kar-var {
+    font-family: var(--kar-font-mono);
+    font-size: 0.875em;
+    font-style: italic;
+  }
+
+  /* Subscript / Superscript — don't stretch the line height */
+
+  :where(.kar-ui) sub,
+  :where(.kar-ui) sup,
+  .kar-sub,
+  .kar-sup {
+    position: relative;
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(.kar-ui) sub,
+  .kar-sub {
+    bottom: -0.25em;
+  }
+
+  :where(.kar-ui) sup,
+  .kar-sup {
+    top: -0.5em;
+  }
+
+  /* Blockquote */
+
+  :where(.kar-ui) blockquote,
+  .kar-blockquote {
+    margin-inline: 0;
+    padding-inline-start: var(--kar-space-md);
+    border-inline-start: var(--kar-space-1) solid var(--kar-color-muted);
+    font-style: italic;
+    color: var(--kar-color-muted);
+  }
+
+  /* Horizontal Rule */
+
+  :where(.kar-ui) hr,
+  .kar-hr {
+    border: none;
+    border-top: var(--kar-border-width) solid var(--kar-color-fill);
+    margin: var(--kar-space-lg) 0;
+  }
+
+  :where(.kar-ui) hr.kar-hr--flush,
+  .kar-hr--flush {
+    margin: 0;
+  }
+
+  /* Lists */
+
+  :where(.kar-ui) ul,
+  :where(.kar-ui) ol,
+  :where(.kar-ui) menu,
+  .kar-ul,
+  .kar-ol {
+    padding-inline-start: var(--kar-space-lg);
+    line-height: var(--kar-line-height);
+  }
+
+  :where(.kar-ui) ul,
+  :where(.kar-ui) menu,
+  .kar-ul {
+    list-style-type: disc;
+  }
+
+  :where(.kar-ui) ol,
+  .kar-ol {
+    list-style-type: decimal;
+  }
+
+  :where(.kar-ui) li,
+  .kar-li {
+    margin-bottom: var(--kar-space-xs);
+  }
+
+  :where(.kar-ui) li:where(:last-child),
+  .kar-li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Unstyled list */
+
+  :where(.kar-ui) ul.kar-ul--unstyled,
+  .kar-ul--unstyled {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  /* Description list: terms in bold, each description indented under its
+     term, and a gap before the next term */
+
+  :where(.kar-ui) dl {
+    line-height: var(--kar-line-height);
+  }
+
+  :where(.kar-ui) dt {
+    font-weight: 600;
+  }
+
+  :where(.kar-ui) dd {
+    padding-inline-start: var(--kar-space-md);
+  }
+
+  :where(.kar-ui) dd + dt {
+    margin-block-start: var(--kar-space-sm);
+  }
+
+  /* Figure: a small muted caption, close to what it captions */
+
+  :where(.kar-ui) figcaption {
+    font-size: var(--kar-text-sm);
+    color: var(--kar-color-muted);
+  }
+
+  :where(.kar-ui) figure > * + * {
+    margin-block-start: var(--kar-space-xs);
+  }
+
+  /* Heading group: the subtitle sits close under the heading, muted */
+
+  :where(.kar-ui) hgroup > * + * {
+    margin-block-start: var(--kar-space-xs);
+  }
+
+  :where(.kar-ui) hgroup > p {
+    color: var(--kar-color-muted);
+  }
+
+  /* Address: contact details, not emphasis */
+
+  :where(.kar-ui) address {
+    font-style: normal;
+  }
+
+  /* Busy: a region or control that's loading */
+
+  :where(.kar-ui) :where([aria-busy="true"]) {
+    cursor: progress;
+  }
+
+  /* Print: always light, and keep blocks and their headings together */
+
+  @media print {
+    :where(.kar-ui) {
+      color-scheme: light;
+    }
+
+    :where(.kar-ui) :where(pre, blockquote, figure, img, tr) {
+      break-inside: avoid;
+    }
+
+    :where(.kar-ui) :where(h1, h2, h3, h4, h5, h6) {
+      break-after: avoid;
+    }
+  }
+
+  /* Windows High Contrast (forced colours) removes fills, so the parts that
+     show state are redrawn in the user's system colours. */
+  @media (forced-colors: active) {
+    :where(.kar-ui) ins,
+    .kar-ins {
+      text-decoration: underline;
+    }
+  }
+}

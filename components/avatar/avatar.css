@@ -1,0 +1,72 @@
+@layer kar-ui.components {
+  /* Avatar */
+
+  .kar-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    font-family: var(--kar-font-ui);
+    font-weight: 600;
+    font-size: var(--kar-text-base);
+    line-height: 1;
+    background: var(--kar-color-subtle);
+    color: var(--kar-color-fg);
+    vertical-align: middle;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    /* Images */
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sizes */
+
+    &.kar-avatar--sm {
+      width: 2rem;
+      height: 2rem;
+      font-size: var(--kar-text-sm);
+    }
+
+    &.kar-avatar--lg {
+      width: 3.5rem;
+      height: 3.5rem;
+      font-size: var(--kar-text-lg);
+    }
+
+    &.kar-avatar--xl {
+      width: 5rem;
+      height: 5rem;
+      font-size: var(--kar-text-xl);
+    }
+
+    /* Square variant */
+
+    &.kar-avatar--square {
+      border-radius: var(--kar-radius);
+    }
+  }
+
+  /* Avatar group */
+
+  .kar-avatar-group {
+    display: inline-flex;
+    align-items: center;
+
+    & > .kar-avatar {
+      margin-inline-start: -0.5rem;
+      border: 2px solid var(--kar-color-bg);
+    }
+
+    & > .kar-avatar:first-child {
+      margin-inline-start: 0;
+    }
+  }
+}

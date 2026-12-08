@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tone — KarUI</title>
+<link rel="stylesheet" href="../../index.css">
+<link rel="stylesheet" href="../../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Tone</h1>
+<p class="site-lead">One set of status classes for every component that takes a colour: `.kar-danger`, `.kar-success`, `.kar-warning`, and `.kar-info`. Works on button, badge, tag, banner, toast, progress, and OTP input. Set `--kar-tone` to make your own.</p>
+<p><code>.kar-danger</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Tones</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-danger</span>
+            </td>
+            <td>
+              <div class="tone-row">
+                <button type="button" class="kar-button kar-danger">Delete</button>
+                <button type="button" class="kar-button kar-button--solid kar-danger">Delete</button>
+                <span class="kar-badge kar-danger">3</span>
+                <span class="kar-tag kar-tag--subtle kar-danger">Failed</span>
+                <progress class="kar-progress kar-danger" value="30" max="100">30%</progress>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-success</span>
+            </td>
+            <td>
+              <div class="tone-row">
+                <button type="button" class="kar-button kar-success">Approve</button>
+                <button type="button" class="kar-button kar-button--solid kar-success">Approve</button>
+                <span class="kar-badge kar-success">3</span>
+                <span class="kar-tag kar-tag--subtle kar-success">Paid</span>
+                <progress class="kar-progress kar-success" value="100" max="100">100%</progress>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-warning</span>
+            </td>
+            <td>
+              <div class="tone-row">
+                <button type="button" class="kar-button kar-warning">Review</button>
+                <button type="button" class="kar-button kar-button--solid kar-warning">Review</button>
+                <span class="kar-badge kar-warning">3</span>
+                <span class="kar-tag kar-tag--subtle kar-warning">Pending</span>
+                <progress class="kar-progress kar-warning" value="60" max="100">60%</progress>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">.kar-info</span>
+            </td>
+            <td>
+              <div class="tone-row">
+                <button type="button" class="kar-button kar-info">Details</button>
+                <button type="button" class="kar-button kar-button--solid kar-info">Details</button>
+                <span class="kar-badge kar-info">3</span>
+                <span class="kar-tag kar-tag--subtle kar-info">Draft</span>
+                <progress class="kar-progress kar-info" value="45" max="100">45%</progress>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="footnote">
+        Info uses the text colour unless you set <code class="kar-code">--kar-color-info</code>. A tone colours only the element
+        it's on, not the elements inside it, so a close button inside a danger banner stays a plain button.
+      </p>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- One class, any component --&gt;
+&lt;button class="kar-danger"&gt;Delete&lt;/button&gt;
+&lt;span class="kar-badge kar-success"&gt;3&lt;/span&gt;
+&lt;span class="kar-tag kar-tag--subtle kar-warning"&gt;Pending&lt;/span&gt;
+&lt;div class="kar-banner kar-info"&gt;…&lt;/div&gt;
+&lt;progress class="kar-danger" value="30" max="100"&gt;&lt;/progress&gt;
+
+&lt;!-- Combines with each component's variants --&gt;
+&lt;button class="kar-button--solid kar-danger"&gt;Delete&lt;/button&gt;
+
+/* Your own tone */
+.brand { --kar-tone: rebeccapurple; }</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

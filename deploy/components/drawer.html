@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawer — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Drawer</h1>
+<p class="site-lead">Side panel built on native `<dialog>`. Backdrop, focus trapping, Escape to close, and accessibility for free.</p>
+<p><code>.kar-drawer</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Structure</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.kar-drawer</span></td>
+            <td>Applied to a <code class="kar-code">&lt;dialog&gt;</code> element to style it as a side panel</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-drawer</span>__header</span>
+            </td>
+            <td>Header section with title and close button</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-drawer</span>__close</span>
+            </td>
+            <td>Close button in header</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-drawer</span>__body</span>
+            </td>
+            <td>Scrollable main content area</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-drawer</span>__footer</span>
+            </td>
+            <td>Footer with action buttons</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Positions</div>
+      <div class="demo-row">
+        <button type="button" class="kar-button" commandfor="drawer-right" command="show-modal">Open right (default)</button>
+        <button type="button" class="kar-button" commandfor="drawer-left" command="show-modal">Open left</button>
+      </div>
+
+      <!-- Right drawer (default) -->
+      <dialog id="drawer-right" class="kar-drawer">
+        <div class="kar-drawer__header">
+          <span style="font-weight: 600">Right Drawer</span>
+          <button type="button" class="kar-drawer__close" commandfor="drawer-right" command="close" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="kar-drawer__body">
+          <p style="margin: 0">
+            This drawer slides in from the right. It uses a native <code class="kar-code">&lt;dialog&gt;</code> element, so you get
+            backdrop, focus trapping, Escape to close, and accessibility for free. No JavaScript required.
+          </p>
+        </div>
+        <div class="kar-drawer__footer">
+          <button type="button" class="kar-button" commandfor="drawer-right" command="close">Close</button>
+        </div>
+      </dialog>
+
+      <!-- Left drawer -->
+      <dialog id="drawer-left" class="kar-drawer kar-drawer--start">
+        <div class="kar-drawer__header">
+          <span style="font-weight: 600">Left Drawer</span>
+          <button type="button" class="kar-drawer__close" commandfor="drawer-left" command="close" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="kar-drawer__body">
+          <p style="margin: 0">This drawer opens from the left via <code class="kar-code">.kar-drawer--start</code>.</p>
+        </div>
+      </dialog>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Sizes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Width</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-drawer</span>--sm</span>
+            </td>
+            <td>16rem</td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-drawer</span></td>
+            <td>20rem (default)</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-drawer</span>--lg</span>
+            </td>
+            <td>28rem</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-drawer</span>--full</span>
+            </td>
+            <td>100%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="demo-row" style="margin-top: var(--kar-space-sm)">
+        <button type="button" class="kar-button" commandfor="drawer-sm" command="show-modal">Small</button>
+        <button type="button" class="kar-button" commandfor="drawer-lg" command="show-modal">Large</button>
+        <button type="button" class="kar-button" commandfor="drawer-full" command="show-modal">Full</button>
+      </div>
+
+      <dialog id="drawer-sm" class="kar-drawer kar-drawer--sm">
+        <div class="kar-drawer__header">
+          <span style="font-weight: 600">Small</span>
+          <button type="button" class="kar-drawer__close" commandfor="drawer-sm" command="close" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="kar-drawer__body">
+          <p style="margin: 0">16rem wide.</p>
+        </div>
+      </dialog>
+
+      <dialog id="drawer-lg" class="kar-drawer kar-drawer--lg">
+        <div class="kar-drawer__header">
+          <span style="font-weight: 600">Large</span>
+          <button type="button" class="kar-drawer__close" commandfor="drawer-lg" command="close" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="kar-drawer__body">
+          <p style="margin: 0">28rem wide, with room for more content.</p>
+        </div>
+      </dialog>
+
+      <dialog id="drawer-full" class="kar-drawer kar-drawer--full">
+        <div class="kar-drawer__header">
+          <span style="font-weight: 600">Full Width</span>
+          <button type="button" class="kar-drawer__close" commandfor="drawer-full" command="close" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="kar-drawer__body">
+          <p style="margin: 0">Takes up the full viewport width.</p>
+        </div>
+      </dialog>
+    </div>
+
+    <div class="section">
+      <div class="section-header">With Footer</div>
+      <div class="demo-row">
+        <button type="button" class="kar-button" commandfor="drawer-footer" command="show-modal">Open drawer with footer</button>
+      </div>
+
+      <dialog id="drawer-footer" class="kar-drawer">
+        <div class="kar-drawer__header">
+          <span style="font-weight: 600">Edit Profile</span>
+          <button type="button" class="kar-drawer__close" commandfor="drawer-footer" command="close" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="kar-drawer__body">
+          <p style="margin: 0">Form content would go here. The body scrolls independently if content overflows.</p>
+        </div>
+        <div class="kar-drawer__footer">
+          <button type="button" class="kar-button kar-button--borderless" commandfor="drawer-footer" command="close">Cancel</button>
+          <button type="button" class="kar-button kar-button--solid" commandfor="drawer-footer" command="close">Save</button>
+        </div>
+      </dialog>
+    </div>
+
+    <div class="section">
+      <div class="section-header">What you get for free</div>
+      <div class="examples">
+        <p style="font-size: var(--kar-text-sm); color: var(--kar-color-muted); line-height: 1.5">
+          The drawer uses a native <code class="kar-code">&lt;dialog&gt;</code> element with
+          <code class="kar-code">command="show-modal"</code> and <code class="kar-code">command="close"</code>, so there's no JavaScript
+          at all. You get backdrop via <code class="kar-code">::backdrop</code>, focus trapping, <code class="kar-code">Escape</code> to
+          close, scroll lock on the page behind, and proper accessibility (<code class="kar-code">role="dialog"</code>,
+          <code class="kar-code">aria-modal</code>) for free.
+        </p>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Trigger button --&gt;
+&lt;button commandfor="my-drawer" command="show-modal"&gt;Open Drawer&lt;/button&gt;
+
+&lt;!-- Right drawer (default) --&gt;
+&lt;dialog id="my-drawer" class="kar-drawer"&gt;
+  &lt;div class="kar-drawer__header"&gt;
+    &lt;span&gt;Drawer Title&lt;/span&gt;
+    &lt;button class="kar-drawer__close" commandfor="my-drawer" command="close"&gt;&amp;#10005;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-drawer__body"&gt;
+    &lt;p&gt;Content goes here.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="kar-drawer__footer"&gt;
+    &lt;button commandfor="my-drawer" command="close"&gt;Cancel&lt;/button&gt;
+    &lt;button commandfor="my-drawer" command="close"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;!-- Left position --&gt;
+&lt;dialog class="kar-drawer kar-drawer--start"&gt;...&lt;/dialog&gt;
+
+&lt;!-- Sizes --&gt;
+&lt;dialog class="kar-drawer kar-drawer--sm"&gt;...&lt;/dialog&gt;
+&lt;dialog class="kar-drawer kar-drawer--lg"&gt;...&lt;/dialog&gt;
+&lt;dialog class="kar-drawer kar-drawer--full"&gt;...&lt;/dialog&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

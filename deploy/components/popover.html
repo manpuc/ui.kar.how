@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popover — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Popover</h1>
+<p class="site-lead">Panels for menus, pickers, and other content that opens over the page, using the native Popover API. Any element with the `[popover]` attribute inside `.kar-ui` is styled with no class; elsewhere, use `.kar-popover`. Open them with `popovertarget` or `command`, no JavaScript needed.</p>
+<p><code>.kar-popover</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Variants</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-popover</span>
+            </td>
+            <td>
+              <button type="button" class="kar-button" popovertarget="basic-popover">Default Popover</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-popover</span>--sm</span>
+            </td>
+            <td>
+              <button type="button" class="kar-button" popovertarget="small-popover">Small</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-popover</span>--lg</span>
+            </td>
+            <td>
+              <button type="button" class="kar-button" popovertarget="large-popover">Large</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name"><span class="dim">.kar-popover</span>--anchored</span>
+            </td>
+            <td>
+              <button type="button" id="anchor-btn" class="kar-button" popovertarget="anchored-popover">Anchored</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">Attributes</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">popover</span>
+            </td>
+            <td>Auto-dismiss popover (closes on outside click or ESC)</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">popover="manual"</span>
+            </td>
+            <td>Manual popover (requires explicit close)</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">popovertarget="id"</span>
+            </td>
+            <td>On a button: toggles the popover with that id, no JavaScript needed</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">commandfor="id" command="…"</span>
+            </td>
+            <td>On a button: <code class="kar-code">toggle-popover</code>, <code class="kar-code">show-popover</code>, or <code class="kar-code">hide-popover</code>. Also opens and closes dialogs</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">anchor="id"</span>
+            </td>
+            <td>Anchors popover to an element (use with --anchored)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Classless (inside .kar-ui container) --&gt;
+&lt;div class="kar-ui"&gt;
+  &lt;button popovertarget="my-popover"&gt;Toggle Popover&lt;/button&gt;
+
+  &lt;div id="my-popover" popover&gt;
+    &lt;p&gt;Popover content&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Class-based, opened with the command attributes (no JavaScript) --&gt;
+&lt;button commandfor="menu" command="toggle-popover"&gt;Open Menu&lt;/button&gt;
+
+&lt;div id="menu" class="kar-popover" popover&gt;
+  &lt;p&gt;Menu content&lt;/p&gt;
+  &lt;button commandfor="menu" command="hide-popover"&gt;Close&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- Anchored popover --&gt;
+&lt;button id="trigger" popovertarget="anchored"&gt;Open Menu&lt;/button&gt;
+
+&lt;div id="anchored" class="kar-popover kar-popover--anchored" popover anchor="trigger"&gt;
+  &lt;p&gt;Anchored below the button&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Manual popover --&gt;
+&lt;div id="manual" class="kar-popover" popover="manual"&gt;
+  &lt;p&gt;Won't close on outside click&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <!-- Popover elements -->
+    <div id="basic-popover" class="kar-popover" popover>
+      <p style="margin: 0">This is a default popover. Click outside or press ESC to close.</p>
+    </div>
+
+    <div id="small-popover" class="kar-popover kar-popover--sm" popover>Compact popover</div>
+
+    <div id="large-popover" class="kar-popover kar-popover--lg" popover>
+      <h3 style="margin: 0 0 0.5rem 0">Large Popover</h3>
+      <p style="margin: 0">This is a larger popover with more room for content.</p>
+    </div>
+
+    <div id="anchored-popover" class="kar-popover kar-popover--anchored kar-popover--sm" popover anchor="anchor-btn">
+      <div style="display: flex; flex-direction: column; gap: 0.25rem">
+        <a href="#edit" style="text-decoration: none; color: inherit">Edit</a>
+        <a href="#duplicate" style="text-decoration: none; color: inherit">Duplicate</a>
+        <a href="#delete" style="text-decoration: none; color: inherit">Delete</a>
+      </div>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

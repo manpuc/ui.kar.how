@@ -1,0 +1,5 @@
+upstream/
+.verify/browsers/
+deploy/.vercel/
+node_modules/
+*.log

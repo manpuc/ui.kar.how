@@ -1,0 +1,129 @@
+@layer kar-ui.components {
+  /* Tag */
+
+  .kar-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kar-space-xs);
+    padding: 0.25em 0.5em;
+    font-size: var(--kar-text-sm);
+    line-height: 1;
+    background: var(--kar-color-subtle);
+    border: none;
+    border-radius: var(--kar-radius);
+    color: var(--kar-tone, var(--kar-color-fg));
+    white-space: nowrap;
+    vertical-align: middle;
+
+    /* Tone (.kar-danger and friends, or your own --kar-tone) colours the
+       text and border, and each variant below. Subtle tints the background
+       with 10% of the tone; with no tone, --_tone-subtle is invalid and
+       falls back to --kar-color-subtle. */
+    --_tone-subtle: color-mix(in srgb, var(--kar-tone) 10%, transparent);
+
+    /* Variants */
+
+    &.kar-tag--solid {
+      background: var(--kar-tone, var(--kar-color-fg));
+      color: var(--kar-color-bg);
+    }
+
+    &.kar-tag--subtle {
+      background: var(--_tone-subtle, var(--kar-color-subtle));
+      border-color: transparent;
+    }
+
+    &.kar-tag--borderless {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    /* Muted: a quieter tag rather than a status, so it stays a modifier */
+
+    &.kar-tag--muted {
+      --kar-tone: var(--kar-color-muted);
+      --_tone-subtle: var(--kar-color-subtle);
+    }
+
+    /* Sizes */
+
+    &.kar-tag--sm {
+      font-size: var(--kar-text-sm);
+      padding: 0.1875em 0.375em;
+    }
+
+    &.kar-tag--lg {
+      font-size: var(--kar-text-base);
+      padding: 0.3125em 0.625em;
+    }
+
+    /* Pill shape */
+
+    &.kar-tag--pill {
+      border-radius: 9999px;
+      padding-inline: 0.75em;
+    }
+
+    /* Interactive (dismissible / clickable) */
+
+    &.kar-tag--interactive {
+      cursor: pointer;
+      transition: opacity var(--kar-transition);
+
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+
+    /* Dismiss button inside a tag */
+
+    & .kar-tag__dismiss {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.125em;
+      margin: 0;
+      /* Square around an icon, so the focus ring is a neat square; a word
+         instead of an icon widens it rather than spilling out */
+      height: 1.25em;
+      min-width: 1.25em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: none;
+      background: none;
+      box-shadow: none;
+      color: inherit;
+      cursor: pointer;
+      opacity: 0.6;
+      font-size: 1em;
+      line-height: 1;
+      transition: opacity var(--kar-transition-fast);
+
+      &:hover {
+        opacity: 1;
+      }
+
+      &:focus-visible {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* Deprecated: remove in 3.0. Use the tone classes (.kar-danger, …). */
+
+  .kar-tag--danger {
+    --kar-tone: var(--kar-color-danger);
+  }
+
+  .kar-tag--success {
+    --kar-tone: var(--kar-color-success);
+  }
+
+  .kar-tag--warning {
+    --kar-tone: var(--kar-color-warning);
+  }
+
+  .kar-tag--info {
+    --kar-tone: var(--kar-color-info, var(--kar-color-fg));
+  }
+}

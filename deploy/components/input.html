@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text — KarUI</title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../base/preview.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="../index.html">KarUI</a>
+  <nav>
+    <a href="../index.html">Introduction</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <h2>Components</h2>
+    <a href="../components/avatar.html">Avatar</a>
+    <a href="../components/badge.html">Badge</a>
+    <a href="../components/banner.html">Banner</a>
+    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+    <a href="../components/button.html">Button</a>
+    <a href="../components/card.html">Card</a>
+    <a href="../components/checkbox.html">Checkbox</a>
+    <a href="../components/code.html">Code</a>
+    <a href="../components/color-picker.html">Color</a>
+    <a href="../components/date-input.html">Date & time</a>
+    <a href="../components/details.html">Details</a>
+    <a href="../components/dialog.html">Dialog</a>
+    <a href="../components/drawer.html">Drawer</a>
+    <a href="../components/dropdown.html">Dropdown</a>
+    <a href="../components/file-input.html">File</a>
+    <a href="../components/form.html">Form</a>
+    <a href="../components/input.html">Text</a>
+    <a href="../components/meter.html">Meter</a>
+    <a href="../components/otp-input.html">OTP</a>
+    <a href="../components/password-input.html">Password</a>
+    <a href="../components/popover.html">Popover</a>
+    <a href="../components/pre.html">Pre</a>
+    <a href="../components/progress.html">Progress</a>
+    <a href="../components/radio.html">Radio</a>
+    <a href="../components/range.html">Range</a>
+    <a href="../components/skeleton.html">Skeleton</a>
+    <a href="../components/spinner.html">Spinner</a>
+    <a href="../components/stepper.html">Stepper</a>
+    <a href="../components/table.html">Table</a>
+    <a href="../components/tabs.html">Tabs</a>
+    <a href="../components/tag.html">Tag</a>
+    <a href="../components/toast.html">Toast</a>
+    <a href="../components/tone.html">Tone</a>
+    <a href="../components/toolbar.html">Toolbar</a>
+    <a href="../components/tooltip.html">Tooltip</a>
+    <a href="../components/typography.html">Typography</a>
+    <a href="../components/utilities.html">Utilities</a>
+  </nav>
+</aside>
+<main class="site-main">
+<h1>Text</h1>
+<p class="site-lead">Text, email, number, search, tel, and url inputs, plus textarea. Styled classless or with `.kar-input`, with borderless, focus, and invalid states.</p>
+<p><code>.kar-input</code></p>
+<div class="site-preview">
+<div class="section">
+      <div class="section-header">Types</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">.kar-input</span>
+            </td>
+            <td>
+              <input type="text" class="kar-input" placeholder="Text input" aria-label="Input example" />
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">type="email"</span></td>
+            <td>
+              <input type="email" class="kar-input" placeholder="you@example.com" aria-label="Email input example" />
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">type="number"</span></td>
+            <td>
+              <input type="number" class="kar-input" value="42" aria-label="Number input example" />
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">type="search"</span></td>
+            <td>
+              <input type="search" class="kar-input" placeholder="Search" aria-label="Search input example" />
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">type="tel"</span></td>
+            <td>
+              <input type="tel" class="kar-input" placeholder="+44 20 7946 0000" aria-label="Tel input example" />
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">type="url"</span></td>
+            <td>
+              <input type="url" class="kar-input" placeholder="https://" aria-label="Url input example" />
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.kar-input</span> on <span class="class-name">&lt;textarea&gt;</span></td>
+            <td>
+              <textarea class="kar-input" placeholder="Textarea" aria-label="Input example"></textarea>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-header">States</div>
+      <table class="kar-table kar-table--stack kar-table--fixed">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="class-name">placeholder</span>
+            </td>
+            <td>
+              <input type="text" class="kar-input" placeholder="Placeholder text" aria-label="Input example" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">aria-invalid="true"</span>
+            </td>
+            <td>
+              <input type="email" class="kar-input" value="not-an-email" aria-invalid="true" aria-label="Input example" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="class-name">disabled</span>
+            </td>
+            <td>
+              <input type="text" class="kar-input" placeholder="Disabled" disabled aria-label="Input example" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footnote">
+      <strong>The class is optional inside <code class="kar-code">.kar-ui</code>.</strong> A bare <code class="kar-code">&lt;input type="text"&gt;</code> there gets the same styles. Variants still need their modifier (<code class="kar-code">.kar-input--borderless</code>), which works without <code class="kar-code">.kar-input</code>.
+    </p>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="kar-pre"><code>&lt;!-- Text input --&gt;
+&lt;input type="text" class="kar-input" placeholder="Enter text" /&gt;
+
+&lt;!-- Any text-like type: email, number, search, tel, url --&gt;
+&lt;input type="email" class="kar-input" placeholder="you@example.com" /&gt;
+
+&lt;!-- Invalid --&gt;
+&lt;input type="email" class="kar-input" aria-invalid="true" /&gt;
+
+&lt;!-- Textarea --&gt;
+&lt;textarea class="kar-input" placeholder="Write something..."&gt;&lt;/textarea&gt;
+
+&lt;!-- Disabled --&gt;
+&lt;input type="text" class="kar-input" disabled /&gt;</code></pre>
+    </div>
+</div>
+</main>
+</div>
+</body>
+</html>

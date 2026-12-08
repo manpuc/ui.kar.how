@@ -1,0 +1,30 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+const exe = fs.readdirSync(new URL('./browsers', import.meta.url).pathname).find(d => d.startsWith('chromium_headless_shell'));
+const exePath = new URL(`./browsers/${exe}/chrome-headless-shell-linux64/chrome-headless-shell`, import.meta.url).pathname;
+const browser = await chromium.launch({ executablePath: exePath });
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+let fail = 0;
+for (const url of ['site/index.html', 'site/theme.html', 'site/elements.html', 'site/components/tabs.html', 'site/components/button.html', 'site/components/otp-input.html']) {
+  const errors = [];
+  page.removeAllListeners('pageerror'); page.removeAllListeners('console');
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('http://localhost:8902/' + url);
+  const h = await page.evaluate(() => document.body.scrollHeight);
+  console.log(`${errors.length ? 'ERR ' : 'OK  '}${url} h=${h} ${errors.slice(0, 1).join('')}`);
+  if (errors.length || h < 100) fail++;
+}
+await page.goto('http://localhost:8902/site/theme.html');
+await page.$eval('#t-radius', el => { el.value = 16; el.dispatchEvent(new Event('input', { bubbles: true })); });
+const r = await page.$eval('#pg input[type="text"]', el => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+const out = await page.$eval('#t-out', el => el.textContent);
+console.log('playground input radius after slider:', r, '| output has 16px:', out.includes('16px'));
+if (r !== 16 || !out.includes('16px')) fail++;
+await page.goto('http://localhost:8902/site/index.html');
+await page.screenshot({ path: '../site-home.png' });
+await page.goto('http://localhost:8902/site/components/tabs.html');
+await page.screenshot({ path: '../site-tabs.png' });
+await browser.close();
+console.log(fail ? `${fail} PROBLEMS` : 'SITE OK');
+process.exit(fail ? 1 : 0);
