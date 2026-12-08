@@ -26,7 +26,6 @@
 
     & .kar-tabs__tab {
       display: block;
-      padding: var(--kar-space-sm) var(--kar-space-md);
       white-space: nowrap;
       border: none;
       background: none;
@@ -141,7 +140,7 @@
 
     &.kar-tabs--sm {
       & .kar-tabs__tab {
-        padding: var(--kar-space-xs) var(--kar-space-sm);
+        padding: var(--kar-space-xs) var(--kar-space-md);
         font-size: var(--kar-text-sm);
       }
 

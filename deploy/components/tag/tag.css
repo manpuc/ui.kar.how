@@ -5,7 +5,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--kar-space-xs);
-    padding: 0.25em 0.5em;
+    padding: 0.25em 1em;
     font-size: var(--kar-text-sm);
     line-height: 1;
     background: var(--kar-color-fill);
@@ -49,19 +49,19 @@
 
     &.kar-tag--sm {
       font-size: var(--kar-text-sm);
-      padding: 0.1875em 0.375em;
+      padding: 0.1875em 1em;
     }
 
     &.kar-tag--lg {
       font-size: var(--kar-text-base);
-      padding: 0.3125em 0.625em;
+      padding: 0.3125em 1em;
     }
 
     /* Pill shape */
 
     &.kar-tag--pill {
       border-radius: 9999px;
-      padding-inline: 0.75em;
+      padding-inline: 1em;
     }
 
     /* Interactive (dismissible / clickable) */

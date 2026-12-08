@@ -6,7 +6,7 @@
     align-items: center;
     justify-content: center;
     min-width: 1.6em;
-    padding: 0.25em 0.375em;
+    padding: 0.25em 1em;
     font-size: var(--kar-text-sm);
     font-family: var(--kar-font-ui);
     line-height: 1;
@@ -62,12 +62,12 @@
       /* Padding only: 0.625rem was off-scale, and readable text bottoms
          out at --kar-text-sm in the silver scale. */
       min-width: 1.5em;
-      padding: 0.2em 0.3em;
+      padding: 0.2em 1em;
     }
 
     &.kar-badge--lg {
       font-size: var(--kar-text-sm);
-      padding: 0.3em 0.5em;
+      padding: 0.3em 1em;
     }
 
     /* Positioning */

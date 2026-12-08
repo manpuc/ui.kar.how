@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KarUI — KarUI</title>
-<link rel="stylesheet" href="../index.css">
-<link rel="stylesheet" href="../base/preview.css">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<title>KarUI — Minimal CSS Component Library</title>
+<link rel="stylesheet" href="./index.css">
+<link rel="stylesheet" href="./base/preview.css">
 <link rel="stylesheet" href="./site.css">
 </head>
 <body class="kar-ui">
@@ -13,71 +14,227 @@
 
 <aside class="site-nav">
   <a class="site-logo" href="./index.html">KarUI</a>
-  <nav>
-    <a href="./index.html">Introduction</a>
-    <a href="./theme.html">Theme</a>
-    <a href="./elements.html">Elements</a>
-    <h2>Components</h2>
-    <a href="./components/avatar.html">Avatar</a>
-    <a href="./components/badge.html">Badge</a>
-    <a href="./components/banner.html">Banner</a>
-    <a href="./components/breadcrumbs.html">Breadcrumbs</a>
-    <a href="./components/button.html">Button</a>
-    <a href="./components/card.html">Card</a>
-    <a href="./components/checkbox.html">Checkbox</a>
-    <a href="./components/code.html">Code</a>
-    <a href="./components/color-picker.html">Color</a>
-    <a href="./components/date-input.html">Date & time</a>
-    <a href="./components/details.html">Details</a>
-    <a href="./components/dialog.html">Dialog</a>
-    <a href="./components/drawer.html">Drawer</a>
-    <a href="./components/dropdown.html">Dropdown</a>
-    <a href="./components/file-input.html">File</a>
-    <a href="./components/form.html">Form</a>
-    <a href="./components/input.html">Text</a>
-    <a href="./components/meter.html">Meter</a>
-    <a href="./components/otp-input.html">OTP</a>
-    <a href="./components/password-input.html">Password</a>
-    <a href="./components/popover.html">Popover</a>
-    <a href="./components/pre.html">Pre</a>
-    <a href="./components/progress.html">Progress</a>
-    <a href="./components/radio.html">Radio</a>
-    <a href="./components/range.html">Range</a>
-    <a href="./components/skeleton.html">Skeleton</a>
-    <a href="./components/spinner.html">Spinner</a>
-    <a href="./components/stepper.html">Stepper</a>
-    <a href="./components/table.html">Table</a>
-    <a href="./components/tabs.html">Tabs</a>
-    <a href="./components/tag.html">Tag</a>
-    <a href="./components/toast.html">Toast</a>
-    <a href="./components/tone.html">Tone</a>
-    <a href="./components/toolbar.html">Toolbar</a>
-    <a href="./components/tooltip.html">Tooltip</a>
-    <a href="./components/typography.html">Typography</a>
-    <a href="./components/utilities.html">Utilities</a>
+  <nav aria-label="Site">
+    <div class="site-nav-group site-nav-group--start">
+      <h2>Getting started</h2>
+      <div class="site-nav-links">
+        <a href="./index.html" aria-current="page">Introduction</a>
+        <a href="./theme.html">Theme</a>
+        <a href="./elements.html">Elements</a>
+        <a href="./llms.txt">llms.txt</a>
+      </div>
+    </div>
+    <div class="site-nav-group site-nav-group--components">
+      <h2>Components</h2>
+      <div class="site-nav-links">
+        <a href="./components/avatar.html">Avatar</a>
+        <a href="./components/badge.html">Badge</a>
+        <a href="./components/banner.html">Banner</a>
+        <a href="./components/breadcrumbs.html">Breadcrumbs</a>
+        <a href="./components/button.html">Button</a>
+        <a href="./components/card.html">Card</a>
+        <a href="./components/checkbox.html">Checkbox</a>
+        <a href="./components/code.html">Code</a>
+        <a href="./components/color-picker.html">Color</a>
+        <a href="./components/date-input.html">Date &amp; time</a>
+        <a href="./components/details.html">Details</a>
+        <a href="./components/dialog.html">Dialog</a>
+        <a href="./components/drawer.html">Drawer</a>
+        <a href="./components/dropdown.html">Dropdown</a>
+        <a href="./components/file-input.html">File</a>
+        <a href="./components/form.html">Form</a>
+        <a href="./components/input.html">Text</a>
+        <a href="./components/meter.html">Meter</a>
+        <a href="./components/otp-input.html">OTP</a>
+        <a href="./components/password-input.html">Password</a>
+        <a href="./components/popover.html">Popover</a>
+        <a href="./components/pre.html">Pre</a>
+        <a href="./components/progress.html">Progress</a>
+        <a href="./components/radio.html">Radio</a>
+        <a href="./components/range.html">Range</a>
+        <a href="./components/skeleton.html">Skeleton</a>
+        <a href="./components/spinner.html">Spinner</a>
+        <a href="./components/stepper.html">Stepper</a>
+        <a href="./components/table.html">Table</a>
+        <a href="./components/tabs.html">Tabs</a>
+        <a href="./components/tag.html">Tag</a>
+        <a href="./components/toast.html">Toast</a>
+        <a href="./components/tone.html">Tone</a>
+        <a href="./components/toolbar.html">Toolbar</a>
+        <a href="./components/tooltip.html">Tooltip</a>
+        <a href="./components/typography.html">Typography</a>
+        <a href="./components/utilities.html">Utilities</a>
+      </div>
+    </div>
   </nav>
 </aside>
 <main class="site-main">
-<h1>KarUI</h1>
-<p class="site-lead">A minimal, themeable CSS component library — silver-ratio type, concentric radii, borderless surfaces.</p>
-
-<p>KarUI は、クラスレスを土台にした軽い CSS コンポーネントライブラリです。JavaScript なし、全部入りでも gzip 約11KB です。</p>
-<h2>原則</h2>
-<ul>
-  <li>文字は白銀比（1 : √2）の階梯。基準 16px から 8 / 11.3 / 16 / 22.6 / 32 / 45.3 / 64px</li>
-  <li>角丸は同心円。外側 = 内側 + 間の余白</li>
-  <li>ボーダーレス。区切りは面の段差（0 / 4 / 8 / 12%）と余白の役割（8 / 16 / 32px）だけ</li>
-  <li>影は使わない。押せるものはピル形、入力欄は角丸、操作部品は丸く</li>
-  <li>入力欄は 16px 未満にしない（スマホで拡大させない）</li>
-</ul>
-<h2>導入</h2>
+<header class="site-header">
+  <h1>KarUI</h1>
+  <p class="site-lead">クラスレスを土台にした軽い CSS コンポーネントライブラリ。白銀比の文字階梯、同心円の角丸、ボーダーレスな面の段差だけで組みます。JS なし、全部入り gzip 約 11 KB。</p>
+  <div class="site-code">
 <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;
 &lt;body class="kar-ui"&gt;</pre>
-<p>詳しい規則は <code>llms.txt</code> にあります。AI エージェントはそれだけで正しく書けます。</p>
-<h2>コンポーネント</h2>
-<p><a href="./components/avatar.html">Avatar</a> / <a href="./components/badge.html">Badge</a> / <a href="./components/banner.html">Banner</a> / <a href="./components/breadcrumbs.html">Breadcrumbs</a> / <a href="./components/button.html">Button</a> / <a href="./components/card.html">Card</a> / <a href="./components/checkbox.html">Checkbox</a> / <a href="./components/code.html">Code</a> / <a href="./components/color-picker.html">Color</a> / <a href="./components/date-input.html">Date & time</a> / <a href="./components/details.html">Details</a> / <a href="./components/dialog.html">Dialog</a> / <a href="./components/drawer.html">Drawer</a> / <a href="./components/dropdown.html">Dropdown</a> / <a href="./components/file-input.html">File</a> / <a href="./components/form.html">Form</a> / <a href="./components/input.html">Text</a> / <a href="./components/meter.html">Meter</a> / <a href="./components/otp-input.html">OTP</a> / <a href="./components/password-input.html">Password</a> / <a href="./components/popover.html">Popover</a> / <a href="./components/pre.html">Pre</a> / <a href="./components/progress.html">Progress</a> / <a href="./components/radio.html">Radio</a> / <a href="./components/range.html">Range</a> / <a href="./components/skeleton.html">Skeleton</a> / <a href="./components/spinner.html">Spinner</a> / <a href="./components/stepper.html">Stepper</a> / <a href="./components/table.html">Table</a> / <a href="./components/tabs.html">Tabs</a> / <a href="./components/tag.html">Tag</a> / <a href="./components/toast.html">Toast</a> / <a href="./components/tone.html">Tone</a> / <a href="./components/toolbar.html">Toolbar</a> / <a href="./components/tooltip.html">Tooltip</a> / <a href="./components/typography.html">Typography</a> / <a href="./components/utilities.html">Utilities</a></p>
-
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
+<div class="site-actions">
+  <a class="kar-button kar-button--solid" href="#components">コンポーネント一覧</a>
+  <a class="kar-button" href="./theme.html">Theme</a>
+  <a class="kar-button kar-button--borderless" href="./elements.html">Elements</a>
+</div>
+</header>
+<section class="site-section">
+  <h2>プレビュー</h2>
+  <p>サイト自体が KarUI で組まれています。面の段差（0 / 4 / 8 / 12%）と余白の役割（8 / 16 / 32px）だけで構成した操作部品です。</p>
+  <div class="site-workbench">
+    <div class="site-panel">
+      <h3>フォームと操作</h3>
+      <div class="site-field">
+        <label for="home-name">プロジェクト名</label>
+        <input id="home-name" type="text" value="ui.kar.how" placeholder="example.com">
+      </div>
+      <div class="site-field">
+        <label for="home-preset">サーフェス</label>
+        <select id="home-preset">
+          <option>Borderless (既定)</option>
+          <option>Solid</option>
+          <option>Subtle</option>
+        </select>
+      </div>
+      <label><input type="checkbox" role="switch" checked> ダークモード対応</label>
+      <div class="site-inline">
+        <button class="kar-button--solid" type="button">保存</button>
+        <button type="button">取消</button>
+        <button class="kar-button--borderless" type="button">省略</button>
+      </div>
+    </div>
+    <div class="site-panel">
+      <h3>状態と開示</h3>
+      <div class="site-inline">
+        <span class="kar-tag kar-tag--pill kar-success">Stable</span>
+        <span class="kar-tag kar-tag--pill">CSS only</span>
+        <span class="kar-badge kar-badge--solid">37</span>
+      </div>
+      <div class="site-inline" role="radiogroup" aria-label="Surface tier">
+        <label><input type="radio" name="home-tier" checked> Step 0 (bg)</label>
+        <label><input type="radio" name="home-tier"> Step 1 (subtle)</label>
+      </div>
+      <div class="site-field">
+        <label for="home-range">スケール</label>
+        <input id="home-range" type="range" min="0" max="100" value="68">
+      </div>
+      <details class="kar-details--section">
+        <summary>設計の要点</summary>
+        <p>隣り合う面は常に 1 段だけ変え、枠線の代わりに 8 / 16 / 32px の余白で区切ります。</p>
+      </details>
+      <div>
+        <button type="button" popovertarget="home-popover">ポップオーバーを開く</button>
+        <div id="home-popover" popover>
+          <p>段 3（12%）の面で浮かびます。影は使いません。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="site-section">
+  <h2>原則</h2>
+  <ul>
+    <li>文字は白銀比（1 : √2）の階梯。基準 16px から 8 / 11.3 / 16 / 22.6 / 32 / 45.3 / 64px</li>
+    <li>角丸は同心円。外側 = 内側 + 間の余白</li>
+    <li>ボーダーレス。区切りは面の段差（0 / 4 / 8 / 12%）と余白の役割（8 / 16 / 32px）だけ</li>
+    <li>影は使わない。押せるものはピル形、入力欄は角丸、操作部品は丸く</li>
+    <li>入力欄は 16px 未満にしない（スマホで拡大させない）</li>
+  </ul>
+</section>
+<section class="site-section">
+  <h2>導入</h2>
+  <p>全部入りの CSS を 1 枚読み込むか、必要な部品だけを読み込みます。詳しい規則は <code>llms.txt</code> にあります。</p>
+  <div class="site-code">
+<pre>@import "base/tokens.css";
+@import "base/reset.css";
+@import "components/button/button.css";</pre>
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
+</section>
+<section class="site-section" id="components">
+  <h2>コンポーネント (37)</h2>
+  <ul class="site-comp-grid">
+    <li><a href="./components/avatar.html"><span>Avatar</span><span class="site-comp-class">.kar-avatar</span></a></li>
+    <li><a href="./components/badge.html"><span>Badge</span><span class="site-comp-class">.kar-badge</span></a></li>
+    <li><a href="./components/banner.html"><span>Banner</span><span class="site-comp-class">.kar-banner</span></a></li>
+    <li><a href="./components/breadcrumbs.html"><span>Breadcrumbs</span><span class="site-comp-class">.kar-breadcrumbs</span></a></li>
+    <li><a href="./components/button.html"><span>Button</span><span class="site-comp-class">.kar-button</span></a></li>
+    <li><a href="./components/card.html"><span>Card</span><span class="site-comp-class">.kar-card</span></a></li>
+    <li><a href="./components/checkbox.html"><span>Checkbox</span><span class="site-comp-class">.kar-input</span></a></li>
+    <li><a href="./components/code.html"><span>Code</span><span class="site-comp-class">.kar-code</span></a></li>
+    <li><a href="./components/color-picker.html"><span>Color</span><span class="site-comp-class">.kar-input</span></a></li>
+    <li><a href="./components/date-input.html"><span>Date &amp; time</span><span class="site-comp-class">.kar-input</span></a></li>
+    <li><a href="./components/details.html"><span>Details</span><span class="site-comp-class">.kar-details</span></a></li>
+    <li><a href="./components/dialog.html"><span>Dialog</span><span class="site-comp-class">.kar-dialog</span></a></li>
+    <li><a href="./components/drawer.html"><span>Drawer</span><span class="site-comp-class">.kar-drawer</span></a></li>
+    <li><a href="./components/dropdown.html"><span>Dropdown</span><span class="site-comp-class">.kar-dropdown</span></a></li>
+    <li><a href="./components/file-input.html"><span>File</span><span class="site-comp-class">.kar-input</span></a></li>
+    <li><a href="./components/form.html"><span>Form</span><span class="site-comp-class">.kar-form</span></a></li>
+    <li><a href="./components/input.html"><span>Text</span><span class="site-comp-class">.kar-input</span></a></li>
+    <li><a href="./components/meter.html"><span>Meter</span><span class="site-comp-class">.kar-meter</span></a></li>
+    <li><a href="./components/otp-input.html"><span>OTP</span><span class="site-comp-class">.kar-otp-input</span></a></li>
+    <li><a href="./components/password-input.html"><span>Password</span><span class="site-comp-class">.kar-password-input</span></a></li>
+    <li><a href="./components/popover.html"><span>Popover</span><span class="site-comp-class">.kar-popover</span></a></li>
+    <li><a href="./components/pre.html"><span>Pre</span><span class="site-comp-class">.kar-pre</span></a></li>
+    <li><a href="./components/progress.html"><span>Progress</span><span class="site-comp-class">.kar-progress</span></a></li>
+    <li><a href="./components/radio.html"><span>Radio</span><span class="site-comp-class">.kar-input</span></a></li>
+    <li><a href="./components/range.html"><span>Range</span><span class="site-comp-class">.kar-input</span></a></li>
+    <li><a href="./components/skeleton.html"><span>Skeleton</span><span class="site-comp-class">.kar-skeleton</span></a></li>
+    <li><a href="./components/spinner.html"><span>Spinner</span><span class="site-comp-class">.kar-spinner</span></a></li>
+    <li><a href="./components/stepper.html"><span>Stepper</span><span class="site-comp-class">.kar-stepper</span></a></li>
+    <li><a href="./components/table.html"><span>Table</span><span class="site-comp-class">.kar-table</span></a></li>
+    <li><a href="./components/tabs.html"><span>Tabs</span><span class="site-comp-class">.kar-tabs</span></a></li>
+    <li><a href="./components/tag.html"><span>Tag</span><span class="site-comp-class">.kar-tag</span></a></li>
+    <li><a href="./components/toast.html"><span>Toast</span><span class="site-comp-class">.kar-toast</span></a></li>
+    <li><a href="./components/tone.html"><span>Tone</span><span class="site-comp-class">.kar-danger</span></a></li>
+    <li><a href="./components/toolbar.html"><span>Toolbar</span><span class="site-comp-class">.kar-toolbar</span></a></li>
+    <li><a href="./components/tooltip.html"><span>Tooltip</span><span class="site-comp-class">.kar-tooltip</span></a></li>
+    <li><a href="./components/typography.html"><span>Typography</span><span class="site-comp-class">.kar-*</span></a></li>
+    <li><a href="./components/utilities.html"><span>Utilities</span><span class="site-comp-class">.kar-*</span></a></li>
+  </ul>
+</section>
+<footer class="site-footer">
+  
+  <div class="site-footer-links">
+    <a href="./index.html">KarUI</a>
+    <a href="./theme.html">Theme</a>
+    <a href="./elements.html">Elements</a>
+    <a href="./llms.txt">llms.txt</a>
+    <a href="./LICENSE">MIT License</a>
+  </div>
+</footer>
 </main>
 </div>
+<script>
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('.site-copy');
+  if (!btn) return;
+  const pre = btn.parentElement && btn.parentElement.querySelector('pre');
+  if (!pre) return;
+  const text = pre.textContent ?? '';
+  let ok = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  btn.textContent = 'Copied';
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+});
+</script>
 </body>
 </html>

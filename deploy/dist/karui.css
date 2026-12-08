@@ -223,7 +223,7 @@
     align-items: center;
     justify-content: center;
     min-width: 1.6em;
-    padding: 0.25em 0.375em;
+    padding: 0.25em 1em;
     font-size: var(--kar-text-sm);
     font-family: var(--kar-font-ui);
     line-height: 1;
@@ -261,11 +261,11 @@
     }
     &.kar-badge--sm {
       min-width: 1.5em;
-      padding: 0.2em 0.3em;
+      padding: 0.2em 1em;
     }
     &.kar-badge--lg {
       font-size: var(--kar-text-sm);
-      padding: 0.3em 0.5em;
+      padding: 0.3em 1em;
     }
     &.kar-badge--top-end {
       --_dir: 1;
@@ -513,7 +513,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--kar-space-xs);
-    padding: var(--kar-space-sm) var(--kar-space-md);
+    padding: var(--kar-space-sm) var(--kar-space-5);
     font-family: var(--kar-font-ui);
     font-size: inherit;
     line-height: var(--kar-line-height);
@@ -563,12 +563,12 @@
   }
   :where(.kar-ui) input.kar-button--sm,
   .kar-button--sm {
-    padding: var(--kar-space-xs) var(--kar-space-sm);
+    padding: var(--kar-space-xs) var(--kar-space-4);
     font-size: var(--kar-text-sm);
   }
   :where(.kar-ui) input.kar-button--lg,
   .kar-button--lg {
-    padding: var(--kar-space-md) var(--kar-space-lg);
+    padding: var(--kar-space-md) var(--kar-space-8);
   }
   @media (forced-colors: active) {
     :where(.kar-ui) [aria-pressed=true],
@@ -2417,7 +2417,6 @@
     }
     & .kar-tabs__tab {
       display: block;
-      padding: var(--kar-space-sm) var(--kar-space-md);
       white-space: nowrap;
       border: none;
       background: none;
@@ -2501,7 +2500,7 @@
     }
     &.kar-tabs--sm {
       & .kar-tabs__tab {
-        padding: var(--kar-space-xs) var(--kar-space-sm);
+        padding: var(--kar-space-xs) var(--kar-space-md);
         font-size: var(--kar-text-sm);
       }
       & .kar-tabs__panel {
@@ -2524,7 +2523,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--kar-space-xs);
-    padding: 0.25em 0.5em;
+    padding: 0.25em 1em;
     font-size: var(--kar-text-sm);
     line-height: 1;
     background: var(--kar-color-fill);
@@ -2552,15 +2551,15 @@
     }
     &.kar-tag--sm {
       font-size: var(--kar-text-sm);
-      padding: 0.1875em 0.375em;
+      padding: 0.1875em 1em;
     }
     &.kar-tag--lg {
       font-size: var(--kar-text-base);
-      padding: 0.3125em 0.625em;
+      padding: 0.3125em 1em;
     }
     &.kar-tag--pill {
       border-radius: 9999px;
-      padding-inline: 0.75em;
+      padding-inline: 1em;
     }
     &.kar-tag--interactive {
       cursor: pointer;
