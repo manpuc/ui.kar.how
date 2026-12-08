@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Stepper — KarUI</title>
 <link rel="stylesheet" href="../../index.css">
 <link rel="stylesheet" href="../../base/preview.css">
@@ -13,54 +14,66 @@
 
 <aside class="site-nav">
   <a class="site-logo" href="../index.html">KarUI</a>
-  <nav>
-    <a href="../index.html">Introduction</a>
-    <a href="../theme.html">Theme</a>
-    <a href="../elements.html">Elements</a>
-    <h2>Components</h2>
-    <a href="../components/avatar.html">Avatar</a>
-    <a href="../components/badge.html">Badge</a>
-    <a href="../components/banner.html">Banner</a>
-    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
-    <a href="../components/button.html">Button</a>
-    <a href="../components/card.html">Card</a>
-    <a href="../components/checkbox.html">Checkbox</a>
-    <a href="../components/code.html">Code</a>
-    <a href="../components/color-picker.html">Color</a>
-    <a href="../components/date-input.html">Date & time</a>
-    <a href="../components/details.html">Details</a>
-    <a href="../components/dialog.html">Dialog</a>
-    <a href="../components/drawer.html">Drawer</a>
-    <a href="../components/dropdown.html">Dropdown</a>
-    <a href="../components/file-input.html">File</a>
-    <a href="../components/form.html">Form</a>
-    <a href="../components/input.html">Text</a>
-    <a href="../components/meter.html">Meter</a>
-    <a href="../components/otp-input.html">OTP</a>
-    <a href="../components/password-input.html">Password</a>
-    <a href="../components/popover.html">Popover</a>
-    <a href="../components/pre.html">Pre</a>
-    <a href="../components/progress.html">Progress</a>
-    <a href="../components/radio.html">Radio</a>
-    <a href="../components/range.html">Range</a>
-    <a href="../components/skeleton.html">Skeleton</a>
-    <a href="../components/spinner.html">Spinner</a>
-    <a href="../components/stepper.html">Stepper</a>
-    <a href="../components/table.html">Table</a>
-    <a href="../components/tabs.html">Tabs</a>
-    <a href="../components/tag.html">Tag</a>
-    <a href="../components/toast.html">Toast</a>
-    <a href="../components/tone.html">Tone</a>
-    <a href="../components/toolbar.html">Toolbar</a>
-    <a href="../components/tooltip.html">Tooltip</a>
-    <a href="../components/typography.html">Typography</a>
-    <a href="../components/utilities.html">Utilities</a>
+  <nav aria-label="Site">
+    <div class="site-nav-group site-nav-group--start">
+      <h2>Getting started</h2>
+      <div class="site-nav-links">
+        <a href="../index.html">Introduction</a>
+        <a href="../theme.html">Theme</a>
+        <a href="../elements.html">Elements</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+    <div class="site-nav-group site-nav-group--components">
+      <h2>Components</h2>
+      <div class="site-nav-links">
+        <a href="../components/avatar.html">Avatar</a>
+        <a href="../components/badge.html">Badge</a>
+        <a href="../components/banner.html">Banner</a>
+        <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+        <a href="../components/button.html">Button</a>
+        <a href="../components/card.html">Card</a>
+        <a href="../components/checkbox.html">Checkbox</a>
+        <a href="../components/code.html">Code</a>
+        <a href="../components/color-picker.html">Color</a>
+        <a href="../components/date-input.html">Date &amp; time</a>
+        <a href="../components/details.html">Details</a>
+        <a href="../components/dialog.html">Dialog</a>
+        <a href="../components/drawer.html">Drawer</a>
+        <a href="../components/dropdown.html">Dropdown</a>
+        <a href="../components/file-input.html">File</a>
+        <a href="../components/form.html">Form</a>
+        <a href="../components/input.html">Text</a>
+        <a href="../components/meter.html">Meter</a>
+        <a href="../components/otp-input.html">OTP</a>
+        <a href="../components/password-input.html">Password</a>
+        <a href="../components/popover.html">Popover</a>
+        <a href="../components/pre.html">Pre</a>
+        <a href="../components/progress.html">Progress</a>
+        <a href="../components/radio.html">Radio</a>
+        <a href="../components/range.html">Range</a>
+        <a href="../components/skeleton.html">Skeleton</a>
+        <a href="../components/spinner.html">Spinner</a>
+        <a href="../components/stepper.html" aria-current="page">Stepper</a>
+        <a href="../components/table.html">Table</a>
+        <a href="../components/tabs.html">Tabs</a>
+        <a href="../components/tag.html">Tag</a>
+        <a href="../components/toast.html">Toast</a>
+        <a href="../components/tone.html">Tone</a>
+        <a href="../components/toolbar.html">Toolbar</a>
+        <a href="../components/tooltip.html">Tooltip</a>
+        <a href="../components/typography.html">Typography</a>
+        <a href="../components/utilities.html">Utilities</a>
+      </div>
+    </div>
   </nav>
 </aside>
 <main class="site-main">
-<h1>Stepper</h1>
-<p class="site-lead">Multi-step progress indicator driven by `data-state` for completed, active, upcoming, and error states.</p>
-<p><code>.kar-stepper</code></p>
+<header class="site-header">
+  <h1>Stepper</h1>
+  <p class="site-lead">Multi-step progress indicator driven by <code>data-state</code> for completed, active, upcoming, and error states.</p>
+  <p class="site-meta"><code>.kar-stepper</code></p>
+</header>
 <div class="site-preview">
 <div class="section">
       <div class="section-header">States</div>
@@ -306,9 +319,9 @@
       </div>
     </div>
 
-    <div style="margin-top: var(--kar-space-xl); padding-top: var(--kar-space-lg); border-top: 2px dashed var(--kar-color-border)">
+    <div class="section">
       <div class="section-header" style="margin-bottom: 0">Interactive Demo</div>
-      <p style="font-size: var(--kar-text-xs); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
+      <p style="font-size: var(--kar-text-sm); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
         This demo uses vanilla JS to toggle <code class="kar-code">data-state</code> attributes. The JavaScript below is
         <strong>not</strong> part of modest-ui &mdash; it&rsquo;s here to show how the CSS responds to state changes. Bring whatever JS you
         want.
@@ -317,8 +330,8 @@
       <div
         style="
           padding: var(--kar-space-md);
-          border: var(--kar-border-width) solid var(--kar-color-border);
-          border-radius: var(--kar-radius);
+          background: var(--kar-color-subtle);
+          border-radius: var(--kar-radius-container);
         "
       >
         <div id="demo-stepper" class="kar-stepper" style="margin-bottom: var(--kar-space-lg)">
@@ -349,9 +362,9 @@
 
       <details class="kar-details kar-details--borderless" style="margin-top: var(--kar-space-md)">
         <summary>Demo source</summary>
-        <pre
+        <div class="site-code">
+<pre
           class="kar-pre"
-          style="margin-top: var(--kar-space-sm)"
         ><code>const steps = document.querySelectorAll("#demo-stepper .kar-stepper__step");
 let current = 0;
 
@@ -375,12 +388,15 @@ function update() {
 nextBtn.addEventListener("click", () => { if (current < steps.length) { current++; update(); } });
 backBtn.addEventListener("click", () => { if (current > 0) { current--; update(); } });
 resetBtn.addEventListener("click", () => { current = 0; update(); });</code></pre>
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
       </details>
     </div>
 
     <div class="code-section">
       <div class="code-section-header">Data Attribute Contract</div>
-      <pre class="kar-pre"><code>&lt;!-- Set data-state on each .kar-stepper__step --&gt;
+      <div class="site-code">
+<pre class="kar-pre"><code>&lt;!-- Set data-state on each .kar-stepper__step --&gt;
 
 data-state="completed"  → Step is done (filled indicator, solid connector)
 data-state="active"     → Current step (bold indicator and label)
@@ -391,11 +407,14 @@ data-state="error"      → Step has an error (error-colored indicator and label
 step.dataset.state = "completed";
 step.dataset.state = "active";
 step.dataset.state = "error";</code></pre>
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
     </div>
 
     <div class="code-section">
       <div class="code-section-header">Usage</div>
-      <pre class="kar-pre"><code>&lt;!-- Horizontal stepper --&gt;
+      <div class="site-code">
+<pre class="kar-pre"><code>&lt;!-- Horizontal stepper --&gt;
 &lt;div class="kar-stepper"&gt;
   &lt;div class="kar-stepper__step" data-state="completed"&gt;
     &lt;div class="kar-stepper__indicator"&gt;&amp;#10003;&lt;/div&gt;
@@ -433,9 +452,50 @@ step.dataset.state = "error";</code></pre>
   &lt;div class="kar-stepper__indicator"&gt;!&lt;/div&gt;
   &lt;div class="kar-stepper__label"&gt;Failed&lt;/div&gt;
 &lt;/div&gt;</code></pre>
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
     </div>
 </div>
+<footer class="site-footer">
+  <nav class="site-pager" aria-label="Component navigation">
+      <span><a href="../components/spinner.html">← Spinner</a></span>
+      <span><a href="../components/table.html">Table →</a></span>
+    </nav>
+  <div class="site-footer-links">
+    <a href="../index.html">KarUI</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <a href="../../llms.txt">llms.txt</a>
+    <a href="../../LICENSE">MIT License</a>
+  </div>
+</footer>
 </main>
 </div>
+<script>
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('.site-copy');
+  if (!btn) return;
+  const pre = btn.parentElement && btn.parentElement.querySelector('pre');
+  if (!pre) return;
+  const text = pre.textContent ?? '';
+  let ok = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  btn.textContent = 'Copied';
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+});
+</script>
 </body>
 </html>

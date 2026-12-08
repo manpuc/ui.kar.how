@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Badge — KarUI</title>
 <link rel="stylesheet" href="../../index.css">
 <link rel="stylesheet" href="../../base/preview.css">
@@ -13,54 +14,66 @@
 
 <aside class="site-nav">
   <a class="site-logo" href="../index.html">KarUI</a>
-  <nav>
-    <a href="../index.html">Introduction</a>
-    <a href="../theme.html">Theme</a>
-    <a href="../elements.html">Elements</a>
-    <h2>Components</h2>
-    <a href="../components/avatar.html">Avatar</a>
-    <a href="../components/badge.html">Badge</a>
-    <a href="../components/banner.html">Banner</a>
-    <a href="../components/breadcrumbs.html">Breadcrumbs</a>
-    <a href="../components/button.html">Button</a>
-    <a href="../components/card.html">Card</a>
-    <a href="../components/checkbox.html">Checkbox</a>
-    <a href="../components/code.html">Code</a>
-    <a href="../components/color-picker.html">Color</a>
-    <a href="../components/date-input.html">Date & time</a>
-    <a href="../components/details.html">Details</a>
-    <a href="../components/dialog.html">Dialog</a>
-    <a href="../components/drawer.html">Drawer</a>
-    <a href="../components/dropdown.html">Dropdown</a>
-    <a href="../components/file-input.html">File</a>
-    <a href="../components/form.html">Form</a>
-    <a href="../components/input.html">Text</a>
-    <a href="../components/meter.html">Meter</a>
-    <a href="../components/otp-input.html">OTP</a>
-    <a href="../components/password-input.html">Password</a>
-    <a href="../components/popover.html">Popover</a>
-    <a href="../components/pre.html">Pre</a>
-    <a href="../components/progress.html">Progress</a>
-    <a href="../components/radio.html">Radio</a>
-    <a href="../components/range.html">Range</a>
-    <a href="../components/skeleton.html">Skeleton</a>
-    <a href="../components/spinner.html">Spinner</a>
-    <a href="../components/stepper.html">Stepper</a>
-    <a href="../components/table.html">Table</a>
-    <a href="../components/tabs.html">Tabs</a>
-    <a href="../components/tag.html">Tag</a>
-    <a href="../components/toast.html">Toast</a>
-    <a href="../components/tone.html">Tone</a>
-    <a href="../components/toolbar.html">Toolbar</a>
-    <a href="../components/tooltip.html">Tooltip</a>
-    <a href="../components/typography.html">Typography</a>
-    <a href="../components/utilities.html">Utilities</a>
+  <nav aria-label="Site">
+    <div class="site-nav-group site-nav-group--start">
+      <h2>Getting started</h2>
+      <div class="site-nav-links">
+        <a href="../index.html">Introduction</a>
+        <a href="../theme.html">Theme</a>
+        <a href="../elements.html">Elements</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+    <div class="site-nav-group site-nav-group--components">
+      <h2>Components</h2>
+      <div class="site-nav-links">
+        <a href="../components/avatar.html">Avatar</a>
+        <a href="../components/badge.html" aria-current="page">Badge</a>
+        <a href="../components/banner.html">Banner</a>
+        <a href="../components/breadcrumbs.html">Breadcrumbs</a>
+        <a href="../components/button.html">Button</a>
+        <a href="../components/card.html">Card</a>
+        <a href="../components/checkbox.html">Checkbox</a>
+        <a href="../components/code.html">Code</a>
+        <a href="../components/color-picker.html">Color</a>
+        <a href="../components/date-input.html">Date &amp; time</a>
+        <a href="../components/details.html">Details</a>
+        <a href="../components/dialog.html">Dialog</a>
+        <a href="../components/drawer.html">Drawer</a>
+        <a href="../components/dropdown.html">Dropdown</a>
+        <a href="../components/file-input.html">File</a>
+        <a href="../components/form.html">Form</a>
+        <a href="../components/input.html">Text</a>
+        <a href="../components/meter.html">Meter</a>
+        <a href="../components/otp-input.html">OTP</a>
+        <a href="../components/password-input.html">Password</a>
+        <a href="../components/popover.html">Popover</a>
+        <a href="../components/pre.html">Pre</a>
+        <a href="../components/progress.html">Progress</a>
+        <a href="../components/radio.html">Radio</a>
+        <a href="../components/range.html">Range</a>
+        <a href="../components/skeleton.html">Skeleton</a>
+        <a href="../components/spinner.html">Spinner</a>
+        <a href="../components/stepper.html">Stepper</a>
+        <a href="../components/table.html">Table</a>
+        <a href="../components/tabs.html">Tabs</a>
+        <a href="../components/tag.html">Tag</a>
+        <a href="../components/toast.html">Toast</a>
+        <a href="../components/tone.html">Tone</a>
+        <a href="../components/toolbar.html">Toolbar</a>
+        <a href="../components/tooltip.html">Tooltip</a>
+        <a href="../components/typography.html">Typography</a>
+        <a href="../components/utilities.html">Utilities</a>
+      </div>
+    </div>
   </nav>
 </aside>
 <main class="site-main">
-<h1>Badge</h1>
-<p class="site-lead">Small count and notification indicators. Supports solid, subtle, and dot variants, any tone (`.kar-danger` and friends), and absolute positioning for overlays.</p>
-<p><code>.kar-badge</code></p>
+<header class="site-header">
+  <h1>Badge</h1>
+  <p class="site-lead">Small count and notification indicators. Supports solid, subtle, and dot variants, any tone (<code>.kar-danger</code> and friends), and absolute positioning for overlays.</p>
+  <p class="site-meta"><code>.kar-badge</code></p>
+</header>
 <div class="site-preview">
 <div class="section">
       <div class="section-header">Variants</div>
@@ -284,7 +297,8 @@
 
     <div class="code-section">
       <div class="code-section-header">Usage</div>
-      <pre class="kar-pre"><code>&lt;!-- Default badge --&gt;
+      <div class="site-code">
+<pre class="kar-pre"><code>&lt;!-- Default badge --&gt;
 &lt;span class="kar-badge"&gt;3&lt;/span&gt;
 
 &lt;!-- Variants --&gt;
@@ -310,9 +324,50 @@
 
 &lt;!-- Dot indicator --&gt;
 &lt;span class="kar-badge kar-success kar-badge--dot"&gt;&lt;/span&gt;</code></pre>
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
     </div>
 </div>
+<footer class="site-footer">
+  <nav class="site-pager" aria-label="Component navigation">
+      <span><a href="../components/avatar.html">← Avatar</a></span>
+      <span><a href="../components/banner.html">Banner →</a></span>
+    </nav>
+  <div class="site-footer-links">
+    <a href="../index.html">KarUI</a>
+    <a href="../theme.html">Theme</a>
+    <a href="../elements.html">Elements</a>
+    <a href="../../llms.txt">llms.txt</a>
+    <a href="../../LICENSE">MIT License</a>
+  </div>
+</footer>
 </main>
 </div>
+<script>
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('.site-copy');
+  if (!btn) return;
+  const pre = btn.parentElement && btn.parentElement.querySelector('pre');
+  if (!pre) return;
+  const text = pre.textContent ?? '';
+  let ok = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  btn.textContent = 'Copied';
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+});
+</script>
 </body>
 </html>
