@@ -101,4 +101,11 @@
   .kar-toast--info {
     --kar-tone: var(--kar-color-info, var(--kar-color-fg));
   }
+
+  @media (forced-colors: active) {
+    .kar-toast {
+      border: 1px solid CanvasText;
+      border-inline-start: var(--_accent, 1px solid CanvasText);
+    }
+  }
 }

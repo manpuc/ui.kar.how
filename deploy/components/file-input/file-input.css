@@ -26,7 +26,7 @@
 
   :where(.kar-ui) input:where([type="file"]:focus-visible),
   .kar-input:where([type="file"]:focus-visible) {
-    outline-offset: 0;
+    outline: 0;
   }
 
   :where(.kar-ui) input:where([type="file"]:disabled),
@@ -91,5 +91,38 @@
 
   .kar-input--borderless:where([type="file"]) {
     padding: 0;
+  }
+
+  .kar-input--borderless:where([type="file"]):focus-visible {
+    outline: var(--kar-focus-ring, 2px solid var(--kar-color-focus));
+    outline-offset: var(--kar-focus-offset);
+  }
+
+  :where(.kar-ui) input:where([type="file"]):is([aria-invalid="true"], :user-invalid, .kar-danger),
+  .kar-input:where([type="file"]):is([aria-invalid="true"], :user-invalid, .kar-danger) {
+    box-shadow: inset 0 0 0 2px var(--kar-color-danger);
+  }
+
+  @media (forced-colors: active) {
+    :where(.kar-ui) input:where([type="file"]),
+    .kar-input:where([type="file"]) {
+      border: 1px solid CanvasText;
+    }
+
+    :where(.kar-ui) input:where([type="file"])::file-selector-button,
+    .kar-input:where([type="file"])::file-selector-button {
+      border: 1px solid ButtonBorder;
+    }
+
+    :where(.kar-ui) input:where([type="file"]:focus-visible),
+    .kar-input:where([type="file"]:focus-visible) {
+      outline: var(--kar-focus-ring, 2px solid Highlight);
+      outline-offset: var(--kar-focus-offset);
+    }
+
+    :where(.kar-ui) input:where([type="file"]:disabled),
+    .kar-input:where([type="file"]:disabled) {
+      border-color: GrayText;
+    }
   }
 }

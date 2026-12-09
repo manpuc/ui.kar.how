@@ -43,9 +43,21 @@ function formatInline(text) {
   return escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
-function bodyOf(html) {
+function extractBodyAndScripts(html, lib, compName) {
   const m = html.match(/<body[^>]*>([\s\S]*)<\/body>/);
-  return (m ? m[1] : '').replace(/<script[\s\S]*?<\/script>/g, '').trim();
+  const raw = m ? m[1] : '';
+  const scripts = [];
+  const body = raw
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, tag => {
+      const rewritten = tag.replace(
+        /(from\s+["'])\.\/([^"']+\.js)(["'])/g,
+        `$1${lib}/components/${compName}/$2$3`
+      );
+      scripts.push(rewritten.trim());
+      return '';
+    })
+    .trim();
+  return { body, scripts: scripts.join('\n') };
 }
 
 function wrapNonStackedTables(html) {
@@ -129,7 +141,7 @@ document.addEventListener('click', async e => {
 });
 </script>`;
 
-function page({ title, pageTitle, desc, headerExtra = '', content, current, pager = null, depth }) {
+function page({ title, pageTitle, desc, headerExtra = '', content, extraScripts = '', current, pager = null, depth }) {
   const up = depth === 0 ? '.' : '..';
   const lib = isDeploy ? (depth === 0 ? '.' : '..') : (depth === 0 ? '..' : '../..');
   const navCurrent = id => (current === id ? ' aria-current="page"' : '');
@@ -197,7 +209,7 @@ ${wrapCodeBlocks(content)}
 ${footer}
 </main>
 </div>
-${copyScript}
+${copyScript}${extraScripts ? `\n${extraScripts}` : ''}
 </body>
 </html>
 `;
@@ -207,7 +219,13 @@ ${copyScript}
 for (let i = 0; i < comps.length; i++) {
   const c = comps[i];
   const m = metas[c];
-  const body = cleanPreviewMarkup(wrapNonStackedTables(bodyOf(readFileSync(join(root, 'components', c, 'preview.html'), 'utf8'))));
+  const lib = isDeploy ? '..' : '../..';
+  const { body: rawBody, scripts } = extractBodyAndScripts(
+    readFileSync(join(root, 'components', c, 'preview.html'), 'utf8'),
+    lib,
+    c
+  );
+  const body = cleanPreviewMarkup(wrapNonStackedTables(rawBody));
   const headerExtra = m.className ? `<p class="site-meta"><code>${escapeHtml(m.className)}</code></p>` : '';
   const content = `<div class="site-preview">\n${body}\n</div>`;
   const pager = {
@@ -216,7 +234,7 @@ for (let i = 0; i < comps.length; i++) {
   };
   writeFileSync(
     join(outDir, 'components', `${c}.html`),
-    page({ title: m.title, desc: m.description, headerExtra, content, current: c, pager, depth: 1 })
+    page({ title: m.title, desc: m.description, headerExtra, content, extraScripts: scripts, current: c, pager, depth: 1 })
   );
 }
 
@@ -660,6 +678,10 @@ if (isDeploy) {
   for (const c of comps) {
     mkdirSync(join(outDir, 'components', c), { recursive: true });
     copyFileSync(join(root, 'components', c, `${c}.css`), join(outDir, 'components', c, `${c}.css`));
+    const jsFile = join(root, 'components', c, `${c}.js`);
+    if (existsSync(jsFile)) {
+      copyFileSync(jsFile, join(outDir, 'components', c, `${c}.js`));
+    }
   }
 }
 

@@ -159,8 +159,21 @@ function showToast(variant) {
 }
 
 function dismiss(toast) {
+  if (toast.getAttribute("data-state") === "hidden") return;
   toast.setAttribute("data-state", "hidden");
-  toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+  const maxMs = Math.max(
+    0,
+    ...getComputedStyle(toast).transitionDuration.split(",").map((s) =>
+      s.trim().endsWith("ms") ? parseFloat(s) : parseFloat(s) * 1000
+    )
+  );
+  if (maxMs === 0) {
+    toast.remove();
+    return;
+  }
+  const remove = () => toast.remove();
+  toast.addEventListener("transitionend", remove, { once: true });
+  setTimeout(remove, maxMs + 50);
 }</code></pre>
       </details>
     </div>
@@ -226,7 +239,19 @@ function dismiss(toast) {
       function dismissDemoToast(toast) {
         if (toast.getAttribute("data-state") === "hidden") return;
         toast.setAttribute("data-state", "hidden");
-        toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+        const maxMs = Math.max(
+          0,
+          ...getComputedStyle(toast).transitionDuration.split(",").map((s) =>
+            s.trim().endsWith("ms") ? parseFloat(s) : parseFloat(s) * 1000
+          )
+        );
+        if (maxMs === 0) {
+          toast.remove();
+          return;
+        }
+        const remove = () => toast.remove();
+        toast.addEventListener("transitionend", remove, { once: true });
+        setTimeout(remove, maxMs + 50);
       }
 
       document.querySelectorAll("[data-demo-variant]").forEach((btn) => {

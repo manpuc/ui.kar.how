@@ -338,10 +338,10 @@ resetBtn.addEventListener("click", () => { current = 0; update(); });</code></pr
       <div class="code-section-header">Data Attribute Contract</div>
       <pre class="kar-pre"><code>&lt;!-- Set data-state on each .kar-stepper__step --&gt;
 
-data-state="completed"  → Step is done (filled indicator, solid connector)
-data-state="active"     → Current step (bold indicator and label)
-data-state="upcoming"   → Not yet reached (muted indicator and label)
-data-state="error"      → Step has an error (error-colored indicator and label)
+data-state="completed"  → Step is done (strong-fill indicator, solid connector)
+data-state="active"     → Current step (foreground-filled indicator, bold label)
+data-state="upcoming"   → Not yet reached (fill indicator, muted label)
+data-state="error"      → Step has an error (danger-filled indicator and label)
 
 &lt;!-- Your JS updates these attributes as the user progresses --&gt;
 step.dataset.state = "completed";

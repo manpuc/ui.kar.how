@@ -1,6 +1,15 @@
 @layer kar-ui.components {
   /* Progress Bar */
 
+  @keyframes kar-progress-indeterminate {
+    0% {
+      background-position: 0% 0;
+    }
+    100% {
+      background-position: 100% 0;
+    }
+  }
+
   :where(.kar-ui) progress,
   .kar-progress {
     appearance: none;
@@ -40,6 +49,47 @@
       border-radius: var(--kar-radius);
     }
 
+    /* Indeterminate (no value attribute) */
+
+    &:indeterminate {
+      background-color: var(--kar-color-subtle);
+      background-image: linear-gradient(
+        90deg,
+        var(--_tone, var(--kar-color-fg)),
+        var(--_tone, var(--kar-color-fg))
+      );
+      background-size: 35% 100%;
+      background-repeat: no-repeat;
+      background-position: 50% 0;
+      animation: kar-progress-indeterminate 1.5s ease-in-out infinite alternate;
+
+      &::-webkit-progress-bar {
+        background-color: var(--kar-color-subtle);
+        background-image: linear-gradient(
+          90deg,
+          var(--_tone, var(--kar-color-fg)),
+          var(--_tone, var(--kar-color-fg))
+        );
+        background-size: 35% 100%;
+        background-repeat: no-repeat;
+        background-position: 50% 0;
+        animation: kar-progress-indeterminate 1.5s ease-in-out infinite alternate;
+      }
+
+      &::-moz-progress-bar {
+        background-color: transparent;
+        background-image: linear-gradient(
+          90deg,
+          var(--_tone, var(--kar-color-fg)),
+          var(--_tone, var(--kar-color-fg))
+        );
+        background-size: 35% 100%;
+        background-repeat: no-repeat;
+        background-position: 50% 0;
+        animation: kar-progress-indeterminate 1.5s ease-in-out infinite alternate;
+      }
+    }
+
     /* Size: Small */
 
     &.kar-progress--sm {
@@ -50,6 +100,22 @@
 
     &.kar-progress--lg {
       height: var(--kar-space-md);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.kar-ui) progress:indeterminate,
+    .kar-progress:indeterminate,
+    :where(.kar-ui) progress:indeterminate::-webkit-progress-bar,
+    .kar-progress:indeterminate::-webkit-progress-bar {
+      animation: none;
+      background-position: 50% 0;
+    }
+
+    :where(.kar-ui) progress:indeterminate::-moz-progress-bar,
+    .kar-progress:indeterminate::-moz-progress-bar {
+      animation: none;
+      background-position: 50% 0;
     }
   }
 
@@ -70,11 +136,11 @@
     .kar-progress,
     .kar-progress[class*="--"] {
       forced-color-adjust: none;
-      background: Canvas;
-      outline: 1px solid CanvasText;
+      background-color: Canvas;
+      border: 1px solid CanvasText;
 
       &::-webkit-progress-bar {
-        background: Canvas;
+        background-color: Canvas;
       }
 
       &::-webkit-progress-value {
@@ -83,6 +149,20 @@
 
       &::-moz-progress-bar {
         background: Highlight;
+      }
+
+      &:indeterminate {
+        background-image: linear-gradient(90deg, Highlight, Highlight);
+
+        &::-webkit-progress-bar {
+          background-color: Canvas;
+          background-image: linear-gradient(90deg, Highlight, Highlight);
+        }
+
+        &::-moz-progress-bar {
+          background-color: Canvas;
+          background-image: linear-gradient(90deg, Highlight, Highlight);
+        }
       }
     }
   }

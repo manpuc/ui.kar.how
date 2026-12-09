@@ -127,10 +127,40 @@
   /* Windows High Contrast (forced colours) removes fills, so the parts that
      show state are redrawn in the user's system colours. */
   @media (forced-colors: active) {
-    :where(.kar-ui) input:where([type="radio"]:checked)::after,
-    .kar-input:where([type="radio"]:checked)::after {
+    :where(.kar-ui) input:where([type="radio"]),
+    .kar-input:where([type="radio"]) {
       forced-color-adjust: none;
-      background: CanvasText;
+      background: Canvas;
+      border: 1px solid CanvasText;
+
+      &:checked {
+        border-color: Highlight;
+
+        &::after {
+          background: Highlight;
+        }
+      }
+
+      &:disabled {
+        border-color: GrayText;
+
+        &:checked::after {
+          background: GrayText;
+        }
+      }
+    }
+
+    .kar-radio-card {
+      border: 1px solid CanvasText;
+
+      &:has(input[type="radio"]:checked) {
+        border-color: Highlight;
+        outline-color: Highlight;
+      }
+
+      &:has(input[type="radio"]:disabled) {
+        border-color: GrayText;
+      }
     }
   }
 }

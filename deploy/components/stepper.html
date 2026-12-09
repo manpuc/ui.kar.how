@@ -398,10 +398,10 @@ resetBtn.addEventListener("click", () => { current = 0; update(); });</code></pr
       <div class="site-code">
 <pre class="kar-pre"><code>&lt;!-- Set data-state on each .kar-stepper__step --&gt;
 
-data-state="completed"  → Step is done (filled indicator, solid connector)
-data-state="active"     → Current step (bold indicator and label)
-data-state="upcoming"   → Not yet reached (muted indicator and label)
-data-state="error"      → Step has an error (error-colored indicator and label)
+data-state="completed"  → Step is done (strong-fill indicator, solid connector)
+data-state="active"     → Current step (foreground-filled indicator, bold label)
+data-state="upcoming"   → Not yet reached (fill indicator, muted label)
+data-state="error"      → Step has an error (danger-filled indicator and label)
 
 &lt;!-- Your JS updates these attributes as the user progresses --&gt;
 step.dataset.state = "completed";
@@ -497,5 +497,47 @@ document.addEventListener('click', async e => {
   btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
 });
 </script>
+<script>
+      // Interactive demo — NOT part of modest-ui
+      const steps = document.querySelectorAll("#demo-stepper .kar-stepper__step");
+      const backBtn = document.getElementById("demo-back");
+      const nextBtn = document.getElementById("demo-next");
+      const resetBtn = document.getElementById("demo-reset");
+      let current = 0;
+
+      function update() {
+        steps.forEach((step, i) => {
+          if (i < current) {
+            step.dataset.state = "completed";
+            step.querySelector(".kar-stepper__indicator").textContent = "\u2713";
+          } else if (i === current) {
+            step.dataset.state = "active";
+            step.querySelector(".kar-stepper__indicator").textContent = String(i + 1);
+          } else {
+            step.dataset.state = "upcoming";
+            step.querySelector(".kar-stepper__indicator").textContent = String(i + 1);
+          }
+        });
+        backBtn.disabled = current === 0;
+        nextBtn.disabled = current >= steps.length;
+      }
+
+      nextBtn.addEventListener("click", () => {
+        if (current < steps.length) {
+          current++;
+          update();
+        }
+      });
+      backBtn.addEventListener("click", () => {
+        if (current > 0) {
+          current--;
+          update();
+        }
+      });
+      resetBtn.addEventListener("click", () => {
+        current = 0;
+        update();
+      });
+    </script>
 </body>
 </html>

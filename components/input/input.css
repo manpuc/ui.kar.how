@@ -24,7 +24,7 @@
     appearance: none;
     display: block;
     width: 100%;
-    padding: var(--kar-space-sm);
+    padding: var(--kar-space-sm) var(--kar-space-5);
     font-family: var(--kar-font-ui);
     /* Never below 1rem: iOS Safari zooms into fields under 16px on focus. */
     font-size: var(--kar-text-base);
@@ -101,15 +101,6 @@
     background-color: transparent;
   }
 
-  /* Invalid: aria-invalid="true", or the browser's own validation once the
-     user has interacted (:user-invalid). Declared before focus, so a focused
-     field still shows the focus colour. */
-
-  :where(.kar-ui) :is(input, textarea):is([aria-invalid="true"], :user-invalid),
-  .kar-input:is([aria-invalid="true"], :user-invalid) {
-    box-shadow: inset 0 0 0 2px var(--kar-color-danger);
-  }
-
   :where(.kar-ui)
     input:where(:not(
       [type="checkbox"],
@@ -146,8 +137,32 @@
       [type="hidden"]
     ):focus-visible),
   :where(.kar-ui) textarea:where(:focus-visible),
-  .kar-input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])):focus-visible {
-    outline-offset: 0;
+  .kar-input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])):focus-visible,
+  .kar-input--borderless:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])):focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px var(--kar-color-focus);
+  }
+
+  /* Invalid: aria-invalid="true", :user-invalid, or .kar-danger. Declared
+     after focus so an invalid field keeps its error ring while focused. */
+
+  :where(.kar-ui)
+    input:where(:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="file"],
+      [type="color"],
+      [type="submit"],
+      [type="reset"],
+      [type="button"],
+      [type="image"],
+      [type="hidden"]
+    )):is([aria-invalid="true"], :user-invalid, .kar-danger),
+  :where(.kar-ui) textarea:is([aria-invalid="true"], :user-invalid, .kar-danger),
+  .kar-input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])):is([aria-invalid="true"], :user-invalid, .kar-danger),
+  .kar-input--borderless:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])):is([aria-invalid="true"], :user-invalid, .kar-danger) {
+    box-shadow: inset 0 0 0 2px var(--kar-color-danger);
   }
 
   :where(.kar-ui)
@@ -191,6 +206,64 @@
     :where(.kar-ui) :where(input, textarea, select),
     .kar-input {
       font-size: max(1rem, 1em);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(.kar-ui)
+      input:where(:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="file"],
+        [type="color"],
+        [type="submit"],
+        [type="reset"],
+        [type="button"],
+        [type="image"],
+        [type="hidden"]
+      )),
+    :where(.kar-ui) textarea,
+    .kar-input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])) {
+      border: 1px solid CanvasText;
+    }
+
+    :where(.kar-ui)
+      input:where(:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="file"],
+        [type="color"],
+        [type="submit"],
+        [type="reset"],
+        [type="button"],
+        [type="image"],
+        [type="hidden"]
+      ):focus-visible),
+    :where(.kar-ui) textarea:where(:focus-visible),
+    .kar-input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])):focus-visible,
+    .kar-input--borderless:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])):focus-visible {
+      outline: var(--kar-focus-ring, 2px solid Highlight);
+      outline-offset: var(--kar-focus-offset);
+    }
+
+    :where(.kar-ui)
+      input:where(:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="file"],
+        [type="color"],
+        [type="submit"],
+        [type="reset"],
+        [type="button"],
+        [type="image"],
+        [type="hidden"]
+      ):disabled),
+    :where(.kar-ui) textarea:where(:disabled),
+    .kar-input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])):disabled {
+      border-color: GrayText;
     }
   }
 }

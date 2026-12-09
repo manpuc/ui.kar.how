@@ -42,6 +42,8 @@
       font-size: var(--kar-text-lg);
       text-align: center;
       caret-color: var(--kar-color-fg);
+      --_ring: inset 0 0 0 2px var(--_tone);
+      box-shadow: var(--_ring, none);
       transition: box-shadow var(--kar-transition), background var(--kar-transition);
 
       &:focus {
@@ -49,7 +51,11 @@
       }
 
       &:focus-visible {
-        outline-offset: 0;
+        outline: 0;
+      }
+
+      &:is([aria-invalid="true"], :user-invalid) {
+        box-shadow: inset 0 0 0 2px var(--kar-color-danger);
       }
 
       &::placeholder {
@@ -86,5 +92,20 @@
 
   .kar-otp-input--success {
     --kar-tone: var(--kar-color-success);
+  }
+
+  @media (forced-colors: active) {
+    .kar-otp-input > input {
+      border: 1px solid CanvasText;
+
+      &:focus-visible {
+        outline: var(--kar-focus-ring, 2px solid Highlight);
+        outline-offset: var(--kar-focus-offset);
+      }
+
+      &:disabled {
+        border-color: GrayText;
+      }
+    }
   }
 }

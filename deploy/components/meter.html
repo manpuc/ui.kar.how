@@ -336,5 +336,24 @@ document.addEventListener('click', async e => {
   btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
 });
 </script>
+<script>
+      // Interactive demo — NOT part of modest-ui
+      const demoInput = document.querySelector("#demo-password");
+      const demoMeter = document.querySelector("#demo-strength");
+      const demoLabel = document.querySelector("#demo-strength-label");
+      const demoLabels = ["Too short", "Weak", "Fair", "Good", "Strong"];
+
+      demoInput.addEventListener("input", () => {
+        const pw = demoInput.value;
+        let score = 0;
+        if (pw.length >= 8) score++;
+        if (pw.length >= 12) score++;
+        if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+        if (/\d/.test(pw) && /[^a-zA-Z0-9]/.test(pw)) score++;
+
+        demoMeter.value = score;
+        demoLabel.textContent = demoLabels[score];
+      });
+    </script>
 </body>
 </html>

@@ -108,12 +108,30 @@
   /* Windows High Contrast (forced colours) removes fills, so the parts that
      show state are redrawn in the user's system colours. */
   @media (forced-colors: active) {
+    :where(.kar-ui) button,
+    :where(.kar-ui) input:where([type="submit"]),
+    :where(.kar-ui) input:where([type="reset"]),
+    :where(.kar-ui) input:where([type="button"]),
+    .kar-button {
+      border: 1px solid ButtonBorder;
+    }
+
     :where(.kar-ui) [aria-pressed="true"],
     .kar-button[aria-pressed="true"] {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
-      border-color: Highlight;
+      border: 1px solid Highlight;
+    }
+
+    :where(.kar-ui) button:disabled,
+    :where(.kar-ui) input:where([type="submit"]:disabled),
+    :where(.kar-ui) input:where([type="reset"]:disabled),
+    :where(.kar-ui) input:where([type="button"]:disabled),
+    .kar-button:disabled,
+    .kar-button[aria-disabled="true"] {
+      border-color: GrayText;
+      color: GrayText;
     }
   }
 
