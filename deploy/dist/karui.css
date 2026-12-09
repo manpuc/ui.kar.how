@@ -530,8 +530,10 @@
     font-size: inherit;
     line-height: var(--kar-line-height);
     text-decoration: none;
-    color: var(--kar-button-fg, var(--kar-tone, var(--kar-button-tone, var(--kar-color-fg))));
-    background: var(--kar-button-bg, var(--kar-color-fill));
+    --_tone: var(--kar-tone, var(--kar-button-tone));
+    --_bg: color-mix(in srgb, var(--_tone) 6%, var(--kar-color-bg));
+    color: var(--kar-button-fg, var(--_tone, var(--kar-color-fg)));
+    background: var(--kar-button-bg, var(--_bg, var(--kar-color-fill)));
     border: none;
     border-radius: 9999px;
     box-shadow: var(--_hover, none);
@@ -1287,8 +1289,11 @@
     overflow-y: auto;
     flex: 1;
   }
-  .kar-drawer .kar-drawer__header + .kar-drawer__body {
+  .kar-drawer .kar-drawer__header + :is(.kar-drawer__body, .kar-drawer__footer) {
     padding-block-start: 0;
+  }
+  .kar-drawer .kar-drawer__body:has(+ .kar-drawer__footer) {
+    padding-block-end: 0;
   }
   .kar-drawer .kar-drawer__footer {
     display: flex;
@@ -1878,17 +1883,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-size: var(--kar-text-base);
       width: 1.5em;
       height: 1.5em;
       margin: 0;
       padding: 0;
       background: none;
       border: none;
+      border-radius: var(--kar-radius);
       color: var(--kar-color-muted);
       cursor: pointer;
       transition: color var(--kar-transition);
       &:hover {
         color: var(--kar-color-fg);
+      }
+      &:focus-visible {
+        outline: var(--kar-focus-ring, 2px solid var(--kar-color-focus));
+        outline-offset: var(--kar-focus-offset);
       }
       &::before {
         content: "";
@@ -1917,6 +1928,9 @@
     }
   }
   @media (forced-colors: active) {
+    .kar-password-input > input[type=checkbox]:focus-visible {
+      outline-color: Highlight;
+    }
     .kar-password-input > input[type=checkbox]::before {
       forced-color-adjust: none;
       background-color: CanvasText;

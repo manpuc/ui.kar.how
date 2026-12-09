@@ -191,29 +191,12 @@
               <input role="switch" type="checkbox" class="kar-input" checked disabled aria-label="Toggle example" />
             </td>
           </tr>
-          <tr>
-            <td>
-              <span class="class-name"><span class="dim">.kar-input</span>--pill</span>
-            </td>
-            <td>
-              <input role="switch" type="checkbox" class="kar-input kar-input--pill" aria-label="Toggle example" />
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <span class="class-name"><span class="dim">.kar-input--pill</span></span>
-              <span class="class-name">checked</span>
-            </td>
-            <td>
-              <input role="switch" type="checkbox" class="kar-input kar-input--pill" checked aria-label="Toggle example" />
-            </td>
-          </tr>
         </tbody>
       </table>
     </div>
 
     <p class="footnote">
-      <strong>The class is optional inside <code class="kar-code">.kar-ui</code>.</strong> A bare <code class="kar-code">&lt;input type="checkbox"&gt;</code> there gets the same styles. Variants still need their modifier (<code class="kar-code">.kar-input--pill</code>), which works without <code class="kar-code">.kar-input</code>. A toggle is a bare checkbox with <code class="kar-code">role=&quot;switch&quot;</code>.
+      <strong>The class is optional inside <code class="kar-code">.kar-ui</code>.</strong> A bare <code class="kar-code">&lt;input type="checkbox"&gt;</code> there gets the same styles. A toggle is a checkbox with <code class="kar-code">role=&quot;switch&quot;</code>, drawn as a pill by default.
     </p>
 
     <div class="code-section">
@@ -235,11 +218,7 @@
 &lt;!-- Toggle --&gt;
 &lt;input type="checkbox" class="kar-input" role="switch" /&gt;
 &lt;input type="checkbox" class="kar-input" role="switch" checked /&gt;
-&lt;input type="checkbox" class="kar-input" role="switch" disabled /&gt;
-
-&lt;!-- Toggle rounded --&gt;
-&lt;input type="checkbox" class="kar-input kar-input--pill" role="switch" /&gt;
-&lt;input type="checkbox" class="kar-input kar-input--pill" role="switch" checked /&gt;</code></pre>
+&lt;input type="checkbox" class="kar-input" role="switch" disabled /&gt;</code></pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
     </div>
