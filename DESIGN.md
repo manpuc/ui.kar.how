@@ -48,7 +48,7 @@ Structure mirrors ui.manpuc.me (Monolith UI registry): a landing page with the l
 
 ## Interaction rules
 
-- No hover background changes. Hovering a link, button, nav item, or row must not change its background colour — on the site or in the library. State feedback comes from the cursor, underline on text links, and the focus ring; selected/current states are persistent, not hover-only.
+- No hover background changes on the site. Hovering a link, nav item, or site-level control must not change its background colour. (Scope decided by Fujikawa 2026-12-09: site only — library components keep their own hover states.) State feedback comes from the cursor, underline on text links, and the focus ring; selected/current states are persistent, not hover-only.
 - No drop shadows, anywhere, ever (library rule, site included).
 - Motion: at most the library's 50/100/200ms ease-out transitions for state changes that need them; nothing decorative; `prefers-reduced-motion` removes them.
 - Focus: the single KarUI inset ring on fields; one visible keyboard ring elsewhere.
