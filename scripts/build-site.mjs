@@ -533,9 +533,15 @@ const intro = `<section class="site-section">
 <section class="site-section">
   <h2>導入</h2>
   <p>全部入りの CSS を 1 枚読み込むのが基本です。JS は要りません。</p>
-  <h3>1. ファイルを用意する</h3>
-  <p><a href="./dist/karui.min.css" download>karui.min.css</a>（全部入り、gzip 約 11 KB）をダウンロードします。非圧縮版は <a href="./dist/karui.css">karui.css</a>、ソース一式は <a href="https://github.com/manpuc/ui.kar.how">GitHub リポジトリ</a> にあります。</p>
-  <h3>2. 読み込む</h3>
+  <h3>1. パッケージで入れる</h3>
+  <p>npm に <code>@manpuc/karui</code> として公開しています。</p>
+  <pre>pnpm add @manpuc/karui</pre>
+  <p>npm なら <code>npm install @manpuc/karui</code>、bun なら <code>bun add @manpuc/karui</code>、yarn なら <code>yarn add @manpuc/karui</code> です。CSS からはこの1行で読み込めます。</p>
+  <pre>@import "@manpuc/karui";</pre>
+  <h3>2. CDN で読み込む</h3>
+  <pre>&lt;link rel="stylesheet" href="https://unpkg.com/@manpuc/karui@1.0.0/dist/karui.min.css"&gt;</pre>
+  <h3>3. ファイルを直接置く</h3>
+  <p><a href="./dist/karui.min.css" download>karui.min.css</a>（全部入り、gzip 約 11 KB）をダウンロードして読み込みます。非圧縮版は <a href="./dist/karui.css">karui.css</a>、ソース一式は <a href="https://github.com/manpuc/ui.kar.how">GitHub リポジトリ</a> にあります。</p>
   <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;</pre>
   <h3>3. クラスを付ける</h3>
   <p>適用したい範囲の要素に <code>kar-ui</code> クラスを付けます。通常は <code>body</code> で十分です。このクラスの中だけでスタイルが効くので、既存の CSS とは衝突しません。</p>
