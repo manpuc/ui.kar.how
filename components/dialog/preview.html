@@ -102,6 +102,10 @@
       </table>
     </div>
 
+    <p class="footnote">
+      Place <code class="kar-code">autofocus</code> on the safe action (such as <code class="kar-code">Cancel</code>) so opening a modal dialog puts initial focus there instead of the header <code class="kar-code">✕</code> close button or a destructive action. KarUI stays CSS-only and relies on native <code class="kar-code">&lt;dialog&gt;</code> focusing rules.
+    </p>
+
     <div class="code-section">
       <div class="code-section-header">Usage</div>
       <pre class="kar-pre"><code>&lt;dialog id="my-dialog" class="kar-dialog"&gt;
@@ -113,7 +117,7 @@
     &lt;p&gt;Dialog content goes here.&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="kar-dialog__footer"&gt;
-    &lt;button class="kar-button kar-button--borderless" commandfor="my-dialog" command="close"&gt;Cancel&lt;/button&gt;
+    &lt;button class="kar-button kar-button--borderless" commandfor="my-dialog" command="close" autofocus&gt;Cancel&lt;/button&gt;
     &lt;button class="kar-button kar-button--solid" commandfor="my-dialog" command="close"&gt;Confirm&lt;/button&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;
@@ -139,7 +143,7 @@
         <p>Click outside or press ESC to close.</p>
       </div>
       <div class="kar-dialog__footer">
-        <button type="button" class="kar-button kar-button--borderless" commandfor="modal-dialog" command="close">Cancel</button>
+        <button type="button" class="kar-button kar-button--borderless" commandfor="modal-dialog" command="close" autofocus>Cancel</button>
         <button type="button" class="kar-button kar-button--solid" commandfor="modal-dialog" command="close">Confirm</button>
       </div>
     </dialog>
@@ -154,7 +158,7 @@
         <p>A smaller dialog for simple messages.</p>
       </div>
       <div class="kar-dialog__footer">
-        <button type="button" class="kar-button" commandfor="small-dialog" command="close">OK</button>
+        <button type="button" class="kar-button" commandfor="small-dialog" command="close" autofocus>OK</button>
       </div>
     </dialog>
 
@@ -169,7 +173,7 @@
         <p>Perfect for forms or detailed information.</p>
       </div>
       <div class="kar-dialog__footer">
-        <button type="button" class="kar-button kar-button--borderless" commandfor="large-dialog" command="close">Cancel</button>
+        <button type="button" class="kar-button kar-button--borderless" commandfor="large-dialog" command="close" autofocus>Cancel</button>
         <button type="button" class="kar-button kar-button--solid" commandfor="large-dialog" command="close">Save</button>
       </div>
     </dialog>
@@ -184,7 +188,7 @@
         <p>A full-width dialog for maximum content space.</p>
       </div>
       <div class="kar-dialog__footer">
-        <button type="button" class="kar-button" commandfor="full-dialog" command="close">Close</button>
+        <button type="button" class="kar-button" commandfor="full-dialog" command="close" autofocus>Close</button>
       </div>
     </dialog>
   </body>

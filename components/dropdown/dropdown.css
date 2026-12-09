@@ -7,7 +7,7 @@
     appearance: none;
     display: block;
     width: 100%;
-    padding: var(--kar-space-sm);
+    padding: var(--kar-space-sm) var(--kar-space-5);
     padding-inline-end: calc(var(--kar-space-sm) + 1.2em);
     font-family: var(--kar-font-ui);
     /* 1rem floor, as with every field (iOS zoom). */
@@ -40,11 +40,6 @@
     font-style: normal;
   }
 
-  :where(.kar-ui) select:where(:is([aria-invalid="true"], :user-invalid)),
-  .kar-dropdown:is([aria-invalid="true"], :user-invalid) {
-    box-shadow: inset 0 0 0 2px var(--kar-color-danger);
-  }
-
   :where(.kar-ui) select:where(:focus),
   .kar-dropdown:focus {
     box-shadow: inset 0 0 0 2px var(--kar-color-focus);
@@ -52,7 +47,7 @@
 
   :where(.kar-ui) select:where(:focus-visible),
   .kar-dropdown:focus-visible {
-    outline-offset: 0;
+    outline: 0;
   }
 
   :where(.kar-ui) select:where(:disabled),
@@ -73,9 +68,9 @@
     background-color: var(--kar-color-fill);
   }
 
-  :where(.kar-ui) select.kar-dropdown--borderless:where(:focus),
-  .kar-dropdown.kar-dropdown--borderless:focus {
-    box-shadow: inset 0 0 0 2px var(--kar-color-focus);
+  :where(.kar-ui) select:is([aria-invalid="true"], :user-invalid, .kar-danger),
+  .kar-dropdown:is([aria-invalid="true"], :user-invalid, .kar-danger) {
+    box-shadow: inset 0 0 0 2px var(--kar-color-danger);
   }
 
   /* Sizes */
@@ -112,7 +107,21 @@
       color: CanvasText;
       background-color: Canvas;
       background-image: conic-gradient(from -45deg at 50% 100%, CanvasText 90deg, transparent 0);
-      border-color: CanvasText;
+      border: 1px solid ButtonBorder;
+    }
+
+    :where(.kar-ui) select:where(:focus-visible),
+    .kar-dropdown:focus-visible {
+      outline: var(--kar-focus-ring, 2px solid Highlight);
+      outline-offset: var(--kar-focus-offset);
+      box-shadow: none;
+    }
+
+    :where(.kar-ui) select:where(:disabled),
+    .kar-dropdown:disabled {
+      color: GrayText;
+      border-color: GrayText;
+      background-image: conic-gradient(from -45deg at 50% 100%, GrayText 90deg, transparent 0);
     }
   }
 
@@ -121,6 +130,6 @@
   :where(.kar-ui) select:where([multiple], [size]:not([size="1"])),
   .kar-dropdown:is([multiple], [size]:not([size="1"])) {
     background-image: none;
-    padding-inline-end: var(--kar-space-sm);
+    padding-inline-end: var(--kar-space-5);
   }
 }

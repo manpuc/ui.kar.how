@@ -158,4 +158,12 @@
     }
 
   }
+
+  @media (forced-colors: active) {
+    .kar-drawer,
+    .kar-drawer.kar-drawer--start,
+    .kar-drawer.kar-drawer--full {
+      border: 1px solid CanvasText;
+    }
+  }
 }

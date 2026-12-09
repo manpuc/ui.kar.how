@@ -130,17 +130,38 @@
   /* Windows High Contrast (forced colours) removes fills, so the parts that
      show state are redrawn in the user's system colours. */
   @media (forced-colors: active) {
-    :where(.kar-ui) input:where([type="checkbox"]:not([role="switch"]):checked)::after,
-    .kar-input:where([type="checkbox"]:not([role="switch"]):checked)::after {
+    :where(.kar-ui) input:where([type="checkbox"]:not([role="switch"])),
+    .kar-input:where([type="checkbox"]:not([role="switch"])) {
       forced-color-adjust: none;
-      background: CanvasText;
+      background: Canvas;
+      border: 1px solid CanvasText;
+
+      &:checked {
+        border-color: Highlight;
+
+        &::after {
+          background: Highlight;
+        }
+      }
+
+      &:disabled {
+        border-color: GrayText;
+
+        &:checked {
+          border-color: GrayText;
+
+          &::after {
+            background: GrayText;
+          }
+        }
+      }
     }
 
     :where(.kar-ui) input:where([type="checkbox"][role="switch"]),
     .kar-input:where([type="checkbox"][role="switch"]) {
       forced-color-adjust: none;
       background: Canvas;
-      border-color: CanvasText;
+      border: 1px solid CanvasText;
 
       &::before {
         background: CanvasText;
@@ -152,6 +173,23 @@
 
         &::before {
           background: HighlightText;
+        }
+      }
+
+      &:disabled {
+        border-color: GrayText;
+
+        &::before {
+          background: GrayText;
+        }
+
+        &:checked {
+          background: Canvas;
+          border-color: GrayText;
+
+          &::before {
+            background: GrayText;
+          }
         }
       }
     }

@@ -233,5 +233,19 @@ document.addEventListener('click', async e => {
   btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
 });
 </script>
+<script type="module">
+      import { createOTPInput } from "../../components/otp-input/otp-input.js";
+
+      // Initialize only the interactive OTP inputs (not the readonly state examples)
+      ["otp-basic", "otp-separator"].forEach((id) => {
+        const container = document.getElementById(id);
+        if (container) {
+          createOTPInput(container, {
+            onComplete: (code) => console.log("OTP complete:", code),
+            onChange: (code) => console.log("OTP changed:", code),
+          });
+        }
+      });
+    </script>
 </body>
 </html>

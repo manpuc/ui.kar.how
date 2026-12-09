@@ -156,9 +156,8 @@
 
     & .kar-stepper__step[data-state="completed"] {
       & .kar-stepper__indicator {
-        background: var(--kar-color-fg);
-        color: var(--kar-color-bg);
-        border-color: var(--kar-color-fg);
+        background: var(--kar-color-fill-strong);
+        color: var(--kar-color-fg);
       }
 
       & .kar-stepper__label {
@@ -168,7 +167,8 @@
 
     & .kar-stepper__step[data-state="active"] {
       & .kar-stepper__indicator {
-        border-color: var(--kar-color-fg);
+        background: var(--kar-color-fg);
+        color: var(--kar-color-bg);
         font-weight: 700;
       }
 
@@ -180,7 +180,7 @@
 
     & .kar-stepper__step[data-state="upcoming"] {
       & .kar-stepper__indicator {
-        border-color: var(--kar-color-border);
+        background: var(--kar-color-fill);
         color: var(--kar-color-muted);
       }
 
@@ -191,8 +191,8 @@
 
     & .kar-stepper__step[data-state="error"] {
       & .kar-stepper__indicator {
-        border-color: var(--kar-color-danger);
-        color: var(--kar-color-danger);
+        background: var(--kar-color-danger);
+        color: var(--kar-color-bg);
       }
 
       & .kar-stepper__label {
@@ -206,14 +206,46 @@
   @media (forced-colors: active) {
     .kar-stepper .kar-stepper__step:not(:last-child)::after {
       forced-color-adjust: none;
+      background: GrayText;
+    }
+
+    .kar-stepper .kar-stepper__step[data-state="completed"]:not(:last-child)::after {
+      forced-color-adjust: none;
       background: CanvasText;
     }
 
-    .kar-stepper .kar-stepper__step[data-state="completed"] .kar-stepper__indicator {
+    .kar-stepper .kar-stepper__indicator {
       forced-color-adjust: none;
+      background: Canvas;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+    }
+
+    .kar-stepper .kar-stepper__step[data-state="completed"] .kar-stepper__indicator {
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .kar-stepper .kar-stepper__step[data-state="active"] .kar-stepper__indicator {
       background: Highlight;
       color: HighlightText;
-      border-color: Highlight;
+      border: 1px solid Highlight;
+    }
+
+    .kar-stepper .kar-stepper__step[data-state="upcoming"] .kar-stepper__indicator {
+      background: Canvas;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    .kar-stepper .kar-stepper__step[data-state="upcoming"] .kar-stepper__label {
+      color: GrayText;
+    }
+
+    .kar-stepper .kar-stepper__step[data-state="error"] .kar-stepper__indicator {
+      background: Canvas;
+      color: CanvasText;
+      border: 2px solid CanvasText;
     }
   }
 }

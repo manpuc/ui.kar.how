@@ -53,4 +53,11 @@
     padding: var(--kar-space-lg);
     max-width: 24rem;
   }
+
+  @media (forced-colors: active) {
+    :where(.kar-ui) :where([popover]),
+    .kar-popover {
+      border: 1px solid CanvasText;
+    }
+  }
 }

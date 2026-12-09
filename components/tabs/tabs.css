@@ -153,10 +153,26 @@
   /* Windows High Contrast (forced colours) removes fills, so the parts that
      show state are redrawn in the user's system colours. */
   @media (forced-colors: active) {
-    .kar-tabs.kar-tabs--pills .kar-tabs__tab[data-state="active"] {
+    .kar-tabs .kar-tabs__tab[data-state="active"],
+    .kar-tabs.kar-tabs--pills .kar-tabs__tab[data-state="active"],
+    .kar-tabs.kar-tabs--vertical .kar-tabs__tab[data-state="active"] {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
+      border: 1px solid Highlight;
+    }
+
+    .kar-tabs .kar-tabs__tab[data-state="active"]:focus-visible {
+      outline-color: HighlightText;
+    }
+
+    .kar-tabs.kar-tabs--pills .kar-tabs__list {
+      border: 1px solid CanvasText;
+    }
+
+    .kar-tabs .kar-tabs__tab[data-disabled],
+    .kar-tabs .kar-tabs__tab[data-disabled="true"] {
+      color: GrayText;
     }
   }
 }

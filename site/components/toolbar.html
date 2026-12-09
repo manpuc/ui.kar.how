@@ -328,5 +328,78 @@ document.addEventListener('click', async e => {
   btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
 });
 </script>
+<script>
+      // Interactive demo — NOT part of modest-ui
+      const demoToolbar = document.querySelector("#demo-toolbar");
+      const demoEditor = document.querySelector("#demo-editor");
+      const demoItems = [...demoToolbar.querySelectorAll("button")];
+
+      demoItems.forEach((item, i) => {
+
+        item.tabIndex = i === 0 ? 0 : -1;
+
+      });
+
+      demoToolbar.addEventListener("keydown", (event) => {
+        const keys = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+
+        const current = demoItems.indexOf(document.activeElement);
+        const step = keys[event.key];
+        const next = step === "first" ? 0 : step === "last" ? demoItems.length - 1 : (current + step + demoItems.length) % demoItems.length;
+
+        demoItems[current].tabIndex = -1;
+        demoItems[next].tabIndex = 0;
+        demoItems[next].focus();
+      });
+
+      // Roving focus should follow clicks too
+      demoItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          demoItems.forEach((other) => {
+            other.tabIndex = other === item ? 0 : -1;
+          });
+        });
+      });
+
+      function renderEditor() {
+        demoEditor.removeAttribute("style");
+        demoToolbar.querySelectorAll('[data-style][aria-pressed="true"]').forEach((button) => {
+          const [prop, value] = button.dataset.style.split(":");
+          demoEditor.style[prop] = value;
+        });
+        const align = demoToolbar.querySelector('[data-align][aria-pressed="true"]');
+        demoEditor.style.textAlign = align ? align.dataset.align : "";
+      }
+
+      demoToolbar.querySelectorAll("[data-style]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const pressed = button.getAttribute("aria-pressed") === "true";
+          button.setAttribute("aria-pressed", String(!pressed));
+          renderEditor();
+        });
+      });
+
+      const demoAlign = demoToolbar.querySelectorAll("[data-align]");
+      demoAlign.forEach((button) => {
+        button.addEventListener("click", () => {
+          demoAlign.forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === button));
+          });
+          renderEditor();
+        });
+      });
+
+      document.querySelector("#demo-reset").addEventListener("click", () => {
+        demoToolbar.querySelectorAll("[data-style]").forEach((b) => {
+          b.setAttribute("aria-pressed", "false");
+        });
+        demoAlign.forEach((b, i) => {
+          b.setAttribute("aria-pressed", String(i === 0));
+        });
+        renderEditor();
+      });
+    </script>
 </body>
 </html>

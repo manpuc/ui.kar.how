@@ -159,17 +159,17 @@
       >
         <div id="demo-tabs" class="kar-tabs">
           <div class="kar-tabs__list" role="tablist">
-            <button type="button" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true">Overview</button>
-            <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Features</button>
-            <button type="button" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false">Pricing</button>
+            <button type="button" id="demo-tab-1" class="kar-tabs__tab" role="tab" data-state="active" aria-selected="true" aria-controls="demo-panel-1" tabindex="0">Overview</button>
+            <button type="button" id="demo-tab-2" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false" aria-controls="demo-panel-2" tabindex="-1">Features</button>
+            <button type="button" id="demo-tab-3" class="kar-tabs__tab" role="tab" data-state="inactive" aria-selected="false" aria-controls="demo-panel-3" tabindex="-1">Pricing</button>
           </div>
-          <div class="kar-tabs__panel" role="tabpanel" data-state="active">
+          <div id="demo-panel-1" class="kar-tabs__panel" role="tabpanel" data-state="active" aria-labelledby="demo-tab-1">
             <p>This is the overview panel. Click the tabs above to switch content.</p>
           </div>
-          <div class="kar-tabs__panel" role="tabpanel" data-state="inactive">
+          <div id="demo-panel-2" class="kar-tabs__panel" role="tabpanel" data-state="inactive" aria-labelledby="demo-tab-2">
             <p>Here are the features. Notice how the active underline and panel switch together.</p>
           </div>
-          <div class="kar-tabs__panel" role="tabpanel" data-state="inactive">
+          <div id="demo-panel-3" class="kar-tabs__panel" role="tabpanel" data-state="inactive" aria-labelledby="demo-tab-3">
             <p>Pricing information goes here. The JS is just toggling data attributes.</p>
           </div>
         </div>
@@ -178,17 +178,45 @@
       <details class="kar-details kar-details--borderless" style="margin-top: var(--kar-space-md)">
         <summary>Demo source</summary>
         <pre class="kar-pre" style="margin-top: var(--kar-space-sm)"><code>const tabs = document.querySelector("#demo-tabs");
-const buttons = tabs.querySelectorAll(".kar-tabs__tab");
-const panels = tabs.querySelectorAll(".kar-tabs__panel");
+const list = tabs.querySelector(".kar-tabs__list");
+const buttons = [...tabs.querySelectorAll(".kar-tabs__tab")];
+const panels = [...tabs.querySelectorAll(".kar-tabs__panel")];
 
-buttons.forEach((btn, i) => {
-  btn.addEventListener("click", () => {
-    if (btn.hasAttribute("data-disabled")) return;
-    buttons.forEach(b => b.dataset.state = "inactive");
-    panels.forEach(p => p.dataset.state = "inactive");
-    btn.dataset.state = "active";
-    panels[i].dataset.state = "active";
+function activateTab(index, moveFocus = false) {
+  const btn = buttons[index];
+  if (!btn || btn.hasAttribute("data-disabled")) return;
+  buttons.forEach((b, j) =&gt; {
+    const active = j === index;
+    b.dataset.state = active ? "active" : "inactive";
+    b.setAttribute("aria-selected", String(active));
+    b.tabIndex = active ? 0 : -1;
   });
+  panels.forEach((p, j) =&gt; {
+    p.dataset.state = j === index ? "active" : "inactive";
+  });
+  if (moveFocus) btn.focus();
+}
+
+buttons.forEach((btn, i) =&gt; {
+  btn.addEventListener("click", () =&gt; activateTab(i));
+});
+
+list.addEventListener("keydown", (event) =&gt; {
+  const keys = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" };
+  if (!(event.key in keys)) return;
+  const enabled = buttons
+    .map((b, i) =&gt; (b.hasAttribute("data-disabled") ? -1 : i))
+    .filter((i) =&gt; i !== -1);
+  if (!enabled.length) return;
+  const pos = enabled.indexOf(buttons.indexOf(document.activeElement));
+  if (pos === -1) return;
+  event.preventDefault();
+  const step = keys[event.key];
+  const nextPos =
+    step === "first" ? 0 :
+    step === "last" ? enabled.length - 1 :
+    (pos + step + enabled.length) % enabled.length;
+  activateTab(enabled[nextPos], true);
 });</code></pre>
       </details>
     </div>
@@ -237,21 +265,45 @@ data-state="inactive"        Panel is hidden (display: none)
     <script>
       // Interactive demo — NOT part of modest-ui
       const demoTabs = document.querySelector("#demo-tabs");
-      const demoButtons = demoTabs.querySelectorAll(".kar-tabs__tab");
-      const demoPanels = demoTabs.querySelectorAll(".kar-tabs__panel");
+      const demoList = demoTabs.querySelector(".kar-tabs__list");
+      const demoButtons = [...demoTabs.querySelectorAll(".kar-tabs__tab")];
+      const demoPanels = [...demoTabs.querySelectorAll(".kar-tabs__panel")];
+
+      function activateTab(index, moveFocus = false) {
+        const btn = demoButtons[index];
+        if (!btn || btn.hasAttribute("data-disabled")) return;
+        demoButtons.forEach((b, j) => {
+          const active = j === index;
+          b.dataset.state = active ? "active" : "inactive";
+          b.setAttribute("aria-selected", String(active));
+          b.tabIndex = active ? 0 : -1;
+        });
+        demoPanels.forEach((p, j) => {
+          p.dataset.state = j === index ? "active" : "inactive";
+        });
+        if (moveFocus) btn.focus();
+      }
 
       demoButtons.forEach((btn, i) => {
-        btn.addEventListener("click", () => {
-          if (btn.hasAttribute("data-disabled")) return;
-          demoButtons.forEach((b) => {
-            b.dataset.state = "inactive";
-          });
-          demoPanels.forEach((p) => {
-            p.dataset.state = "inactive";
-          });
-          btn.dataset.state = "active";
-          demoPanels[i].dataset.state = "active";
-        });
+        btn.addEventListener("click", () => activateTab(i));
+      });
+
+      demoList.addEventListener("keydown", (event) => {
+        const keys = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" };
+        if (!(event.key in keys)) return;
+        const enabled = demoButtons
+          .map((b, i) => (b.hasAttribute("data-disabled") ? -1 : i))
+          .filter((i) => i !== -1);
+        if (!enabled.length) return;
+        const pos = enabled.indexOf(demoButtons.indexOf(document.activeElement));
+        if (pos === -1) return;
+        event.preventDefault();
+        const step = keys[event.key];
+        const nextPos =
+          step === "first" ? 0 :
+          step === "last" ? enabled.length - 1 :
+          (pos + step + enabled.length) % enabled.length;
+        activateTab(enabled[nextPos], true);
       });
     </script>
   </body>

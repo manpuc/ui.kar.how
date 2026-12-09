@@ -212,8 +212,21 @@ function showToast(variant) {
 }
 
 function dismiss(toast) {
+  if (toast.getAttribute("data-state") === "hidden") return;
   toast.setAttribute("data-state", "hidden");
-  toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+  const maxMs = Math.max(
+    0,
+    ...getComputedStyle(toast).transitionDuration.split(",").map((s) =>
+      s.trim().endsWith("ms") ? parseFloat(s) : parseFloat(s) * 1000
+    )
+  );
+  if (maxMs === 0) {
+    toast.remove();
+    return;
+  }
+  const remove = () => toast.remove();
+  toast.addEventListener("transitionend", remove, { once: true });
+  setTimeout(remove, maxMs + 50);
 }</code></pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
@@ -294,5 +307,56 @@ document.addEventListener('click', async e => {
   btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
 });
 </script>
+<script>
+      // Interactive demo — NOT part of modest-ui
+      const demoGroup = document.querySelector("#demo-toast-group");
+      const demoMessages = {
+        "": "Something happened.",
+        info: "Here\u2019s something you should know.",
+        success: "Your changes have been saved.",
+        danger: "Something went wrong.",
+        warning: "Please review before continuing."
+      };
+
+      function showDemoToast(variant) {
+        const toast = document.createElement("output");
+        toast.className = "kar-toast";
+        toast.setAttribute("data-state", "visible");
+        if (variant) toast.classList.add(`kar-toast--${variant}`);
+        toast.textContent = `${demoMessages[variant]} `;
+
+        const close = document.createElement("button");
+        close.className = "kar-toast__close";
+        close.setAttribute("aria-label", "Dismiss");
+        close.textContent = "\u2715";
+        close.addEventListener("click", () => dismissDemoToast(toast));
+        toast.appendChild(close);
+
+        demoGroup.appendChild(toast);
+        setTimeout(() => dismissDemoToast(toast), 3000);
+      }
+
+      function dismissDemoToast(toast) {
+        if (toast.getAttribute("data-state") === "hidden") return;
+        toast.setAttribute("data-state", "hidden");
+        const maxMs = Math.max(
+          0,
+          ...getComputedStyle(toast).transitionDuration.split(",").map((s) =>
+            s.trim().endsWith("ms") ? parseFloat(s) : parseFloat(s) * 1000
+          )
+        );
+        if (maxMs === 0) {
+          toast.remove();
+          return;
+        }
+        const remove = () => toast.remove();
+        toast.addEventListener("transitionend", remove, { once: true });
+        setTimeout(remove, maxMs + 50);
+      }
+
+      document.querySelectorAll("[data-demo-variant]").forEach((btn) => {
+        btn.addEventListener("click", () => showDemoToast(btn.dataset.demoVariant));
+      });
+    </script>
 </body>
 </html>

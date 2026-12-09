@@ -119,4 +119,11 @@
   .kar-dialog.kar-dialog--full {
     max-width: 90vw;
   }
+
+  @media (forced-colors: active) {
+    :where(.kar-ui) dialog,
+    .kar-dialog {
+      border: 1px solid CanvasText;
+    }
+  }
 }

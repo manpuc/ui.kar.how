@@ -325,7 +325,7 @@ body {
 
 /* Component preview rhythm (overrides base/preview.css margins, rules, and 8px footnote) */
 
-.site-preview > :not(dialog) + :not(dialog) {
+.site-preview > :not(dialog, [popover]) + :not(dialog, [popover]) {
   margin-block-start: var(--kar-gap-section);
 }
 
@@ -337,12 +337,12 @@ body {
   margin-block-start: var(--kar-gap-section);
 }
 
-.site-preview .section > :not(dialog) + :not(dialog) {
+.site-preview .section > :not(dialog, [popover]) + :not(dialog, [popover]) {
   margin-block-start: var(--kar-gap-group);
 }
 
-.site-preview .section > .section-header + :not(dialog),
-.site-preview .code-section > .code-section-header + :not(dialog) {
+.site-preview .section > .section-header + :not(dialog, [popover]),
+.site-preview .code-section > .code-section-header + :not(dialog, [popover]) {
   margin-block-start: var(--kar-gap-related);
 }
 
