@@ -19,7 +19,7 @@
     user-select: none;
     list-style: none;
     font-weight: 500;
-    transition: background var(--kar-transition);
+    transition: color var(--kar-transition);
   }
 
   :where(.kar-ui) details > summary::-webkit-details-marker,
@@ -43,7 +43,7 @@
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
     mask-position: center;
-    transition: transform var(--kar-transition);
+    transition: transform var(--kar-transition-slow);
   }
 
   :where(.kar-ui) details > summary:where(:hover),
@@ -81,12 +81,24 @@
   :where(.kar-ui) details.kar-details--borderless,
   .kar-details.kar-details--borderless {
     border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  :where(.kar-ui) details.kar-details--borderless > summary,
+  .kar-details.kar-details--borderless > summary {
+    padding: var(--kar-space-sm) 0;
   }
 
   :where(.kar-ui) details.kar-details--borderless:where([open])::details-content,
   .kar-details.kar-details--borderless[open]::details-content {
     border-top: none;
-    padding-inline-start: calc(1em + var(--kar-space-sm));
+    padding: var(--kar-space-sm) 0 var(--kar-space-md) calc(1em + var(--kar-space-sm));
+  }
+
+  :where(.kar-ui) details.kar-details--sm,
+  .kar-details.kar-details--sm {
+    border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
   }
 
   :where(.kar-ui) details.kar-details--sm > summary,
@@ -134,6 +146,63 @@
     padding: var(--kar-space-sm) 0 var(--kar-space-md);
     border-top: none;
     border-bottom: none;
+  }
+
+  /* Smooth open/close where keyword size interpolation is supported
+     (200ms ease-out; prefers-reduced-motion zeroes --kar-transition-slow). */
+  @supports (interpolate-size: allow-keywords) {
+    :where(.kar-ui) details,
+    .kar-details {
+      interpolate-size: allow-keywords;
+    }
+
+    :where(.kar-ui) details::details-content,
+    .kar-details::details-content {
+      box-sizing: border-box;
+      display: block;
+      overflow: hidden;
+      block-size: 0;
+      padding-block: 0;
+      padding-inline: var(--kar-space-md);
+      opacity: 0;
+      transition:
+        block-size var(--kar-transition-slow),
+        padding-block var(--kar-transition-slow),
+        opacity var(--kar-transition-slow),
+        content-visibility var(--kar-transition-slow) allow-discrete;
+    }
+
+    :where(.kar-ui) details:where([open])::details-content,
+    .kar-details[open]::details-content {
+      block-size: auto;
+      padding-block: var(--kar-space-md);
+      opacity: 1;
+    }
+
+    :where(.kar-ui) details.kar-details--borderless::details-content,
+    .kar-details.kar-details--borderless::details-content {
+      padding-inline: calc(1em + var(--kar-space-sm)) 0;
+    }
+
+    :where(.kar-ui) details.kar-details--borderless:where([open])::details-content,
+    .kar-details.kar-details--borderless[open]::details-content {
+      padding-block: var(--kar-space-sm) var(--kar-space-md);
+    }
+
+    :where(.kar-ui) details.kar-details--sm:where([open])::details-content,
+    .kar-details.kar-details--sm[open]::details-content {
+      padding-block: var(--kar-space-sm);
+    }
+
+    :where(.kar-ui) details.kar-details--section::details-content,
+    .kar-details.kar-details--section::details-content {
+      padding-inline: 0;
+    }
+
+    :where(.kar-ui) details.kar-details--section:where([open])::details-content,
+    .kar-details.kar-details--section[open]::details-content {
+      padding-block: var(--kar-space-sm) var(--kar-space-md);
+    }
   }
 
   /* Windows High Contrast (forced colours) removes fills, so the parts that

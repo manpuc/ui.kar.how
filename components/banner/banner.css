@@ -7,19 +7,15 @@
     align-items: center;
     gap: var(--kar-space-sm) var(--kar-space-md);
     padding: var(--kar-space-md);
-    background: var(--kar-color-subtle);
+    /* A tone (.kar-danger and friends, or your own --kar-tone) tints the
+       surface at 6%. With no tone, --_bg is invalid and subtle applies. */
+    --_bg: color-mix(in srgb, var(--kar-tone) 6%, var(--kar-color-bg));
+    background: var(--_bg, var(--kar-color-subtle));
     border: none;
     /* Concentric with the buttons it holds (padding --kar-space-md). */
     border-radius: var(--kar-radius-container);
     color: var(--kar-color-fg);
     font-family: var(--kar-font-ui);
-
-    /* The start edge: the border modifiers below set --_start, and a tone
-       (.kar-danger and friends, or your own --kar-tone) replaces it with a
-       3px accent edge. With no tone, --_accent is invalid and --_start
-       applies. */
-    --_start: none;
-    --_accent: 3px solid var(--kar-tone);
     font-size: var(--kar-text-sm);
     line-height: var(--kar-line-height);
 
@@ -91,6 +87,7 @@
     &.kar-banner--sm {
       gap: var(--kar-space-xs) var(--kar-space-md);
       padding: var(--kar-space-sm) var(--kar-space-md);
+      border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
       font-size: var(--kar-text-sm);
 
       & .kar-banner__actions {
@@ -98,8 +95,9 @@
       }
     }
 
-    /* Borders: remove all, or keep only the listed edges (combinable). A
-       tone's accent edge still shows. */
+    /* Borders: remove all, or keep only the listed edges (combinable).
+       Corners touching a bordered edge go square so the rule draws a
+       true straight edge instead of wrapping around the arc. */
 
     &:is(
         .kar-banner--borderless,
@@ -109,29 +107,30 @@
         .kar-banner--border-end
       ) {
       border: none;
-      --_start: none;
     }
 
     &.kar-banner--border-top {
       border-top: var(--kar-border-width) solid var(--kar-color-border);
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
     }
 
     &.kar-banner--border-bottom {
       border-bottom: var(--kar-border-width) solid var(--kar-color-border);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
     }
 
     &.kar-banner--border-start {
-      --_start: var(--kar-border-width) solid var(--kar-color-border);
+      border-inline-start: var(--kar-border-width) solid var(--kar-color-border);
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
     }
 
     &.kar-banner--border-end {
       border-inline-end: var(--kar-border-width) solid var(--kar-color-border);
-    }
-
-    /* Start edge: the doubled class outranks the border modifiers above */
-
-    &.kar-banner {
-      border-inline-start: var(--_accent, var(--_start));
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
     }
 
     /* Position: sticky to the top/bottom edge of its scrolling section.
@@ -143,6 +142,10 @@
       z-index: 1;
       /* Pinned banners hug their edge, so no flow spacing */
       margin: 0;
+    }
+
+    &:is(.kar-banner--top, .kar-banner--bottom):not(.kar-banner--fixed) {
+      border-radius: 0;
     }
 
     &.kar-banner--top {
@@ -215,5 +218,11 @@
 
   .kar-banner--info {
     --kar-tone: var(--kar-color-info, var(--kar-color-fg));
+  }
+
+  @media (forced-colors: active) {
+    .kar-banner {
+      border: 1px solid CanvasText;
+    }
   }
 }

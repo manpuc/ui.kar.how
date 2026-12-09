@@ -94,7 +94,8 @@
       & .kar-tabs__list {
         background: var(--kar-color-subtle);
         padding: var(--kar-space-xs);
-        border-radius: 9999px;
+        /* Concentric with inner tab pills (half tab height + --kar-space-xs track padding). */
+        border-radius: calc(0.5em * var(--kar-line-height) + var(--kar-space-xs) * 2);
         width: fit-content;
       }
 
@@ -139,6 +140,10 @@
     /* Variant: Compact */
 
     &.kar-tabs--sm {
+      & .kar-tabs__list {
+        font-size: var(--kar-text-sm);
+      }
+
       & .kar-tabs__tab {
         padding: var(--kar-space-xs) var(--kar-space-md);
         font-size: var(--kar-text-sm);

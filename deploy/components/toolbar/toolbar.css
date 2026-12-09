@@ -82,7 +82,8 @@
     &.kar-toolbar--bordered {
       padding: var(--kar-space-sm);
       border: var(--kar-border-width) solid var(--kar-color-border);
-      border-radius: var(--kar-radius);
+      /* Concentric with the inner pill buttons (or fields if --kar-radius-inner is larger). */
+      border-radius: calc(max(var(--kar-radius-inner), 0.5em * var(--kar-line-height) + var(--kar-space-xs)) + var(--kar-space-sm));
       background: var(--kar-color-bg);
     }
   }

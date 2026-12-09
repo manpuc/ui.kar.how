@@ -9,13 +9,15 @@
     width: 100%;
     color: var(--kar-color-muted);
     cursor: pointer;
-    padding: var(--kar-space-sm);
+    --_pad: var(--kar-space-sm);
+    padding: var(--_pad);
     font-family: var(--kar-font-ui);
     font-size: var(--kar-text-base);
     line-height: var(--kar-line-height);
     background-color: var(--kar-color-fill);
     border: none;
-    border-radius: var(--kar-radius);
+    /* Concentric with the inner ::file-selector-button pill (half its height + padding). */
+    border-radius: calc(0.5em * var(--kar-line-height) + var(--kar-space-xs) + var(--_pad));
     transition: box-shadow var(--kar-transition);
   }
 
@@ -90,6 +92,7 @@
   }
 
   .kar-input--borderless:where([type="file"]) {
+    --_pad: 0px;
     padding: 0;
   }
 

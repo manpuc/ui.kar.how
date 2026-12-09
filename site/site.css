@@ -252,14 +252,17 @@ body {
   padding-inline-end: 6rem;
   min-height: calc(var(--kar-space-sm) * 2 + 1.75rem);
   background: var(--kar-color-subtle);
-  border-radius: var(--kar-radius-container);
+  /* Concentric with the top-right .site-copy pill (half its height + --kar-space-sm inset). */
+  border-radius: calc(0.5 * var(--kar-text-sm) * var(--kar-line-height) + var(--kar-space-1) + var(--kar-space-sm));
   overflow-x: auto;
 }
 
+.site-code--line > pre,
 .site-code > pre.kar-pre--sm {
-  padding: var(--kar-space-sm);
-  padding-inline-end: 6rem;
-  border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
+  min-height: 0;
+  padding: var(--kar-space-sm) 5rem var(--kar-space-sm) var(--kar-space-md);
+  /* Concentric with the compact line-sized .site-copy pill (0.75 * --kar-text-sm + --kar-space-sm). */
+  border-radius: calc(0.75 * var(--kar-text-sm) + var(--kar-space-sm));
 }
 
 .site-copy {
@@ -276,6 +279,12 @@ body {
   border: none;
   border-radius: 9999px;
   cursor: pointer;
+}
+
+.site-code--line > .site-copy,
+.site-code:has(> pre.kar-pre--sm) > .site-copy {
+  padding: 0.25em 1em;
+  line-height: 1;
 }
 
 /* Theme playground */
@@ -304,7 +313,7 @@ body {
 
 .site-playground {
   padding: var(--kar-space-6);
-  border-radius: calc(var(--kar-radius-inner) + var(--kar-space-6));
+  border-radius: calc(var(--kar-radius-inner) + var(--kar-space-md) + var(--kar-space-6));
   background: var(--kar-color-bg);
   color: var(--kar-color-fg);
 }
@@ -346,7 +355,7 @@ body {
   margin-block-start: var(--kar-gap-related);
 }
 
-.site-preview details > .site-code {
+.site-preview details:not(.kar-details--borderless) > .site-code {
   margin-block-start: var(--kar-gap-related);
 }
 
