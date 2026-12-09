@@ -1,5 +1,28 @@
+# Project & verification artifacts
 upstream/
 .verify/browsers/
-deploy/.vercel/
+/demo-*.png
+/site-*.png
+
+# Deployment & environment
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Dependencies & package artifacts
 node_modules/
+*.tgz
 *.log
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
