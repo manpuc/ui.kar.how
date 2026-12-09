@@ -1,35 +1,35 @@
 {
-  "author": "Kouki Fujikawa (manpuc)",
-  "description": "KarUI — a light, borderless CSS component library. Silver-ratio type scale, concentric radii, surface steps instead of borders, no shadows, no JavaScript.",
-  "files": [
-    "dist",
-    "base",
-    "components/**/*.css",
-    "index.css",
-    "llms.txt",
-    "LICENSE",
-    "README.md"
-  ],
-  "homepage": "https://ui.kar.how",
-  "keywords": [
-    "css",
-    "components",
-    "ui",
-    "classless",
-    "borderless",
-    "design-system"
-  ],
-  "license": "MIT",
-  "main": "dist/karui.min.css",
-  "name": "@manpuc/karui",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/manpuc/ui.kar.how.git"
-  },
-  "scripts": {
-    "build": "esbuild index.css --bundle --outfile=dist/karui.css && esbuild index.css --bundle --minify --outfile=dist/karui.min.css",
-    "site": "node scripts/build-site.mjs && node scripts/build-site.mjs --deploy"
-  },
-  "style": "dist/karui.min.css",
-  "version": "1.0.0"
+    "author": "Kouki Fujikawa (manpuc)",
+    "description": "KarUI — a light, borderless CSS component library. Silver-ratio type scale, concentric radii, surface steps instead of borders, no shadows, no JavaScript.",
+    "files": [
+        "dist",
+        "base",
+        "components/**/*.css",
+        "index.css",
+        "llms.txt",
+        "LICENSE",
+        "README.md"
+    ],
+    "homepage": "https://ui.kar.how",
+    "keywords": [
+        "css",
+        "components",
+        "ui",
+        "classless",
+        "borderless",
+        "design-system"
+    ],
+    "license": "MIT",
+    "main": "dist/karui.min.css",
+    "name": "@manpuc/karui",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/manpuc/ui.kar.how.git"
+    },
+    "scripts": {
+        "build": "esbuild index.css --bundle --outfile=dist/karui.css && esbuild index.css --bundle --minify --outfile=dist/karui.min.css",
+        "site": "node scripts/build-site.mjs && node scripts/build-site.mjs --deploy"
+    },
+    "style": "dist/karui.min.css",
+    "version": "1.0.0"
 }
