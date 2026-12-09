@@ -6,13 +6,11 @@
     align-items: center;
     gap: var(--kar-space-sm);
     padding: var(--kar-space-sm) var(--kar-space-md);
-    background: var(--kar-color-subtle);
+    /* A tone (.kar-danger and friends, or your own --kar-tone) tints the
+       surface at 6%. With no tone, --_bg is invalid and subtle applies. */
+    --_bg: color-mix(in srgb, var(--kar-tone) 6%, var(--kar-color-bg));
+    background: var(--_bg, var(--kar-color-subtle));
     border: none;
-    /* A tone (.kar-danger and friends, or your own --kar-tone) draws a 3px
-       accent edge at the start. With no tone, --_accent is invalid and the
-       normal border applies. */
-    --_accent: 3px solid var(--kar-tone);
-    border-inline-start: var(--_accent, none);
     /* Concentric: block padding is --kar-space-sm. */
     border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
     color: var(--kar-color-fg);
@@ -105,7 +103,6 @@
   @media (forced-colors: active) {
     .kar-toast {
       border: 1px solid CanvasText;
-      border-inline-start: var(--_accent, 1px solid CanvasText);
     }
   }
 }

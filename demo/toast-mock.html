@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toast Variant Mock — KarUI</title>
+  <link rel="stylesheet" href="../index.css">
+  <style>
+    .mock-page {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: var(--kar-space-xl) var(--kar-space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--kar-gap-section);
+    }
+
+    .mock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--kar-gap-group);
+    }
+
+    .mock-header h1 {
+      margin: 0;
+    }
+
+    .mock-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--kar-gap-related);
+    }
+
+    .mock-section h2 {
+      margin: 0;
+      font-size: var(--kar-text-base);
+      font-weight: 600;
+    }
+
+    .mock-desc {
+      margin: 0 0 var(--kar-space-xs);
+      color: var(--kar-color-muted);
+      font-size: var(--kar-text-sm);
+    }
+
+    /* A. Leading Dot */
+    .kar-toast--dot {
+      border-inline-start: none;
+    }
+    .kar-toast--dot:is(.kar-info, .kar-success, .kar-danger, .kar-warning)::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--kar-tone);
+      flex-shrink: 0;
+    }
+
+    /* B. Tinted Surface */
+    .kar-toast--tint {
+      border-inline-start: none;
+    }
+    .kar-toast--tint:is(.kar-info, .kar-success, .kar-danger, .kar-warning) {
+      background: color-mix(in srgb, var(--kar-tone) 8%, var(--kar-color-bg));
+    }
+
+    /* C. Inset Pill Bar */
+    .kar-toast--pill {
+      border-inline-start: none;
+    }
+    .kar-toast--pill:is(.kar-info, .kar-success, .kar-danger, .kar-warning)::before {
+      content: "";
+      width: 4px;
+      height: 1.1em;
+      border-radius: 9999px;
+      background: var(--kar-tone);
+      flex-shrink: 0;
+    }
+
+    /* D. Tinted Surface + Leading Dot */
+    .kar-toast--tint-dot {
+      border-inline-start: none;
+    }
+    .kar-toast--tint-dot:is(.kar-info, .kar-success, .kar-danger, .kar-warning) {
+      background: color-mix(in srgb, var(--kar-tone) 6%, var(--kar-color-bg));
+    }
+    .kar-toast--tint-dot:is(.kar-info, .kar-success, .kar-danger, .kar-warning)::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--kar-tone);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="kar-ui">
+  <main class="mock-page">
+    <header class="mock-header">
+      <h1>Toast Variants</h1>
+      <label><input type="checkbox" role="switch" id="dark-toggle"> Dark</label>
+    </header>
+
+    <section class="mock-section">
+      <h2>Current — Curved border-inline-start</h2>
+      <p class="mock-desc">現行: <code>3px solid var(--kar-tone)</code> が角丸に沿って曲がり、三日月のように見える。</p>
+      <div class="kar-toast">Default toast, no variant <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-info"><code>info</code> : something noteworthy happened. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-success"><code>success</code> : your changes have been saved. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-danger"><code>danger</code> : something went wrong. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-warning"><code>warning</code> : please review before continuing. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+    </section>
+
+    <section class="mock-section">
+      <h2>A. Leading Dot</h2>
+      <p class="mock-desc">枠線をなくし、左端に 8px の丸いドット（<code>::before</code>）を置く。完全にボーダーレス。</p>
+      <div class="kar-toast kar-toast--dot">Default toast, no variant <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--dot kar-info"><code>info</code> : something noteworthy happened. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--dot kar-success"><code>success</code> : your changes have been saved. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--dot kar-danger"><code>danger</code> : something went wrong. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--dot kar-warning"><code>warning</code> : please review before continuing. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+    </section>
+
+    <section class="mock-section">
+      <h2>B. Tinted Surface</h2>
+      <p class="mock-desc">面そのものを <code>--kar-tone</code> の 8% ティントにする。KarUI の「面の段差で示す」思想に最も近い。</p>
+      <div class="kar-toast kar-toast--tint">Default toast, no variant <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--tint kar-info"><code>info</code> : something noteworthy happened. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--tint kar-success"><code>success</code> : your changes have been saved. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--tint kar-danger"><code>danger</code> : something went wrong. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--tint kar-warning"><code>warning</code> : please review before continuing. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+    </section>
+
+    <section class="mock-section">
+      <h2>C. Inset Pill Bar</h2>
+      <p class="mock-desc">縦のピル型バー（4px × 1.1em）を内側パディングの中に置く。外側の角丸に干渉しない。</p>
+      <div class="kar-toast kar-toast--pill">Default toast, no variant <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--pill kar-info"><code>info</code> : something noteworthy happened. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--pill kar-success"><code>success</code> : your changes have been saved. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--pill kar-danger"><code>danger</code> : something went wrong. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--pill kar-warning"><code>warning</code> : please review before continuing. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+    </section>
+
+    <section class="mock-section">
+      <h2>D. Tinted Surface + Leading Dot</h2>
+      <p class="mock-desc">薄い面（6%）と 8px ドットの組み合わせ。色覚に頼らず視認性を確保しやすい。</p>
+      <div class="kar-toast kar-toast--tint-dot">Default toast, no variant <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--tint-dot kar-info"><code>info</code> : something noteworthy happened. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--tint-dot kar-success"><code>success</code> : your changes have been saved. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--tint-dot kar-danger"><code>danger</code> : something went wrong. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+      <div class="kar-toast kar-toast--tint-dot kar-warning"><code>warning</code> : please review before continuing. <button type="button" class="kar-toast__close" aria-label="Close">×</button></div>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('dark-toggle');
+    toggle.addEventListener('change', () => {
+      document.documentElement.style.colorScheme = toggle.checked ? 'dark' : 'light';
+    });
+  </script>
+</body>
+</html>

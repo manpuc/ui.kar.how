@@ -92,13 +92,6 @@
     border: var(--kar-border-width) solid var(--kar-color-border);
   }
 
-  /* Row hover: one surface step up (see the surface steps in tokens). */
-
-  :where(.kar-ui) tbody tr:where(:hover),
-  .kar-table tbody tr:hover {
-    background: var(--kar-color-fill-strong);
-  }
-
   :where(.kar-ui) table.kar-table--striped tbody tr:where(:nth-child(odd)),
   .kar-table.kar-table--striped tbody tr:nth-child(odd) {
     background: var(--kar-color-subtle);
