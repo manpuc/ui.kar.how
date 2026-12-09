@@ -636,7 +636,6 @@ const theme = `<section class="site-section">
   const state = { radius: 8, fg: '#000000', bg: '#ffffff', dark: false };
   function render() {
     pg.style.setProperty('--kar-radius-inner', state.radius + 'px');
-    pg.style.setProperty('--kar-radius', state.radius + 'px');
     if (state.dark && state.fg === '#000000' && state.bg === '#ffffff') {
       pg.style.removeProperty('--kar-color-fg');
       pg.style.removeProperty('--kar-color-bg');

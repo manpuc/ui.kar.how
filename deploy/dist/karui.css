@@ -234,7 +234,7 @@
     white-space: nowrap;
     vertical-align: middle;
     box-sizing: border-box;
-    --_tone-subtle: color-mix(in srgb, var(--kar-tone) 10%, transparent);
+    --_tone-subtle: color-mix(in srgb, var(--kar-tone) 6%, var(--kar-color-bg));
     &.kar-badge--solid {
       background: var(--kar-tone, var(--kar-color-fg));
       color: var(--kar-color-bg);
@@ -618,6 +618,7 @@
     background: var(--kar-color-subtle);
     border: none;
     border-radius: var(--kar-radius-container);
+    overflow: hidden;
     & .kar-card__header {
       padding: var(--kar-space-md);
       border-bottom: none;
@@ -660,8 +661,13 @@
         padding: var(--kar-space-sm);
       }
     }
+    &:not(.kar-card--flush) {
+      & > .kar-card__header + :is(.kar-card__body, .kar-card__footer),
+      & > .kar-card__body + .kar-card__footer {
+        padding-block-start: 0;
+      }
+    }
     &.kar-card--flush {
-      overflow: hidden;
       & > .kar-card__body {
         padding: 0;
       }
@@ -957,7 +963,7 @@
   }
   :where(.kar-ui) details:where([open])::details-content,
   .kar-details[open]::details-content {
-    padding: var(--kar-space-md);
+    padding: 0 var(--kar-space-md) var(--kar-space-md);
     border-top: none;
   }
   :where(.kar-ui) details.kar-details--borderless,
@@ -985,7 +991,7 @@
   }
   :where(.kar-ui) details.kar-details--sm:where([open])::details-content,
   .kar-details.kar-details--sm[open]::details-content {
-    padding: var(--kar-space-sm) var(--kar-space-md);
+    padding: 0 var(--kar-space-md) var(--kar-space-sm);
   }
   :where(.kar-ui) details.kar-details--section,
   .kar-details.kar-details--section {
@@ -1017,7 +1023,7 @@
     border-top: none;
     border-bottom: none;
   }
-  @supports (interpolate-size: allow-keywords) {
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
     :where(.kar-ui) details,
     .kar-details {
       interpolate-size: allow-keywords;
@@ -1040,7 +1046,7 @@
     :where(.kar-ui) details:where([open])::details-content,
     .kar-details[open]::details-content {
       block-size: auto;
-      padding-block: var(--kar-space-md);
+      padding-block: 0 var(--kar-space-md);
       opacity: 1;
     }
     :where(.kar-ui) details.kar-details--borderless::details-content,
@@ -1053,7 +1059,7 @@
     }
     :where(.kar-ui) details.kar-details--sm:where([open])::details-content,
     .kar-details.kar-details--sm[open]::details-content {
-      padding-block: var(--kar-space-sm);
+      padding-block: 0 var(--kar-space-sm);
     }
     :where(.kar-ui) details.kar-details--section::details-content,
     .kar-details.kar-details--section::details-content {
@@ -1062,6 +1068,20 @@
     :where(.kar-ui) details.kar-details--section:where([open])::details-content,
     .kar-details.kar-details--section[open]::details-content {
       padding-block: var(--kar-space-sm) var(--kar-space-md);
+    }
+  }
+  @supports not selector(::details-content) {
+    :where(.kar-ui) details:where([open]):not(.kar-details--borderless, .kar-details--section),
+    .kar-details[open]:not(.kar-details--borderless, .kar-details--section) {
+      padding: 0 var(--kar-space-md) var(--kar-space-md);
+    }
+    :where(.kar-ui) details:where([open]):not(.kar-details--borderless, .kar-details--section) > summary,
+    .kar-details[open]:not(.kar-details--borderless, .kar-details--section) > summary {
+      margin-inline: calc(-1 * var(--kar-space-md));
+    }
+    :where(.kar-ui) details.kar-details--sm:where([open]),
+    .kar-details.kar-details--sm[open] {
+      padding-block-end: var(--kar-space-sm);
     }
   }
   @media (forced-colors: active) {
@@ -1149,6 +1169,12 @@
     gap: var(--kar-space-sm);
     padding: var(--kar-space-md);
     border-top: none;
+  }
+  :where(.kar-ui) dialog .kar-dialog__header + :is(.kar-dialog__body, .kar-dialog__footer),
+  .kar-dialog .kar-dialog__header + :is(.kar-dialog__body, .kar-dialog__footer),
+  :where(.kar-ui) dialog .kar-dialog__body + .kar-dialog__footer,
+  .kar-dialog .kar-dialog__body + .kar-dialog__footer {
+    padding-block-start: 0;
   }
   :where(.kar-ui) dialog.kar-dialog--sm,
   .kar-dialog.kar-dialog--sm {
@@ -1261,6 +1287,9 @@
     overflow-y: auto;
     flex: 1;
   }
+  .kar-drawer .kar-drawer__header + .kar-drawer__body {
+    padding-block-start: 0;
+  }
   .kar-drawer .kar-drawer__footer {
     display: flex;
     align-items: center;
@@ -1362,13 +1391,13 @@
   }
   :where(.kar-ui) select.kar-dropdown--sm,
   .kar-dropdown.kar-dropdown--sm {
-    padding: var(--kar-space-xs) var(--kar-space-sm);
+    padding-block: var(--kar-space-xs);
     padding-inline-end: calc(var(--kar-space-sm) + 1.5em);
     background-position: var(--_side) var(--kar-space-sm) center;
   }
   :where(.kar-ui) select.kar-dropdown--lg,
   .kar-dropdown.kar-dropdown--lg {
-    padding: var(--kar-space-md) var(--kar-space-md);
+    padding-block: var(--kar-space-md);
     padding-inline-end: calc(var(--kar-space-md) + 1.2em);
     background-position: var(--_side) var(--kar-space-md) center;
   }
@@ -1767,14 +1796,14 @@
       padding: 0;
       border: none;
       border-radius: var(--kar-radius);
-      background: var(--kar-color-fill);
+      --_bg: color-mix(in srgb, var(--_tone) 6%, var(--kar-color-bg));
+      background: var(--_bg, var(--kar-color-fill));
       color: var(--kar-color-fg);
       font-family: var(--kar-font-mono);
       font-size: var(--kar-text-lg);
       text-align: center;
       caret-color: var(--kar-color-fg);
-      --_ring: inset 0 0 0 2px var(--_tone);
-      box-shadow: var(--_ring, none);
+      box-shadow: none;
       transition: box-shadow var(--kar-transition), background var(--kar-transition);
       &:focus {
         box-shadow: inset 0 0 0 2px var(--_tone, var(--kar-color-focus));
@@ -1793,7 +1822,8 @@
         cursor: not-allowed;
       }
       &[placeholder]:not(:placeholder-shown) {
-        background: var(--kar-color-fill-strong);
+        --_bg-filled: color-mix(in srgb, var(--_tone) 12%, var(--kar-color-bg));
+        background: var(--_bg-filled, var(--kar-color-fill-strong));
       }
     }
     & .kar-otp-input__separator {
@@ -1818,6 +1848,9 @@
       &:disabled {
         border-color: GrayText;
       }
+    }
+    .kar-otp-input:is(.kar-danger, .kar-otp-input--danger) > input {
+      border-width: 2px;
     }
   }
 }
@@ -1920,7 +1953,7 @@
   :where(.kar-ui) [popover].kar-popover--sm,
   .kar-popover.kar-popover--sm {
     border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
-    padding: var(--kar-space-sm);
+    padding: var(--kar-space-sm) var(--kar-space-md);
     font-size: var(--kar-text-sm);
   }
   :where(.kar-ui) [popover].kar-popover--lg,
@@ -2193,19 +2226,20 @@
     cursor: pointer;
     text-align: center;
     user-select: none;
-    border-radius: var(--kar-radius);
+    border-radius: var(--kar-radius-container);
     overflow: hidden;
+    transition: background var(--kar-transition);
     & input[type=radio] {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
     &:hover {
-      background: var(--kar-color-subtle);
+      background: var(--kar-color-fill);
     }
     &:has(input[type=radio]:checked) {
-      outline: calc(var(--kar-border-width) * 2) solid var(--kar-color-fg);
-      outline-offset: calc(-1 * var(--kar-border-width));
+      background: var(--kar-color-fill-strong);
+      font-weight: 600;
     }
     &:has(input[type=radio]:focus-visible) {
       outline: var(--kar-focus-ring, 2px solid var(--kar-color-focus));
@@ -2215,8 +2249,11 @@
       opacity: var(--kar-disabled-opacity);
       cursor: not-allowed;
       &:hover {
-        background: transparent;
+        background: var(--kar-color-subtle);
       }
+    }
+    &:has(input[type=radio]:disabled:checked):hover {
+      background: var(--kar-color-fill-strong);
     }
   }
   .kar-radio-card-group {
@@ -2247,7 +2284,8 @@
       border: 1px solid CanvasText;
       &:has(input[type=radio]:checked) {
         border-color: Highlight;
-        outline-color: Highlight;
+        outline: 2px solid Highlight;
+        outline-offset: -1px;
       }
       &:has(input[type=radio]:disabled) {
         border-color: GrayText;
@@ -2362,6 +2400,14 @@
       height: 1em;
       border-radius: 50%;
     }
+  }
+  :is(.kar-card, .kar-banner, .kar-details, :where(.kar-ui) details, .kar-dialog, :where(.kar-ui) dialog) .kar-skeleton {
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--kar-color-fill) 25%,
+        var(--kar-color-subtle) 50%,
+        var(--kar-color-fill) 75%);
   }
   @media (forced-colors: active) {
     .kar-skeleton {
@@ -2831,10 +2877,10 @@
       }
       & .kar-tabs__tab {
         text-align: start;
-        &[data-state=active] {
-          background: var(--kar-color-fill);
-          color: var(--kar-color-fg);
-        }
+      }
+      &:not(.kar-tabs--pills) .kar-tabs__tab[data-state=active] {
+        background: var(--kar-color-fill);
+        color: var(--kar-color-fg);
       }
       & .kar-tabs__panel {
         padding: 0 var(--kar-space-md);
@@ -2891,7 +2937,7 @@
     color: var(--kar-tone, var(--kar-color-fg));
     white-space: nowrap;
     vertical-align: middle;
-    --_tone-subtle: color-mix(in srgb, var(--kar-tone) 10%, transparent);
+    --_tone-subtle: color-mix(in srgb, var(--kar-tone) 6%, var(--kar-color-bg));
     &.kar-tag--solid {
       background: var(--kar-tone, var(--kar-color-fg));
       color: var(--kar-color-bg);

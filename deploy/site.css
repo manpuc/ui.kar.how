@@ -312,10 +312,33 @@ body {
 }
 
 .site-playground {
+  --kar-radius: var(--kar-radius-inner);
+  --kar-radius-container: calc(var(--kar-radius-inner) + var(--kar-space-md));
+  --kar-color-subtle: color-mix(in srgb, var(--kar-color-fg) 4%, var(--kar-color-bg));
+  --kar-color-fill: color-mix(in srgb, var(--kar-color-fg) 8%, var(--kar-color-bg));
+  --kar-color-fill-strong: color-mix(in srgb, var(--kar-color-fg) 12%, var(--kar-color-bg));
   padding: var(--kar-space-6);
   border-radius: calc(var(--kar-radius-inner) + var(--kar-space-md) + var(--kar-space-6));
   background: var(--kar-color-bg);
   color: var(--kar-color-fg);
+  overflow: hidden;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  .site-playground {
+    --kar-color-subtle: light-dark(
+      color-mix(in srgb, var(--kar-color-fg) 4%, var(--kar-color-bg)),
+      color-mix(in srgb, var(--kar-color-fg) 7%, var(--kar-color-bg))
+    );
+    --kar-color-fill: light-dark(
+      color-mix(in srgb, var(--kar-color-fg) 8%, var(--kar-color-bg)),
+      color-mix(in srgb, var(--kar-color-fg) 14%, var(--kar-color-bg))
+    );
+    --kar-color-fill-strong: light-dark(
+      color-mix(in srgb, var(--kar-color-fg) 12%, var(--kar-color-bg)),
+      color-mix(in srgb, var(--kar-color-fg) 20%, var(--kar-color-bg))
+    );
+  }
 }
 
 .site-playground > * + * {

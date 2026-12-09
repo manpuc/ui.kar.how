@@ -82,8 +82,9 @@
     cursor: pointer;
     text-align: center;
     user-select: none;
-    border-radius: var(--kar-radius);
+    border-radius: var(--kar-radius-container);
     overflow: hidden;
+    transition: background var(--kar-transition);
 
     /* Visually hide the native radio input while keeping it keyboard-accessible */
     & input[type="radio"] {
@@ -93,12 +94,12 @@
     }
 
     &:hover {
-      background: var(--kar-color-subtle);
+      background: var(--kar-color-fill);
     }
 
     &:has(input[type="radio"]:checked) {
-      outline: calc(var(--kar-border-width) * 2) solid var(--kar-color-fg);
-      outline-offset: calc(-1 * var(--kar-border-width));
+      background: var(--kar-color-fill-strong);
+      font-weight: 600;
     }
 
     &:has(input[type="radio"]:focus-visible) {
@@ -111,8 +112,12 @@
       cursor: not-allowed;
 
       &:hover {
-        background: transparent;
+        background: var(--kar-color-subtle);
       }
+    }
+
+    &:has(input[type="radio"]:disabled:checked):hover {
+      background: var(--kar-color-fill-strong);
     }
   }
 
@@ -155,7 +160,8 @@
 
       &:has(input[type="radio"]:checked) {
         border-color: Highlight;
-        outline-color: Highlight;
+        outline: 2px solid Highlight;
+        outline-offset: -1px;
       }
 
       &:has(input[type="radio"]:disabled) {

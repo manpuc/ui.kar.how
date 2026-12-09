@@ -25,9 +25,9 @@
     gap: var(--kar-space-sm);
     align-items: center;
 
-    /* Tone (.kar-danger and friends, or your own --kar-tone) colours every
-       box's border. --kar-tone doesn't inherit, so it's copied into --_tone
-       for the inputs. */
+    /* Tone (.kar-danger and friends, or your own --kar-tone) tints every
+       box's surface at 6% (and its focus ring). --kar-tone doesn't inherit,
+       so it's copied into --_tone for the inputs. */
     --_tone: var(--kar-tone);
 
     & > input {
@@ -36,14 +36,14 @@
       padding: 0;
       border: none;
       border-radius: var(--kar-radius);
-      background: var(--kar-color-fill);
+      --_bg: color-mix(in srgb, var(--_tone) 6%, var(--kar-color-bg));
+      background: var(--_bg, var(--kar-color-fill));
       color: var(--kar-color-fg);
       font-family: var(--kar-font-mono);
       font-size: var(--kar-text-lg);
       text-align: center;
       caret-color: var(--kar-color-fg);
-      --_ring: inset 0 0 0 2px var(--_tone);
-      box-shadow: var(--_ring, none);
+      box-shadow: none;
       transition: box-shadow var(--kar-transition), background var(--kar-transition);
 
       &:focus {
@@ -71,7 +71,8 @@
          Needs a placeholder (e.g. placeholder="0"); without one the browser
          can't tell empty from filled. */
       &[placeholder]:not(:placeholder-shown) {
-        background: var(--kar-color-fill-strong);
+        --_bg-filled: color-mix(in srgb, var(--_tone) 12%, var(--kar-color-bg));
+        background: var(--_bg-filled, var(--kar-color-fill-strong));
       }
     }
 
@@ -106,6 +107,10 @@
       &:disabled {
         border-color: GrayText;
       }
+    }
+
+    .kar-otp-input:is(.kar-danger, .kar-otp-input--danger) > input {
+      border-width: 2px;
     }
   }
 }

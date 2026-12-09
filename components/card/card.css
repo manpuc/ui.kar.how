@@ -7,6 +7,7 @@
     /* Concentric: body padding is --kar-space-md, so the card's radius is
        the inner radius plus that padding. */
     border-radius: var(--kar-radius-container);
+    overflow: hidden;
 
     & .kar-card__header {
       padding: var(--kar-space-md);
@@ -71,11 +72,16 @@
       }
     }
 
+    &:not(.kar-card--flush) {
+      & > .kar-card__header + :is(.kar-card__body, .kar-card__footer),
+      & > .kar-card__body + .kar-card__footer {
+        padding-block-start: 0;
+      }
+    }
+
     /* Flush — no padding, for embedding raw content like tables or images */
 
     &.kar-card--flush {
-      overflow: hidden;
-
       & > .kar-card__body {
         padding: 0;
       }

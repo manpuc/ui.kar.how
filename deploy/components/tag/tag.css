@@ -17,9 +17,9 @@
 
     /* Tone (.kar-danger and friends, or your own --kar-tone) colours the
        text and border, and each variant below. Subtle tints the background
-       with 10% of the tone; with no tone, --_tone-subtle is invalid and
+       with 6% of the tone; with no tone, --_tone-subtle is invalid and
        falls back to --kar-color-subtle. */
-    --_tone-subtle: color-mix(in srgb, var(--kar-tone) 10%, transparent);
+    --_tone-subtle: color-mix(in srgb, var(--kar-tone) 6%, var(--kar-color-bg));
 
     /* Variants */
 

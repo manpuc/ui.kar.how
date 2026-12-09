@@ -103,6 +103,13 @@
     border-top: none;
   }
 
+  :where(.kar-ui) dialog .kar-dialog__header + :is(.kar-dialog__body, .kar-dialog__footer),
+  .kar-dialog .kar-dialog__header + :is(.kar-dialog__body, .kar-dialog__footer),
+  :where(.kar-ui) dialog .kar-dialog__body + .kar-dialog__footer,
+  .kar-dialog .kar-dialog__body + .kar-dialog__footer {
+    padding-block-start: 0;
+  }
+
   /* Variants */
 
   :where(.kar-ui) dialog.kar-dialog--sm,

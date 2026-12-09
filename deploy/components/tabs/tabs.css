@@ -124,11 +124,11 @@
 
       & .kar-tabs__tab {
         text-align: start;
+      }
 
-        &[data-state="active"] {
-          background: var(--kar-color-fill);
-          color: var(--kar-color-fg);
-        }
+      &:not(.kar-tabs--pills) .kar-tabs__tab[data-state="active"] {
+        background: var(--kar-color-fill);
+        color: var(--kar-color-fg);
       }
 
       & .kar-tabs__panel {

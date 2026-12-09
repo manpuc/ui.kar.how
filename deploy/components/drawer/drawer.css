@@ -119,6 +119,10 @@
     flex: 1;
   }
 
+  .kar-drawer .kar-drawer__header + .kar-drawer__body {
+    padding-block-start: 0;
+  }
+
   /* Footer */
 
   .kar-drawer .kar-drawer__footer {
