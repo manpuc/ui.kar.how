@@ -148,25 +148,30 @@
     border-bottom: none;
   }
 
-  /* Smooth open/close where keyword size interpolation is supported
-     (200ms ease-out; prefers-reduced-motion zeroes --kar-transition-slow). */
-  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  /* Smooth open/close via grid row transition (works in Safari without
+     interpolate-size; prefers-reduced-motion zeroes --kar-transition-slow). */
+  @supports selector(::details-content) {
     :where(.kar-ui) details,
     .kar-details {
-      interpolate-size: allow-keywords;
+      display: grid;
+      grid-template-rows: auto 0fr;
+      transition: grid-template-rows var(--kar-transition-slow);
+    }
+
+    :where(.kar-ui) details:where([open]),
+    .kar-details[open] {
+      grid-template-rows: auto 1fr;
     }
 
     :where(.kar-ui) details::details-content,
     .kar-details::details-content {
       box-sizing: border-box;
-      display: block;
-      overflow: hidden;
-      block-size: 0;
+      min-height: 0;
+      overflow: clip;
       padding-block: 0;
       padding-inline: var(--kar-space-md);
       opacity: 0;
       transition:
-        block-size var(--kar-transition-slow),
         padding-block var(--kar-transition-slow),
         opacity var(--kar-transition-slow),
         content-visibility var(--kar-transition-slow) allow-discrete;
@@ -174,7 +179,6 @@
 
     :where(.kar-ui) details:where([open])::details-content,
     .kar-details[open]::details-content {
-      block-size: auto;
       padding-block: 0 var(--kar-space-md);
       opacity: 1;
     }

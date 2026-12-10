@@ -20,6 +20,26 @@
     inset: 0;
     width: fit-content;
     height: fit-content;
+
+    /* Closed state (exit animation target) */
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+    transition:
+      opacity var(--kar-transition-slow),
+      transform var(--kar-transition-slow),
+      overlay var(--kar-transition-slow) allow-discrete,
+      display var(--kar-transition-slow) allow-discrete;
+  }
+
+  :where(.kar-ui) :where([popover]:popover-open),
+  .kar-popover:popover-open {
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(0.25rem) scale(0.98);
+    }
   }
 
   /* Anchored positioning - use with anchor="" HTML attribute.

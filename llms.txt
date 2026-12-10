@@ -177,8 +177,10 @@ Notes that differ from upstream:
 - Dark mode is opt-in: `:root { color-scheme: light dark; }` follows the
   system. Without it pages stay light.
 - Form errors: a `<small>` straight after an invalid field turns the error colour.
-- Motion: dialogs, popovers, details, and banners appear instantly. Only
-  toasts fade and drawers slide and fade. Transitions are 50 / 100 / 200ms.
+- Motion: banners appear instantly; dialogs and popovers fade and lift in/out,
+  details expand/collapse via grid rows (where `::details-content` is supported),
+  toasts fade, and drawers slide and fade. Transitions are 50 / 100 / 200ms
+  (zeroed under `prefers-reduced-motion: reduce`).
 - Focus: one keyboard ring for everything.
 - Right-to-left: components use logical properties and mirror in `dir="rtl"`.
 - The reset only applies inside `.kar-ui`.

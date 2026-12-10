@@ -101,7 +101,7 @@ iOS Safari はフォントサイズが 16px 未満の入力欄にフォーカス
 - 線: --kar-border-width 0.0625em（約1px）
 - 書体: --kar-font-sans system-ui 系 / --kar-font-mono ui-monospace 系
 - 余白: 0.25rem 刻みの --kar-space-1 から 8、flow-space 1em
-- 動き: 50 / 100 / 200ms ease-out。大半の要素は即時表示、drawer と toast だけ動く
+- 動き: 50 / 100 / 200ms ease-out（prefers-reduced-motion 時は 0s）。banner は即時表示、details は grid 行で開閉、dialog / popover はフェード＋微スライド、toast はフェード、drawer はスライド＋フェード
 - フォーカス: 単一のキーボードリング、RTL は論理プロパティ、リセットは .kar-ui 内のみ
 - ダークモード: 元どおり opt-in（color-scheme を書いた時だけ）
 
