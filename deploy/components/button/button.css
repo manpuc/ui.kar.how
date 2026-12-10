@@ -9,8 +9,9 @@
        --kar-button-fg       text colour          (default: the tone)
        --kar-button-border   border colour        (default: --kar-color-border)
 
-     Hover draws --kar-button-hover-shadow (a ring in the text colour by
-     default). Set it to none to turn hover off, or to any box-shadow.
+     Hover tints the surface with 10% of the button's text colour, and also
+     applies --kar-button-hover-shadow (none by default; set to any
+     box-shadow if desired).
 
      The hover rule only sets the private --_hover, never a property, so other
      components that reuse a bare <button> (a close icon, a tab) can opt out
@@ -30,8 +31,10 @@
     font-size: inherit;
     line-height: var(--kar-line-height);
     text-decoration: none;
-    color: var(--kar-button-fg, var(--kar-tone, var(--kar-button-tone, var(--kar-color-fg))));
-    background: var(--kar-button-bg, var(--kar-color-fill));
+    --_tone: var(--kar-tone, var(--kar-button-tone));
+    --_bg: color-mix(in srgb, var(--_tone) 6%, var(--kar-color-bg));
+    color: var(--kar-button-fg, var(--_tone, var(--kar-color-fg)));
+    background: var(--kar-button-bg, var(--_bg, var(--kar-color-fill)));
     border: none;
     /* Pill: pressable things are pills in this fork, fields keep the
        concentric radius — shape alone says which is which. */
