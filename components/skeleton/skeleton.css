@@ -46,6 +46,15 @@
     }
   }
 
+  :is(.kar-card, .kar-banner, .kar-details, :where(.kar-ui) details, .kar-dialog, :where(.kar-ui) dialog) .kar-skeleton {
+    background-image: linear-gradient(
+      90deg,
+      var(--kar-color-fill) 25%,
+      var(--kar-color-subtle) 50%,
+      var(--kar-color-fill) 75%
+    );
+  }
+
   /* Windows High Contrast (forced colours) removes fills, so the parts that
      show state are redrawn in the user's system colours. */
   @media (forced-colors: active) {

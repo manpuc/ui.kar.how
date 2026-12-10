@@ -72,7 +72,7 @@
 
   :where(.kar-ui) details:where([open])::details-content,
   .kar-details[open]::details-content {
-    padding: var(--kar-space-md);
+    padding: 0 var(--kar-space-md) var(--kar-space-md);
     border-top: none;
   }
 
@@ -108,7 +108,7 @@
 
   :where(.kar-ui) details.kar-details--sm:where([open])::details-content,
   .kar-details.kar-details--sm[open]::details-content {
-    padding: var(--kar-space-sm) var(--kar-space-md);
+    padding: 0 var(--kar-space-md) var(--kar-space-sm);
   }
 
   /* Section variant - collapsible header style */
@@ -150,7 +150,7 @@
 
   /* Smooth open/close where keyword size interpolation is supported
      (200ms ease-out; prefers-reduced-motion zeroes --kar-transition-slow). */
-  @supports (interpolate-size: allow-keywords) {
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
     :where(.kar-ui) details,
     .kar-details {
       interpolate-size: allow-keywords;
@@ -175,7 +175,7 @@
     :where(.kar-ui) details:where([open])::details-content,
     .kar-details[open]::details-content {
       block-size: auto;
-      padding-block: var(--kar-space-md);
+      padding-block: 0 var(--kar-space-md);
       opacity: 1;
     }
 
@@ -191,7 +191,7 @@
 
     :where(.kar-ui) details.kar-details--sm:where([open])::details-content,
     .kar-details.kar-details--sm[open]::details-content {
-      padding-block: var(--kar-space-sm);
+      padding-block: 0 var(--kar-space-sm);
     }
 
     :where(.kar-ui) details.kar-details--section::details-content,
@@ -202,6 +202,24 @@
     :where(.kar-ui) details.kar-details--section:where([open])::details-content,
     .kar-details.kar-details--section[open]::details-content {
       padding-block: var(--kar-space-sm) var(--kar-space-md);
+    }
+  }
+
+  /* Legacy engines without ::details-content still pad open content cleanly. */
+  @supports not selector(::details-content) {
+    :where(.kar-ui) details:where([open]):not(.kar-details--borderless, .kar-details--section),
+    .kar-details[open]:not(.kar-details--borderless, .kar-details--section) {
+      padding: 0 var(--kar-space-md) var(--kar-space-md);
+    }
+
+    :where(.kar-ui) details:where([open]):not(.kar-details--borderless, .kar-details--section) > summary,
+    .kar-details[open]:not(.kar-details--borderless, .kar-details--section) > summary {
+      margin-inline: calc(-1 * var(--kar-space-md));
+    }
+
+    :where(.kar-ui) details.kar-details--sm:where([open]),
+    .kar-details.kar-details--sm[open] {
+      padding-block-end: var(--kar-space-sm);
     }
   }
 

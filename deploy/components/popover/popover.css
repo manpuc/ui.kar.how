@@ -43,7 +43,7 @@
   :where(.kar-ui) [popover].kar-popover--sm,
   .kar-popover.kar-popover--sm {
     border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
-    padding: var(--kar-space-sm);
+    padding: var(--kar-space-sm) var(--kar-space-md);
     font-size: var(--kar-text-sm);
   }
 
