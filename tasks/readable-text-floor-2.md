@@ -144,3 +144,17 @@
 - Banner After: `tasks/screenshots/after-banner.png`
 - Breadcrumbs Before: `tasks/screenshots/before-breadcrumbs.png`
 - Breadcrumbs After: `tasks/screenshots/after-breadcrumbs.png`
+
+## 6. 追加修正（Spinner 弧の端・ページャー矢印）
+
+- **Spinner（`components/spinner/spinner.css`）**:
+  - `border-right-color: transparent` による直角な切れ目を廃止し、`--_bw`（1.5px / 2px / 3px）と `conic-gradient` + 両端の `radial-gradient` キャップによる `mask`（`-webkit-mask` 併用）へ変更し、弧の両端を丸く描画。
+  - `forced-colors: active`、アニメーション速度（`0.6s linear infinite`）、`reduced-motion` の扱いは現状維持。
+  - 確認スクリーンショット: `tasks/screenshots/spinner-sm.png`, `spinner-md.png`, `spinner-lg.png`, `spinner-forced.png`
+- **サイト下部ページャー（`scripts/build-site.mjs`, `site/site.css`）**:
+  - 「←」「→」の文字グリフをインライン SVG（`viewBox="0 0 16 16"`, `stroke-width="1.75"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, `aria-hidden="true"`, `focusable="false"`）へ置換。
+  - `.site-pager-icon` に `display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em;` を指定し、リンク文言・レイアウト・ホバー挙動は維持。
+  - 確認スクリーンショット: `tasks/screenshots/pager-after.png`
+- **検証結果**:
+  - `dist/` 再ビルド、`site/` / `deploy/` 再生成を実施。
+  - 再監査: 14px 未満の「読む文字」0 件（`rt`/`sub`/`sup` 例外のみ）、390px 横はみ出し 0 件、コンソールエラー 0 件。

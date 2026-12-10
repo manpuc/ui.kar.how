@@ -570,6 +570,13 @@ body {
   color: var(--kar-color-fg);
 }
 
+.site-pager-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
 .site-pager a:hover {
   text-decoration: underline;
   text-underline-offset: 0.15em;

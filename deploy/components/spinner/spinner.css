@@ -8,12 +8,19 @@
   }
 
   .kar-spinner {
+    --_bw: 2px;
+    --_o: calc((50% - var(--_bw) / 2) * 0.7071);
+    --_mask:
+      conic-gradient(#000 0 45deg, transparent 45deg 135deg, #000 135deg),
+      radial-gradient(circle calc(var(--_bw) / 2) at calc(50% + var(--_o)) calc(50% - var(--_o)), #000 calc(100% - 0.5px), transparent calc(100% + 0.5px)),
+      radial-gradient(circle calc(var(--_bw) / 2) at calc(50% + var(--_o)) calc(50% + var(--_o)), #000 calc(100% - 0.5px), transparent calc(100% + 0.5px));
     display: inline-block;
     width: 1.25em;
     height: 1.25em;
-    border: 2px solid currentColor;
-    border-right-color: transparent;
+    border: var(--_bw) solid currentColor;
     border-radius: 50%;
+    -webkit-mask: var(--_mask);
+    mask: var(--_mask);
     animation: kar-spin 0.6s linear infinite;
     vertical-align: middle;
     flex-shrink: 0;
@@ -23,13 +30,13 @@
     &.kar-spinner--sm {
       width: 0.875em;
       height: 0.875em;
-      border-width: 1.5px;
+      --_bw: 1.5px;
     }
 
     &.kar-spinner--lg {
       width: 2em;
       height: 2em;
-      border-width: 3px;
+      --_bw: 3px;
     }
   }
 

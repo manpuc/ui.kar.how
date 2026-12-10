@@ -170,10 +170,11 @@ function page({ title, pageTitle, desc, headerExtra = '', content, extraScripts 
   </nav>
 </aside>`;
 
+  const arrow = d => `<svg class="site-pager-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
   const pagerHtml = pager
     ? `<nav class="site-pager" aria-label="Component navigation">
-      <span>${pager.prev ? `<a href="${up}/components/${pager.prev}.html">← ${escapeHtml(metas[pager.prev].title)}</a>` : ''}</span>
-      <span>${pager.next ? `<a href="${up}/components/${pager.next}.html">${escapeHtml(metas[pager.next].title)} →</a>` : ''}</span>
+      <span>${pager.prev ? `<a href="${up}/components/${pager.prev}.html">${arrow('M13 8H3M7 4 3 8l4 4')} ${escapeHtml(metas[pager.prev].title)}</a>` : ''}</span>
+      <span>${pager.next ? `<a href="${up}/components/${pager.next}.html">${escapeHtml(metas[pager.next].title)} ${arrow('M3 8h10M9 4l4 4-4 4')}</a>` : ''}</span>
     </nav>`
     : '';
 
