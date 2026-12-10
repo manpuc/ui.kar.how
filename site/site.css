@@ -1,5 +1,9 @@
 /* KarUI site layout — unlayered, so it wins over the library (by design). */
 
+:root {
+  --site-text-read: 0.875rem;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -52,7 +56,7 @@ body {
 }
 
 .site-nav-group h2 {
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
   line-height: var(--kar-line-height);
   font-weight: 600;
   color: var(--kar-color-muted);
@@ -232,7 +236,7 @@ body {
 
 .site-comp-class {
   font-family: var(--kar-font-mono);
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
   color: var(--kar-color-muted);
   white-space: nowrap;
   flex-shrink: 0;
@@ -248,12 +252,13 @@ body {
 
 .site-code > pre {
   margin: 0;
+  font-size: var(--site-text-read);
   padding: var(--kar-space-md);
   padding-inline-end: 6rem;
   min-height: calc(var(--kar-space-sm) * 2 + 1.75rem);
   background: var(--kar-color-subtle);
   /* Concentric with the top-right .site-copy pill (half its height + --kar-space-sm inset). */
-  border-radius: calc(0.5 * var(--kar-text-sm) * var(--kar-line-height) + var(--kar-space-1) + var(--kar-space-sm));
+  border-radius: calc(0.5 * var(--site-text-read) * var(--kar-line-height) + var(--kar-space-1) + var(--kar-space-sm));
   overflow-x: auto;
 }
 
@@ -261,8 +266,8 @@ body {
 .site-code > pre.kar-pre--sm {
   min-height: 0;
   padding: var(--kar-space-sm) 5rem var(--kar-space-sm) var(--kar-space-md);
-  /* Concentric with the compact line-sized .site-copy pill (0.75 * --kar-text-sm + --kar-space-sm). */
-  border-radius: calc(0.75 * var(--kar-text-sm) + var(--kar-space-sm));
+  /* Concentric with the compact line-sized .site-copy pill (0.75 * --site-text-read + --kar-space-sm). */
+  border-radius: calc(0.75 * var(--site-text-read) + var(--kar-space-sm));
 }
 
 .site-copy {
@@ -272,7 +277,7 @@ body {
   z-index: 1;
   padding: var(--kar-space-1) var(--kar-space-4);
   font-family: var(--kar-font-ui);
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
   line-height: var(--kar-line-height);
   color: var(--kar-color-fg);
   background: var(--kar-color-fill);
@@ -385,7 +390,7 @@ body {
 .site-preview .section-header,
 .site-preview .code-section-header {
   margin-block-end: 0;
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
   font-weight: 600;
   color: var(--kar-color-muted);
   text-transform: uppercase;
@@ -397,7 +402,7 @@ body {
 }
 
 .site-preview .footnote {
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
   line-height: var(--kar-line-height);
   color: var(--kar-color-muted);
   border-top: none;
@@ -463,7 +468,7 @@ body {
 
 .site-preview .preview-scroll-body {
   padding: var(--kar-space-md);
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
   color: var(--kar-color-muted);
 }
 
@@ -475,7 +480,7 @@ body {
   display: flex;
   justify-content: space-between;
   margin-block-end: var(--kar-space-1);
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
 }
 
 .site-preview .preview-form {
@@ -487,7 +492,7 @@ body {
   background: var(--kar-color-subtle);
   padding: var(--kar-space-sm);
   border-radius: var(--kar-radius);
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
 }
 
 .site-preview .preview-editor {
@@ -496,7 +501,7 @@ body {
   padding: var(--kar-space-md);
   background: var(--kar-color-subtle);
   border-radius: var(--kar-radius-container);
-  font-size: var(--kar-text-sm);
+  font-size: var(--site-text-read);
 }
 
 .site-preview .tone-row progress {

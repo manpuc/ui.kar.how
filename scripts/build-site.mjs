@@ -86,7 +86,7 @@ function cleanPreviewMarkup(html) {
           'class="section"'
         )
         .replace(/style="([^"]*)"/g, (m, style) => {
-          let next = style.replaceAll('font-size: var(--kar-text-xs)', 'font-size: var(--kar-text-sm)');
+          let next = style.replaceAll('font-size: var(--kar-text-xs)', 'font-size: var(--site-text-read)');
           if (next.includes('border: var(--kar-border-width) solid var(--kar-color-border)')) {
             next = next.replaceAll(
               'border: var(--kar-border-width) solid var(--kar-color-border)',
