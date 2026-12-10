@@ -11,7 +11,7 @@
     line-height: var(--kar-line-height);
     color: var(--kar-color-fg);
     background-color: var(--kar-color-bg);
-    /* Native controls modest-ui doesn't draw itself pick up the text colour */
+    /* Native controls KarUI doesn't draw itself pick up the text colour */
     accent-color: var(--kar-color-fg);
   }
 

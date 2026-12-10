@@ -1,7 +1,7 @@
 /**
  * OTP Input: example behaviour for the docs page.
  *
- * modest-ui is CSS only and doesn't ship this file. Copy it into your project
+ * KarUI is CSS only and doesn't ship this file. Copy it into your project
  * if you want the same behaviour.
  *
  * Features:
@@ -13,7 +13,7 @@
  * Usage:
  *   import { createOTPInput } from './otp-input.js';
  *
- *   const otp = createOTPInput(document.querySelector('.mdst-otp-input'), {
+ *   const otp = createOTPInput(document.querySelector('.kar-otp-input'), {
  *     onComplete: (code) => console.log('Code entered:', code),
  *     onChange: (code) => console.log('Current value:', code),
  *   });
