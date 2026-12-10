@@ -28,6 +28,7 @@
     },
     "scripts": {
         "build": "esbuild index.css --bundle --outfile=dist/karui.css && esbuild index.css --bundle --minify --outfile=dist/karui.min.css",
+        "dev": "node scripts/dev.mjs",
         "site": "node scripts/build-site.mjs && node scripts/build-site.mjs --deploy"
     },
     "style": "dist/karui.min.css",
