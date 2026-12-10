@@ -1594,6 +1594,10 @@
 
 /* components/input/input.css */
 @layer kar-ui.components {
+  :where(.kar-ui) input:where([type=date], [type=time], [type=datetime-local], [type=month], [type=week]),
+  .kar-input:where([type=date], [type=time], [type=datetime-local], [type=month], [type=week]) {
+    min-height: calc(var(--kar-text-base) * var(--kar-line-height) + 2 * var(--kar-space-sm));
+  }
   :where(.kar-ui) input:where(:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button], [type=image], [type=hidden])),
   :where(.kar-ui) textarea,
   .kar-input:where(:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color])) {

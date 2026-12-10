@@ -5,6 +5,15 @@
      inputs by their type; those rules live in their own components, and the
      selectors here skip them. */
 
+  /* Date and time inputs: with appearance:none, iOS Safari gives the
+     internal value area no height of its own, so the field collapses to
+     its padding. Pin the same height as a text field (line box + padding). */
+  :where(.kar-ui)
+    input:where([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]),
+  .kar-input:where([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) {
+    min-height: calc(var(--kar-text-base) * var(--kar-line-height) + 2 * var(--kar-space-sm));
+  }
+
   :where(.kar-ui)
     input:where(:not(
       [type="checkbox"],
