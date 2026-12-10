@@ -44,7 +44,7 @@
   .kar-popover.kar-popover--sm {
     border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
     padding: var(--kar-space-sm) var(--kar-space-md);
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
   }
 
   :where(.kar-ui) [popover].kar-popover--lg,

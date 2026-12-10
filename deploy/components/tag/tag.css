@@ -6,7 +6,7 @@
     align-items: center;
     gap: var(--kar-space-xs);
     padding: 0.25em 1em;
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
     line-height: 1;
     background: var(--kar-color-fill);
     border: none;
@@ -48,7 +48,7 @@
     /* Sizes */
 
     &.kar-tag--sm {
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem; /* readability floor: 14px */
       padding: 0.1875em 1em;
     }
 

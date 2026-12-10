@@ -32,7 +32,7 @@
     &.kar-avatar--sm {
       width: 2rem;
       height: 2rem;
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem; /* readability floor: 14px */
     }
 
     &.kar-avatar--lg {
