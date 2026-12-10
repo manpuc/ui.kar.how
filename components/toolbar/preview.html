@@ -138,7 +138,7 @@
       <p style="font-size: var(--kar-text-xs); color: var(--kar-color-muted); margin-bottom: var(--kar-space-md)">
         <code class="kar-code">role="toolbar"</code> tells assistive tech to expect arrow-key navigation, so the JavaScript below toggles
         <code class="kar-code">aria-pressed</code> and adds a roving <code class="kar-code">tabindex</code>: Tab enters the toolbar once,
-        arrows move between controls. It is <strong>not</strong> part of modest-ui. If you don&rsquo;t add arrow-key handling, leave
+        arrows move between controls. It is <strong>not</strong> part of KarUI. If you don&rsquo;t add arrow-key handling, leave
         <code class="kar-code">role="toolbar"</code> off and use a plain container.
       </p>
 
@@ -233,7 +233,7 @@ alignButtons.forEach((button) =&gt; {
     </div>
 
     <script>
-      // Interactive demo — NOT part of modest-ui
+      // Interactive demo — NOT part of KarUI
       const demoToolbar = document.querySelector("#demo-toolbar");
       const demoEditor = document.querySelector("#demo-editor");
       const demoItems = [...demoToolbar.querySelectorAll("button")];
