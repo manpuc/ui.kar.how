@@ -48,7 +48,7 @@
   }
 
   /* One keyboard focus ring for everything inside .kar-ui and every
-     modest-ui component. Components only override the offset where they
+     KarUI component. Components only override the offset where they
      need to (fields draw it flush, tabs draw it inside). */
   :where(.kar-ui) :focus-visible,
   :where([class*="kar-"]):focus-visible {

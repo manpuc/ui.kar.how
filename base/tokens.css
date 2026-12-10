@@ -1,5 +1,5 @@
 /* Layer order: base (tokens, reset) below components. Any CSS outside
-   a layer, such as your own, always wins over modest-ui. */
+   a layer, such as your own, always wins over KarUI. */
 @layer kar-ui.base, kar-ui.components;
 
 @layer kar-ui.base {
