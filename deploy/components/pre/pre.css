@@ -10,7 +10,7 @@
     overflow-wrap: break-word;
     white-space: pre-wrap;
     font-family: var(--kar-font-mono);
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability exception: 14px for code */
     line-height: var(--kar-line-height);
     color: var(--kar-color-fg);
     background-color: var(--kar-color-subtle);
