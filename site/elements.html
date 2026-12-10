@@ -75,7 +75,7 @@
   
 </header>
 <section class="site-section">
-  <p>Every HTML element rendered inside <code>.kar-ui</code> with no classes. Borderless surfaces, silver-ratio headings, and a <code>1rem</code> floor on form controls apply automatically.</p>
+  <p>Every HTML element rendered inside <code>.kar-ui</code> with no classes — except date and time inputs, which sit in the <code>.kar-date-input</code> wrapper so the calendar/clock icon shows in every browser. Borderless surfaces, silver-ratio headings, and a <code>1rem</code> floor on form controls apply automatically.</p>
 </section>
 <section class="site-section">
   <h2>Sections</h2>
@@ -230,11 +230,11 @@ console.log(x);</pre>
             <tr><td><code>input[type=&quot;search&quot;]</code></td><td><input type="search" aria-label="search" data-check="input[type=&quot;search&quot;]" /></td></tr>
             <tr><td><code>input[type=&quot;tel&quot;]</code></td><td><input type="tel" aria-label="tel" data-check="input[type=&quot;tel&quot;]" /></td></tr>
             <tr><td><code>input[type=&quot;url&quot;]</code></td><td><input type="url" aria-label="url" data-check="input[type=&quot;url&quot;]" /></td></tr>
-            <tr><td><code>input[type=&quot;date&quot;]</code></td><td><input type="date" aria-label="date" data-check="input[type=&quot;date&quot;]" /></td></tr>
-            <tr><td><code>input[type=&quot;time&quot;]</code></td><td><input type="time" aria-label="time" data-check="input[type=&quot;time&quot;]" /></td></tr>
-            <tr><td><code>input[type=&quot;datetime-local&quot;]</code></td><td><input type="datetime-local" aria-label="datetime-local" data-check="input[type=&quot;datetime-local&quot;]" /></td></tr>
-            <tr><td><code>input[type=&quot;month&quot;]</code></td><td><input type="month" aria-label="month" data-check="input[type=&quot;month&quot;]" /></td></tr>
-            <tr><td><code>input[type=&quot;week&quot;]</code></td><td><input type="week" aria-label="week" data-check="input[type=&quot;week&quot;]" /></td></tr>
+            <tr><td><code>input[type=&quot;date&quot;]</code></td><td><div class="kar-date-input"><input type="date" aria-label="date" data-check="input[type=&quot;date&quot;]" /></div></td></tr>
+            <tr><td><code>input[type=&quot;time&quot;]</code></td><td><div class="kar-date-input"><input type="time" aria-label="time" data-check="input[type=&quot;time&quot;]" /></div></td></tr>
+            <tr><td><code>input[type=&quot;datetime-local&quot;]</code></td><td><div class="kar-date-input"><input type="datetime-local" aria-label="datetime-local" data-check="input[type=&quot;datetime-local&quot;]" /></div></td></tr>
+            <tr><td><code>input[type=&quot;month&quot;]</code></td><td><div class="kar-date-input"><input type="month" aria-label="month" data-check="input[type=&quot;month&quot;]" /></div></td></tr>
+            <tr><td><code>input[type=&quot;week&quot;]</code></td><td><div class="kar-date-input"><input type="week" aria-label="week" data-check="input[type=&quot;week&quot;]" /></div></td></tr>
             <tr><td><code>input[type=&quot;color&quot;]</code></td><td><input type="color" aria-label="color" data-check="input[type=&quot;color&quot;]" /></td></tr>
             <tr><td><code>input[type=&quot;range&quot;]</code></td><td><input type="range" aria-label="range" data-check="input[type=&quot;range&quot;]" /></td></tr>
             <tr><td><code>input[type=&quot;checkbox&quot;]</code></td><td><input type="checkbox" aria-label="checkbox" data-check="input[type=&quot;checkbox&quot;]" /></td></tr>
