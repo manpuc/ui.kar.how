@@ -151,29 +151,29 @@
   <p>全部入りの CSS を 1 枚読み込むのが基本です。JS は要りません。</p>
   <h3>1. パッケージで入れる</h3>
   <p>npm に <code>@manpuc/karui</code> として公開しています。</p>
-  <div class="site-code">
+  <div class="site-code site-code--line">
 <pre>pnpm add @manpuc/karui</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
   <p>npm なら <code>npm install @manpuc/karui</code>、bun なら <code>bun add @manpuc/karui</code>、yarn なら <code>yarn add @manpuc/karui</code> です。CSS からはこの1行で読み込めます。</p>
-  <div class="site-code">
+  <div class="site-code site-code--line">
 <pre>@import "@manpuc/karui";</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
   <h3>2. CDN で読み込む</h3>
-  <div class="site-code">
+  <div class="site-code site-code--line">
 <pre>&lt;link rel="stylesheet" href="https://unpkg.com/@manpuc/karui@1.0.0/dist/karui.min.css"&gt;</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
   <h3>3. ファイルを直接置く</h3>
   <p><a href="./dist/karui.min.css" download>karui.min.css</a>（全部入り、gzip 約 11 KB）をダウンロードして読み込みます。非圧縮版は <a href="./dist/karui.css">karui.css</a>、ソース一式は <a href="https://github.com/manpuc/ui.kar.how">GitHub リポジトリ</a> にあります。</p>
-  <div class="site-code">
+  <div class="site-code site-code--line">
 <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
   <h3>3. クラスを付ける</h3>
   <p>適用したい範囲の要素に <code>kar-ui</code> クラスを付けます。通常は <code>body</code> で十分です。このクラスの中だけでスタイルが効くので、既存の CSS とは衝突しません。</p>
-  <div class="site-code">
+  <div class="site-code site-code--line">
 <pre>&lt;body class="kar-ui"&gt;</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>

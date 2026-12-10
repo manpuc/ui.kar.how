@@ -110,7 +110,10 @@ function cleanPreviewMarkup(html) {
 function wrapCodeBlocks(html) {
   return html.replace(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/g, (_, attrs, inner) => {
     const cleanAttrs = attrs.replace(/\s*style="margin-top:\s*var\(--kar-space-sm\)"/gi, '');
-    return `<div class="site-code">\n<pre${cleanAttrs}>${inner}</pre>\n<button type="button" class="site-copy" aria-label="Copy code">Copy</button>\n</div>`;
+    const plain = inner.replace(/<[^>]+>/g, '').trim();
+    const isSingleLine = plain.length > 0 && !plain.includes('\n');
+    const cls = isSingleLine ? 'site-code site-code--line' : 'site-code';
+    return `<div class="${cls}">\n<pre${cleanAttrs}>${inner}</pre>\n<button type="button" class="site-copy" aria-label="Copy code">Copy</button>\n</div>`;
   });
 }
 
@@ -361,9 +364,7 @@ console.log(x);</pre></td></tr>
     <table class="el-table">
           <thead><tr><th>Element</th><th>Example</th></tr></thead>
           <tbody>
-            <tr><td><code>table</code></td><td><table data-check="table"><tr><th>Head</th></tr><tr><td>Cell</td></tr></table>
-  </div>
-</section></td></tr>
+            <tr><td><code>table</code></td><td><table data-check="table"><tr><th>Head</th></tr><tr><td>Cell</td></tr></table></td></tr>
             <tr><td><code>caption</code></td><td><table><caption data-check="caption">Caption</caption><colgroup><col /><col /></colgroup><thead><tr><th>Head</th><th>Head</th></tr></thead><tbody><tr><td>Cell</td><td>Cell</td></tr></tbody><tfoot><tr><td>Foot</td><td>Foot</td></tr></tfoot></table></td></tr>
             <tr><td><code>th</code></td><td><table><caption>Caption</caption><colgroup><col /><col /></colgroup><thead><tr><th data-check="th">Head</th><th>Head</th></tr></thead><tbody><tr><td>Cell</td><td>Cell</td></tr></tbody><tfoot><tr><td>Foot</td><td>Foot</td></tr></tfoot></table></td></tr>
             <tr><td><code>tr</code></td><td><table><caption>Caption</caption><colgroup><col /><col /></colgroup><thead><tr><th>Head</th><th>Head</th></tr></thead><tbody><tr data-check="tr"><td>Cell</td><td>Cell</td></tr></tbody><tfoot><tr><td>Foot</td><td>Foot</td></tr></tfoot></table></td></tr>
@@ -374,6 +375,8 @@ console.log(x);</pre></td></tr>
             <tr><td><code>colgroup / col</code></td><td><table><colgroup data-check="colgroup / col"><col /></colgroup><tr><td>Cell</td></tr></table></td></tr>
           </tbody>
         </table>
+  </div>
+</section>
         <section class="site-section">
   <h2>Forms</h2>
   <div class="kar-table-wrap">

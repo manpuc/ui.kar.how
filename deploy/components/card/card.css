@@ -74,6 +74,8 @@
     /* Flush — no padding, for embedding raw content like tables or images */
 
     &.kar-card--flush {
+      overflow: hidden;
+
       & > .kar-card__body {
         padding: 0;
       }

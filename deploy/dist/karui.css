@@ -307,13 +307,12 @@
     align-items: center;
     gap: var(--kar-space-sm) var(--kar-space-md);
     padding: var(--kar-space-md);
-    background: var(--kar-color-subtle);
+    --_bg: color-mix(in srgb, var(--kar-tone) 6%, var(--kar-color-bg));
+    background: var(--_bg, var(--kar-color-subtle));
     border: none;
     border-radius: var(--kar-radius-container);
     color: var(--kar-color-fg);
     font-family: var(--kar-font-ui);
-    --_start: none;
-    --_accent: 3px solid var(--kar-tone);
     font-size: var(--kar-text-sm);
     line-height: var(--kar-line-height);
     & .kar-banner__content {
@@ -362,6 +361,7 @@
     &.kar-banner--sm {
       gap: var(--kar-space-xs) var(--kar-space-md);
       padding: var(--kar-space-sm) var(--kar-space-md);
+      border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
       font-size: var(--kar-text-sm);
       & .kar-banner__actions {
         gap: var(--kar-space-xs);
@@ -369,28 +369,35 @@
     }
     &:is(.kar-banner--borderless, .kar-banner--border-top, .kar-banner--border-bottom, .kar-banner--border-start, .kar-banner--border-end) {
       border: none;
-      --_start: none;
     }
     &.kar-banner--border-top {
       border-top: var(--kar-border-width) solid var(--kar-color-border);
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
     }
     &.kar-banner--border-bottom {
       border-bottom: var(--kar-border-width) solid var(--kar-color-border);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
     }
     &.kar-banner--border-start {
-      --_start: var(--kar-border-width) solid var(--kar-color-border);
+      border-inline-start: var(--kar-border-width) solid var(--kar-color-border);
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
     }
     &.kar-banner--border-end {
       border-inline-end: var(--kar-border-width) solid var(--kar-color-border);
-    }
-    &.kar-banner {
-      border-inline-start: var(--_accent, var(--_start));
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
     }
     &.kar-banner--top,
     &.kar-banner--bottom {
       position: sticky;
       z-index: 1;
       margin: 0;
+    }
+    &:is(.kar-banner--top, .kar-banner--bottom):not(.kar-banner--fixed) {
+      border-radius: 0;
     }
     &.kar-banner--top {
       top: var(--kar-banner-offset, 0);
@@ -442,6 +449,11 @@
   }
   .kar-banner--info {
     --kar-tone: var(--kar-color-info, var(--kar-color-fg));
+  }
+  @media (forced-colors: active) {
+    .kar-banner {
+      border: 1px solid CanvasText;
+    }
   }
 }
 
@@ -649,6 +661,7 @@
       }
     }
     &.kar-card--flush {
+      overflow: hidden;
       & > .kar-card__body {
         padding: 0;
       }
@@ -902,7 +915,7 @@
     user-select: none;
     list-style: none;
     font-weight: 500;
-    transition: background var(--kar-transition);
+    transition: color var(--kar-transition);
   }
   :where(.kar-ui) details > summary::-webkit-details-marker,
   .kar-details > summary::-webkit-details-marker {
@@ -924,7 +937,7 @@
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
     mask-position: center;
-    transition: transform var(--kar-transition);
+    transition: transform var(--kar-transition-slow);
   }
   :where(.kar-ui) details > summary:where(:hover),
   .kar-details > summary:hover {
@@ -950,11 +963,21 @@
   :where(.kar-ui) details.kar-details--borderless,
   .kar-details.kar-details--borderless {
     border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+  :where(.kar-ui) details.kar-details--borderless > summary,
+  .kar-details.kar-details--borderless > summary {
+    padding: var(--kar-space-sm) 0;
   }
   :where(.kar-ui) details.kar-details--borderless:where([open])::details-content,
   .kar-details.kar-details--borderless[open]::details-content {
     border-top: none;
-    padding-inline-start: calc(1em + var(--kar-space-sm));
+    padding: var(--kar-space-sm) 0 var(--kar-space-md) calc(1em + var(--kar-space-sm));
+  }
+  :where(.kar-ui) details.kar-details--sm,
+  .kar-details.kar-details--sm {
+    border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
   }
   :where(.kar-ui) details.kar-details--sm > summary,
   .kar-details.kar-details--sm > summary {
@@ -993,6 +1016,53 @@
     padding: var(--kar-space-sm) 0 var(--kar-space-md);
     border-top: none;
     border-bottom: none;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    :where(.kar-ui) details,
+    .kar-details {
+      interpolate-size: allow-keywords;
+    }
+    :where(.kar-ui) details::details-content,
+    .kar-details::details-content {
+      box-sizing: border-box;
+      display: block;
+      overflow: hidden;
+      block-size: 0;
+      padding-block: 0;
+      padding-inline: var(--kar-space-md);
+      opacity: 0;
+      transition:
+        block-size var(--kar-transition-slow),
+        padding-block var(--kar-transition-slow),
+        opacity var(--kar-transition-slow),
+        content-visibility var(--kar-transition-slow) allow-discrete;
+    }
+    :where(.kar-ui) details:where([open])::details-content,
+    .kar-details[open]::details-content {
+      block-size: auto;
+      padding-block: var(--kar-space-md);
+      opacity: 1;
+    }
+    :where(.kar-ui) details.kar-details--borderless::details-content,
+    .kar-details.kar-details--borderless::details-content {
+      padding-inline: calc(1em + var(--kar-space-sm)) 0;
+    }
+    :where(.kar-ui) details.kar-details--borderless:where([open])::details-content,
+    .kar-details.kar-details--borderless[open]::details-content {
+      padding-block: var(--kar-space-sm) var(--kar-space-md);
+    }
+    :where(.kar-ui) details.kar-details--sm:where([open])::details-content,
+    .kar-details.kar-details--sm[open]::details-content {
+      padding-block: var(--kar-space-sm);
+    }
+    :where(.kar-ui) details.kar-details--section::details-content,
+    .kar-details.kar-details--section::details-content {
+      padding-inline: 0;
+    }
+    :where(.kar-ui) details.kar-details--section:where([open])::details-content,
+    .kar-details.kar-details--section[open]::details-content {
+      padding-block: var(--kar-space-sm) var(--kar-space-md);
+    }
   }
   @media (forced-colors: active) {
     :where(.kar-ui) details > summary::before,
@@ -1352,13 +1422,14 @@
     width: 100%;
     color: var(--kar-color-muted);
     cursor: pointer;
-    padding: var(--kar-space-sm);
+    --_pad: var(--kar-space-sm);
+    padding: var(--_pad);
     font-family: var(--kar-font-ui);
     font-size: var(--kar-text-base);
     line-height: var(--kar-line-height);
     background-color: var(--kar-color-fill);
     border: none;
-    border-radius: var(--kar-radius);
+    border-radius: calc(0.5em * var(--kar-line-height) + var(--kar-space-xs) + var(--_pad));
     transition: box-shadow var(--kar-transition);
   }
   :where(.kar-ui) input:where([type=file]:focus),
@@ -1419,6 +1490,7 @@
     box-shadow: none;
   }
   .kar-input--borderless:where([type=file]) {
+    --_pad: 0px;
     padding: 0;
   }
   .kar-input--borderless:where([type=file]):focus-visible {
@@ -2601,10 +2673,6 @@
     padding: var(--kar-space-sm) var(--kar-space-md);
     border: var(--kar-border-width) solid var(--kar-color-border);
   }
-  :where(.kar-ui) tbody tr:where(:hover),
-  .kar-table tbody tr:hover {
-    background: var(--kar-color-fill-strong);
-  }
   :where(.kar-ui) table.kar-table--striped tbody tr:where(:nth-child(odd)),
   .kar-table.kar-table--striped tbody tr:nth-child(odd) {
     background: var(--kar-color-subtle);
@@ -2741,7 +2809,7 @@
       & .kar-tabs__list {
         background: var(--kar-color-subtle);
         padding: var(--kar-space-xs);
-        border-radius: 9999px;
+        border-radius: calc(0.5em * var(--kar-line-height) + var(--kar-space-xs) * 2);
         width: fit-content;
       }
       & .kar-tabs__tab {
@@ -2774,6 +2842,9 @@
       }
     }
     &.kar-tabs--sm {
+      & .kar-tabs__list {
+        font-size: var(--kar-text-sm);
+      }
       & .kar-tabs__tab {
         padding: var(--kar-space-xs) var(--kar-space-md);
         font-size: var(--kar-text-sm);
@@ -2904,10 +2975,9 @@
     align-items: center;
     gap: var(--kar-space-sm);
     padding: var(--kar-space-sm) var(--kar-space-md);
-    background: var(--kar-color-subtle);
+    --_bg: color-mix(in srgb, var(--kar-tone) 6%, var(--kar-color-bg));
+    background: var(--_bg, var(--kar-color-subtle));
     border: none;
-    --_accent: 3px solid var(--kar-tone);
-    border-inline-start: var(--_accent, none);
     border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
     color: var(--kar-color-fg);
     font-family: var(--kar-font-ui);
@@ -2974,7 +3044,6 @@
   @media (forced-colors: active) {
     .kar-toast {
       border: 1px solid CanvasText;
-      border-inline-start: var(--_accent, 1px solid CanvasText);
     }
   }
 }
@@ -3036,7 +3105,7 @@
     &.kar-toolbar--bordered {
       padding: var(--kar-space-sm);
       border: var(--kar-border-width) solid var(--kar-color-border);
-      border-radius: var(--kar-radius);
+      border-radius: calc(max(var(--kar-radius-inner), 0.5em * var(--kar-line-height) + var(--kar-space-xs)) + var(--kar-space-sm));
       background: var(--kar-color-bg);
     }
   }
