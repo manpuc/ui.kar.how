@@ -22,6 +22,29 @@
     height: fit-content;
   }
 
+  :where(.kar-ui) dialog:where(:not(.kar-drawer)),
+  .kar-dialog {
+    /* Closed state (exit animation target) */
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+    transition:
+      opacity var(--kar-transition-slow),
+      transform var(--kar-transition-slow),
+      overlay var(--kar-transition-slow) allow-discrete,
+      display var(--kar-transition-slow) allow-discrete;
+  }
+
+  :where(.kar-ui) dialog:where([open]:not(.kar-drawer)),
+  .kar-dialog[open] {
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(0.25rem) scale(0.98);
+    }
+  }
+
   /* A bare dialog (no class, no .kar-dialog__ parts) has nothing to pad it,
      so it gets padding of its own, and its children get flow spacing (see
      typography). Give it a class, or build it from the parts, and the
@@ -31,9 +54,23 @@
     padding: var(--kar-space-md);
   }
 
-  :where(.kar-ui) dialog::backdrop,
+  :where(.kar-ui) dialog:where(:not(.kar-drawer))::backdrop,
   .kar-dialog::backdrop {
     background: var(--kar-backdrop);
+    opacity: 0;
+    transition:
+      opacity var(--kar-transition-slow),
+      overlay var(--kar-transition-slow) allow-discrete,
+      display var(--kar-transition-slow) allow-discrete;
+  }
+
+  :where(.kar-ui) dialog:where([open]:not(.kar-drawer))::backdrop,
+  .kar-dialog[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
   }
 
   /* Dialog Header */

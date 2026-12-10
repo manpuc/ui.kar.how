@@ -1025,29 +1025,32 @@
     border-top: none;
     border-bottom: none;
   }
-  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  @supports selector(::details-content) {
     :where(.kar-ui) details,
     .kar-details {
-      interpolate-size: allow-keywords;
+      display: grid;
+      grid-template-rows: auto 0fr;
+      transition: grid-template-rows var(--kar-transition-slow);
+    }
+    :where(.kar-ui) details:where([open]),
+    .kar-details[open] {
+      grid-template-rows: auto 1fr;
     }
     :where(.kar-ui) details::details-content,
     .kar-details::details-content {
       box-sizing: border-box;
-      display: block;
-      overflow: hidden;
-      block-size: 0;
+      min-height: 0;
+      overflow: clip;
       padding-block: 0;
       padding-inline: var(--kar-space-md);
       opacity: 0;
       transition:
-        block-size var(--kar-transition-slow),
         padding-block var(--kar-transition-slow),
         opacity var(--kar-transition-slow),
         content-visibility var(--kar-transition-slow) allow-discrete;
     }
     :where(.kar-ui) details:where([open])::details-content,
     .kar-details[open]::details-content {
-      block-size: auto;
       padding-block: 0 var(--kar-space-md);
       opacity: 1;
     }
@@ -1112,12 +1115,43 @@
     width: fit-content;
     height: fit-content;
   }
+  :where(.kar-ui) dialog:where(:not(.kar-drawer)),
+  .kar-dialog {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+    transition:
+      opacity var(--kar-transition-slow),
+      transform var(--kar-transition-slow),
+      overlay var(--kar-transition-slow) allow-discrete,
+      display var(--kar-transition-slow) allow-discrete;
+  }
+  :where(.kar-ui) dialog:where([open]:not(.kar-drawer)),
+  .kar-dialog[open] {
+    opacity: 1;
+    transform: none;
+    @starting-style {
+      opacity: 0;
+      transform: translateY(0.25rem) scale(0.98);
+    }
+  }
   :where(.kar-ui) dialog:where(:not([class], [style], :has(> [class*=kar-dialog__]))) {
     padding: var(--kar-space-md);
   }
-  :where(.kar-ui) dialog::backdrop,
+  :where(.kar-ui) dialog:where(:not(.kar-drawer))::backdrop,
   .kar-dialog::backdrop {
     background: var(--kar-backdrop);
+    opacity: 0;
+    transition:
+      opacity var(--kar-transition-slow),
+      overlay var(--kar-transition-slow) allow-discrete,
+      display var(--kar-transition-slow) allow-discrete;
+  }
+  :where(.kar-ui) dialog:where([open]:not(.kar-drawer))::backdrop,
+  .kar-dialog[open]::backdrop {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
   }
   :where(.kar-ui) dialog .kar-dialog__header,
   .kar-dialog .kar-dialog__header {
@@ -1957,6 +1991,22 @@
     inset: 0;
     width: fit-content;
     height: fit-content;
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+    transition:
+      opacity var(--kar-transition-slow),
+      transform var(--kar-transition-slow),
+      overlay var(--kar-transition-slow) allow-discrete,
+      display var(--kar-transition-slow) allow-discrete;
+  }
+  :where(.kar-ui) :where([popover]:popover-open),
+  .kar-popover:popover-open {
+    opacity: 1;
+    transform: none;
+    @starting-style {
+      opacity: 0;
+      transform: translateY(0.25rem) scale(0.98);
+    }
   }
   @supports (position-area: bottom) {
     :where(.kar-ui) [popover].kar-popover--anchored,
