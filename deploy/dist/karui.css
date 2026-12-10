@@ -902,6 +902,61 @@
   .kar-input:where(:disabled)::-webkit-calendar-picker-indicator {
     cursor: not-allowed;
   }
+  .kar-date-input {
+    position: relative;
+    display: block;
+    width: 100%;
+    font-size: var(--kar-text-base);
+    & > input {
+      padding-inline-end: calc(var(--kar-space-5) + 1em + var(--kar-space-sm));
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: var(--kar-space-5);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1em;
+      height: 1em;
+      background-color: var(--kar-color-muted);
+      pointer-events: none;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      transition: background-color var(--kar-transition);
+    }
+    &:has(> input[type=time])::after {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+    }
+    &:has(> input:enabled):hover::after {
+      background-color: var(--kar-color-fg);
+    }
+    &:has(> input:disabled)::after {
+      opacity: var(--kar-disabled-opacity);
+    }
+    & > input::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset-inline-end: calc(var(--kar-space-5) - var(--kar-space-sm));
+      top: 0;
+      width: calc(1em + 2 * var(--kar-space-sm));
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    .kar-date-input::after {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
 }
 
 /* components/details/details.css */
