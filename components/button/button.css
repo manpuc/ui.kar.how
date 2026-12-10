@@ -100,7 +100,7 @@
   :where(.kar-ui) input.kar-button--sm,
   .kar-button--sm {
     padding: var(--kar-space-xs) var(--kar-space-4);
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
   }
 
   :where(.kar-ui) input.kar-button--lg,

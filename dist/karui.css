@@ -187,7 +187,7 @@
     &.kar-avatar--sm {
       width: 2rem;
       height: 2rem;
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem;
     }
     &.kar-avatar--lg {
       width: 3.5rem;
@@ -224,7 +224,7 @@
     justify-content: center;
     min-width: 1.6em;
     padding: 0.25em 1em;
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
     font-family: var(--kar-font-ui);
     line-height: 1;
     border-radius: 9999px;
@@ -264,7 +264,7 @@
       padding: 0.2em 1em;
     }
     &.kar-badge--lg {
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem;
       padding: 0.3em 1em;
     }
     &.kar-badge--top-end {
@@ -313,7 +313,7 @@
     border-radius: var(--kar-radius-container);
     color: var(--kar-color-fg);
     font-family: var(--kar-font-ui);
-    font-size: var(--kar-text-sm);
+    font-size: var(--kar-text-base);
     line-height: var(--kar-line-height);
     & .kar-banner__content {
       flex: 1 1 16rem;
@@ -362,7 +362,7 @@
       gap: var(--kar-space-xs) var(--kar-space-md);
       padding: var(--kar-space-sm) var(--kar-space-md);
       border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem;
       & .kar-banner__actions {
         gap: var(--kar-space-xs);
       }
@@ -468,7 +468,7 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      font-size: var(--kar-text-sm);
+      font-size: var(--kar-text-base);
       font-family: var(--kar-font-ui);
     }
     & li {
@@ -500,7 +500,7 @@
     &.kar-breadcrumbs--sm {
       & ol {
         gap: calc(var(--kar-space-xs) * 0.5);
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem;
       }
       & li {
         gap: calc(var(--kar-space-xs) * 0.5);
@@ -578,7 +578,7 @@
   :where(.kar-ui) input.kar-button--sm,
   .kar-button--sm {
     padding: var(--kar-space-xs) var(--kar-space-4);
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
   }
   :where(.kar-ui) input.kar-button--lg,
   .kar-button--lg {
@@ -875,7 +875,7 @@
   :where(.kar-ui) code,
   .kar-code {
     font-family: var(--kar-font-mono);
-    font-size: 0.875em;
+    font-size: max(0.875em, 0.875rem);
     background: var(--kar-color-subtle);
     border: none;
     border-radius: var(--kar-radius);
@@ -1968,7 +1968,7 @@
   .kar-popover.kar-popover--sm {
     border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
     padding: var(--kar-space-sm) var(--kar-space-md);
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
   }
   :where(.kar-ui) [popover].kar-popover--lg,
   .kar-popover.kar-popover--lg {
@@ -2438,24 +2438,40 @@
     }
   }
   .kar-spinner {
+    --_bw: 2px;
+    --_o: calc((50% - var(--_bw) / 2) * 0.7071);
+    --_mask:
+      conic-gradient(
+        #000 0 45deg,
+        transparent 45deg 135deg,
+        #000 135deg),
+      radial-gradient(
+        circle calc(var(--_bw) / 2) at calc(50% + var(--_o)) calc(50% - var(--_o)),
+        #000 calc(100% - 0.5px),
+        transparent calc(100% + 0.5px)),
+      radial-gradient(
+        circle calc(var(--_bw) / 2) at calc(50% + var(--_o)) calc(50% + var(--_o)),
+        #000 calc(100% - 0.5px),
+        transparent calc(100% + 0.5px));
     display: inline-block;
     width: 1.25em;
     height: 1.25em;
-    border: 2px solid currentColor;
-    border-right-color: transparent;
+    border: var(--_bw) solid currentColor;
     border-radius: 50%;
+    -webkit-mask: var(--_mask);
+    mask: var(--_mask);
     animation: kar-spin 0.6s linear infinite;
     vertical-align: middle;
     flex-shrink: 0;
     &.kar-spinner--sm {
       width: 0.875em;
       height: 0.875em;
-      border-width: 1.5px;
+      --_bw: 1.5px;
     }
     &.kar-spinner--lg {
       width: 2em;
       height: 2em;
-      border-width: 3px;
+      --_bw: 3px;
     }
   }
   @media (forced-colors: active) {
@@ -2503,7 +2519,7 @@
       align-items: center;
       justify-content: center;
       border: none;
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem;
       font-weight: 600;
       background: var(--kar-color-fill);
       color: var(--kar-color-fg);
@@ -2516,7 +2532,7 @@
     }
     & .kar-stepper__label {
       margin-top: var(--kar-space-xs);
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem;
       color: var(--kar-color-fg);
       padding: 0 var(--kar-space-xs);
       transition: color var(--kar-transition);
@@ -2553,10 +2569,10 @@
       & .kar-stepper__indicator {
         width: 1.5rem;
         height: 1.5rem;
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem;
       }
       & .kar-stepper__label {
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem;
       }
       & .kar-stepper__step:not(:last-child)::after {
         top: 0.75rem;
@@ -2676,13 +2692,13 @@
     caption-side: top;
     padding-block-end: var(--kar-space-sm);
     text-align: start;
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
     color: var(--kar-color-muted);
   }
   :where(.kar-ui) th,
   .kar-table th {
     text-align: start;
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -2903,11 +2919,11 @@
     }
     &.kar-tabs--sm {
       & .kar-tabs__list {
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem;
       }
       & .kar-tabs__tab {
         padding: var(--kar-space-xs) var(--kar-space-md);
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem;
       }
       & .kar-tabs__panel {
         padding: var(--kar-space-sm) 0;
@@ -2943,7 +2959,7 @@
     align-items: center;
     gap: var(--kar-space-xs);
     padding: 0.25em 1em;
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
     line-height: 1;
     background: var(--kar-color-fill);
     border: none;
@@ -2969,7 +2985,7 @@
       --_tone-subtle: var(--kar-color-subtle);
     }
     &.kar-tag--sm {
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem;
       padding: 0.1875em 1em;
     }
     &.kar-tag--lg {
@@ -3041,7 +3057,7 @@
     border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
     color: var(--kar-color-fg);
     font-family: var(--kar-font-ui);
-    font-size: var(--kar-text-sm);
+    font-size: var(--kar-text-base);
     line-height: var(--kar-line-height);
     transition: opacity var(--kar-transition-slow), visibility var(--kar-transition-slow);
     &[data-state=visible] {
@@ -3116,7 +3132,7 @@
     align-items: center;
     gap: var(--kar-space-sm);
     font-family: var(--kar-font-ui);
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
     & .kar-toolbar__group {
       display: flex;
       flex-wrap: wrap;
@@ -3179,7 +3195,7 @@
     border-radius: var(--kar-radius);
     background: var(--kar-color-fg);
     color: var(--kar-color-bg);
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
     box-shadow: var(--kar-shadow-sm);
     max-width: 16rem;
     text-align: center;
@@ -3282,7 +3298,7 @@
   }
   :where(.kar-ui) h6,
   .kar-h6 {
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
   }
   :where(.kar-ui) p,
   .kar-p {
@@ -3291,7 +3307,7 @@
   }
   :where(.kar-ui) p.kar-p--sm,
   .kar-p--sm {
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
   }
   :where(.kar-ui) p.kar-p--lg,
   .kar-p--lg {
@@ -3321,7 +3337,7 @@
   }
   :where(.kar-ui) small,
   .kar-small {
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
   }
   :where(.kar-ui) mark,
   .kar-mark {
@@ -3456,7 +3472,7 @@
     margin-block-start: var(--kar-space-sm);
   }
   :where(.kar-ui) figcaption {
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem;
     color: var(--kar-color-muted);
   }
   :where(.kar-ui) figure > * + * {

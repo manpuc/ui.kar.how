@@ -15,7 +15,7 @@
     border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
     color: var(--kar-color-fg);
     font-family: var(--kar-font-ui);
-    font-size: var(--kar-text-sm);
+    font-size: var(--kar-text-base);
     line-height: var(--kar-line-height);
     transition:
       opacity var(--kar-transition-slow),

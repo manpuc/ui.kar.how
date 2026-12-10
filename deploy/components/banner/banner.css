@@ -16,7 +16,7 @@
     border-radius: var(--kar-radius-container);
     color: var(--kar-color-fg);
     font-family: var(--kar-font-ui);
-    font-size: var(--kar-text-sm);
+    font-size: var(--kar-text-base);
     line-height: var(--kar-line-height);
 
     /* Content (grows to fill, pushes actions to the end) */
@@ -88,7 +88,7 @@
       gap: var(--kar-space-xs) var(--kar-space-md);
       padding: var(--kar-space-sm) var(--kar-space-md);
       border-radius: calc(var(--kar-radius-inner) + var(--kar-space-sm));
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem; /* readability floor: 14px */
 
       & .kar-banner__actions {
         gap: var(--kar-space-xs);

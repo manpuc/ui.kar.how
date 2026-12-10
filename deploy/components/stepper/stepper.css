@@ -47,7 +47,7 @@
       align-items: center;
       justify-content: center;
       border: none;
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem; /* readability floor: 14px */
       font-weight: 600;
       background: var(--kar-color-fill);
       color: var(--kar-color-fg);
@@ -63,7 +63,7 @@
 
     & .kar-stepper__label {
       margin-top: var(--kar-space-xs);
-      font-size: var(--kar-text-sm);
+      font-size: 0.875rem; /* readability floor: 14px */
       color: var(--kar-color-fg);
       padding: 0 var(--kar-space-xs);
       transition: color var(--kar-transition);
@@ -112,11 +112,11 @@
       & .kar-stepper__indicator {
         width: 1.5rem;
         height: 1.5rem;
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem; /* readability floor: 14px */
       }
 
       & .kar-stepper__label {
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem; /* readability floor: 14px */
       }
 
       & .kar-stepper__step:not(:last-child)::after {

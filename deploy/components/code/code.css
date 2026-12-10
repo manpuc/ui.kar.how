@@ -4,7 +4,7 @@
   :where(.kar-ui) code,
   .kar-code {
     font-family: var(--kar-font-mono);
-    font-size: 0.875em;
+    font-size: max(0.875em, 0.875rem); /* readability floor: 14px */
     background: var(--kar-color-subtle);
     border: none;
     border-radius: var(--kar-radius);

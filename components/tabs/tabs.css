@@ -141,12 +141,12 @@
 
     &.kar-tabs--sm {
       & .kar-tabs__list {
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem; /* readability floor: 14px */
       }
 
       & .kar-tabs__tab {
         padding: var(--kar-space-xs) var(--kar-space-md);
-        font-size: var(--kar-text-sm);
+        font-size: 0.875rem; /* readability floor: 14px */
       }
 
       & .kar-tabs__panel {

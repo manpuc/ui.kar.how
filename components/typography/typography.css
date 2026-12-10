@@ -90,7 +90,7 @@
 
   :where(.kar-ui) h6,
   .kar-h6 {
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
   }
 
   /* Paragraph — inherits size and colour, so text inside components that set
@@ -104,7 +104,7 @@
 
   :where(.kar-ui) p.kar-p--sm,
   .kar-p--sm {
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
   }
 
   :where(.kar-ui) p.kar-p--lg,
@@ -152,7 +152,7 @@
 
   :where(.kar-ui) small,
   .kar-small {
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
   }
 
   /* Mark / Highlight */
@@ -342,7 +342,7 @@
   /* Figure: a small muted caption, close to what it captions */
 
   :where(.kar-ui) figcaption {
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
     color: var(--kar-color-muted);
   }
 

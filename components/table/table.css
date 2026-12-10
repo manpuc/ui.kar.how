@@ -18,14 +18,14 @@
     caption-side: top;
     padding-block-end: var(--kar-space-sm);
     text-align: start;
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
     color: var(--kar-color-muted);
   }
 
   :where(.kar-ui) th,
   .kar-table th {
     text-align: start;
-    font-size: var(--kar-text-sm);
+    font-size: 0.875rem; /* readability floor: 14px */
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
