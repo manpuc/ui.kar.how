@@ -37,7 +37,8 @@ behaviour you own (switching tabs, showing a toast, revealing a password).
 6. Put your own layout CSS outside any cascade layer; it always wins.
 7. Every `<input>` takes the same class, `.kar-input`, and is styled by its
    `type`. A checkbox with `role="switch"` is drawn as a toggle. Labels need no
-   class. Password (`.kar-password-input`) and OTP (`.kar-otp-input`) use wrappers.
+   class. Password (`.kar-password-input`), OTP (`.kar-otp-input`), and
+   date/time (`.kar-date-input`, for a unified calendar/clock icon) use wrappers.
 
 ## Type scale — silver ratio (CHANGED from upstream)
 

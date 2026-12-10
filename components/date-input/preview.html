@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="../input/input.css" />
     <link rel="stylesheet" href="date-input.css" />
     <style>
-      .kar-table input {
+      .kar-table .kar-date-input {
         max-width: 16rem;
       }
     </style>
@@ -32,31 +32,41 @@
           <tr>
             <td><span class="class-name">type="date"</span></td>
             <td>
-              <input type="date" class="kar-input" aria-label="Date example" />
+              <div class="kar-date-input">
+                <input type="date" class="kar-input" aria-label="Date example" />
+              </div>
             </td>
           </tr>
           <tr>
             <td><span class="class-name">type="time"</span></td>
             <td>
-              <input type="time" class="kar-input" aria-label="Time example" />
+              <div class="kar-date-input">
+                <input type="time" class="kar-input" aria-label="Time example" />
+              </div>
             </td>
           </tr>
           <tr>
             <td><span class="class-name">type="datetime-local"</span></td>
             <td>
-              <input type="datetime-local" class="kar-input" aria-label="Date and time example" />
+              <div class="kar-date-input">
+                <input type="datetime-local" class="kar-input" aria-label="Date and time example" />
+              </div>
             </td>
           </tr>
           <tr>
             <td><span class="class-name">type="month"</span></td>
             <td>
-              <input type="month" class="kar-input" aria-label="Month example" />
+              <div class="kar-date-input">
+                <input type="month" class="kar-input" aria-label="Month example" />
+              </div>
             </td>
           </tr>
           <tr>
             <td><span class="class-name">type="week"</span></td>
             <td>
-              <input type="week" class="kar-input" aria-label="Week example" />
+              <div class="kar-date-input">
+                <input type="week" class="kar-input" aria-label="Week example" />
+              </div>
             </td>
           </tr>
         </tbody>
@@ -76,25 +86,33 @@
           <tr>
             <td><span class="class-name">value</span></td>
             <td>
-              <input type="date" class="kar-input" value="2026-10-16" aria-label="Date example" />
+              <div class="kar-date-input">
+                <input type="date" class="kar-input" value="2026-10-16" aria-label="Date example" />
+              </div>
             </td>
           </tr>
           <tr>
             <td><span class="class-name">min</span> <span class="class-name">max</span></td>
             <td>
-              <input type="date" class="kar-input" min="2026-10-01" max="2026-10-31" aria-label="Date example" />
+              <div class="kar-date-input">
+                <input type="date" class="kar-input" min="2026-10-01" max="2026-10-31" aria-label="Date example" />
+              </div>
             </td>
           </tr>
           <tr>
             <td><span class="class-name">aria-invalid="true"</span></td>
             <td>
-              <input type="date" class="kar-input" value="2026-10-16" aria-invalid="true" aria-label="Date example" />
+              <div class="kar-date-input">
+                <input type="date" class="kar-input" value="2026-10-16" aria-invalid="true" aria-label="Date example" />
+              </div>
             </td>
           </tr>
           <tr>
             <td><span class="class-name">disabled</span></td>
             <td>
-              <input type="time" class="kar-input" value="09:30" disabled aria-label="Time example" />
+              <div class="kar-date-input">
+                <input type="time" class="kar-input" value="09:30" disabled aria-label="Time example" />
+              </div>
             </td>
           </tr>
         </tbody>
@@ -102,21 +120,39 @@
     </div>
 
     <p class="footnote">
-      <strong>The class is optional inside <code class="kar-code">.kar-ui</code>.</strong> A bare <code class="kar-code">&lt;input type="date"&gt;</code> there gets the same styles.
-      These are the browser's own pickers. KarUI styles the field to match the other inputs; the calendar or clock that opens
-      is drawn by the browser and follows <code class="kar-code">color-scheme</code>.
+      <strong>Wrap the field in <code class="kar-code">.kar-date-input</code> for the same icon everywhere.</strong>
+      Browsers draw the in-field icon themselves, or not at all — iOS Safari shows an empty field with no icon.
+      The wrapper draws KarUI's own calendar (a clock for <code class="kar-code">type="time"</code>) instead.
+      Without the wrapper the field still works, with the browser's own icon or none.
+      The class on the field is optional inside <code class="kar-code">.kar-ui</code>.
+      The picker that opens is still the browser's own and follows <code class="kar-code">color-scheme</code>.
     </p>
 
     <div class="code-section">
       <div class="code-section-header">Usage</div>
-      <pre class="kar-pre"><code>&lt;input type="date" class="kar-input" /&gt;
-&lt;input type="time" class="kar-input" /&gt;
-&lt;input type="datetime-local" class="kar-input" /&gt;
-&lt;input type="month" class="kar-input" /&gt;
-&lt;input type="week" class="kar-input" /&gt;
+      <pre class="kar-pre"><code>&lt;div class="kar-date-input"&gt;
+  &lt;input type="date" class="kar-input" /&gt;
+&lt;/div&gt;
+&lt;div class="kar-date-input"&gt;
+  &lt;input type="time" class="kar-input" /&gt;
+&lt;/div&gt;
+&lt;div class="kar-date-input"&gt;
+  &lt;input type="datetime-local" class="kar-input" /&gt;
+&lt;/div&gt;
+&lt;div class="kar-date-input"&gt;
+  &lt;input type="month" class="kar-input" /&gt;
+&lt;/div&gt;
+&lt;div class="kar-date-input"&gt;
+  &lt;input type="week" class="kar-input" /&gt;
+&lt;/div&gt;
 
 &lt;!-- Limit the range --&gt;
-&lt;input type="date" class="kar-input" min="2026-10-01" max="2026-10-31" /&gt;</code></pre>
+&lt;div class="kar-date-input"&gt;
+  &lt;input type="date" class="kar-input" min="2026-10-01" max="2026-10-31" /&gt;
+&lt;/div&gt;
+
+&lt;!-- Without the wrapper: the browser's own icon, or none --&gt;
+&lt;input type="date" class="kar-input" /&gt;</code></pre>
     </div>
   </body>
 </html>
