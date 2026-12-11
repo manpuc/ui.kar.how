@@ -9,7 +9,8 @@
         "index.css",
         "llms.txt",
         "LICENSE",
-        "README.md"
+        "README.md",
+        "COMPATIBILITY.md"
     ],
     "homepage": "https://ui.kar.how",
     "keywords": [
@@ -33,7 +34,7 @@
         "site": "node scripts/build-css.mjs && node scripts/build-site.mjs && node scripts/build-site.mjs --deploy"
     },
     "style": "dist/karui.min.css",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "devDependencies": {
         "esbuild": "0.28.2"
     }

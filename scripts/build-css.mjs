@@ -18,6 +18,8 @@ const outputs = await Promise.all(bundles.flatMap(({ name, entry }) =>
       entryPoints: [entry],
       outfile,
       bundle: true,
+      // Lower nesting for browsers that gained layers before nesting.
+      supported: { nesting: false },
       minify,
       write: false,
     });

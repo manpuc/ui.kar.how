@@ -13,48 +13,47 @@
     color: var(--kar-color-fg);
     /* No shadow: a floating surface takes the strongest step instead. */
     background: var(--kar-color-fill-strong);
-
-    /* Default: centered on page */
-    margin: auto;
-    position: fixed;
-    inset: 0;
-    width: fit-content;
-    height: fit-content;
-
-    /* Closed state (exit animation target) */
-    opacity: 0;
-    transform: translateY(0.25rem) scale(0.98);
-    transition:
-      opacity var(--kar-transition-slow),
-      transform var(--kar-transition-slow),
-      overlay var(--kar-transition-slow) allow-discrete,
-      display var(--kar-transition-slow) allow-discrete;
   }
 
-  :where(.kar-ui) :where([popover]:popover-open),
-  .kar-popover:popover-open {
-    opacity: 1;
-    transform: none;
-
-    @starting-style {
+  /* Without Popover API support, leave the content visible in document flow. */
+  @supports selector(:popover-open) {
+    :where(.kar-ui) :where([popover]),
+    .kar-popover {
+      margin: auto;
+      position: fixed;
+      inset: 0;
+      width: fit-content;
+      height: fit-content;
       opacity: 0;
       transform: translateY(0.25rem) scale(0.98);
+      transition:
+        opacity var(--kar-transition-slow),
+        transform var(--kar-transition-slow),
+        overlay var(--kar-transition-slow) allow-discrete,
+        display var(--kar-transition-slow) allow-discrete;
     }
-  }
 
-  /* Anchored positioning - use with anchor="" HTML attribute.
-     Guarded so browsers without CSS anchor positioning (Baseline Chrome 129 /
-     Firefox 147 / Safari 26) keep the centered default above instead of
-     mispositioning. */
+    :where(.kar-ui) :where([popover]:popover-open),
+    .kar-popover:popover-open {
+      opacity: 1;
+      transform: none;
 
-  @supports (position-area: bottom) {
-    :where(.kar-ui) [popover].kar-popover--anchored,
-    .kar-popover.kar-popover--anchored {
-      position: absolute;
-      inset: unset;
-      margin: 0;
-      position-area: bottom;
-      margin-top: var(--kar-space-xs);
+      @starting-style {
+        opacity: 0;
+        transform: translateY(0.25rem) scale(0.98);
+      }
+    }
+
+    /* The native popovertarget invoker is the implicit anchor. */
+    @supports (position-area: bottom) {
+      :where(.kar-ui) [popover].kar-popover--anchored,
+      .kar-popover.kar-popover--anchored {
+        position: absolute;
+        inset: unset;
+        margin: 0;
+        position-area: bottom;
+        margin-top: var(--kar-space-xs);
+      }
     }
   }
 

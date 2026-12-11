@@ -148,7 +148,7 @@ document.addEventListener('click', async e => {
 });
 </script>`;
 
-function page({ title, pageTitle, desc, headerExtra = '', content, extraScripts = '', current, pager = null, depth }) {
+function page({ title, pageTitle, desc, headerExtra = '', content, extraScripts = '', current, pager = null, depth, lang = 'ja' }) {
   const up = depth === 0 ? '.' : '..';
   const lib = isDeploy ? (depth === 0 ? '.' : '..') : (depth === 0 ? '..' : '../..');
   const fallbackScript = commandFallbackPages.has(current)
@@ -165,6 +165,7 @@ function page({ title, pageTitle, desc, headerExtra = '', content, extraScripts 
         <a href="${up}/index.html"${navCurrent('index')}>Introduction</a>
         <a href="${up}/theme.html"${navCurrent('theme')}>Theme</a>
         <a href="${up}/elements.html"${navCurrent('elements')}>Elements</a>
+        <a href="${up}/compatibility.html"${navCurrent('compatibility')}>Compatibility</a>
         <a href="${lib}/llms.txt">llms.txt</a>
       </div>
     </div>
@@ -185,25 +186,25 @@ function page({ title, pageTitle, desc, headerExtra = '', content, extraScripts 
     </nav>`
     : '';
 
-  const footer = `<footer class="site-footer">
-  ${pagerHtml}
+  const footer = `<footer class="site-footer">${pagerHtml ? "\n  " + pagerHtml : ""}
   <div class="site-footer-links">
     <a href="${up}/index.html">KarUI</a>
     <a href="${up}/theme.html">Theme</a>
     <a href="${up}/elements.html">Elements</a>
+    <a href="${up}/compatibility.html">Compatibility</a>
     <a href="${lib}/llms.txt">llms.txt</a>
     <a href="${lib}/LICENSE">MIT License</a>
   </div>
 </footer>`;
 
   return `<!doctype html>
-<html lang="ja">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="${up}/favicon.svg" type="image/svg+xml">
 <title>${escapeHtml(pageTitle || `${title} — KarUI`)}</title>
-<link rel="stylesheet" href="${lib}/index.css">
+<link rel="stylesheet" href="${lib}/dist/karui.full.min.css">
 <link rel="stylesheet" href="${lib}/base/preview.css">
 <link rel="stylesheet" href="${up}/site.css">${fallbackScript}
 </head>
@@ -213,8 +214,7 @@ ${nav}
 <main class="site-main">
 <header class="site-header">
   <h1>${escapeHtml(title)}</h1>
-  ${desc ? `<p class="site-lead">${formatInline(desc)}</p>` : ''}
-  ${wrapCodeBlocks(headerExtra)}
+  ${desc ? `<p class="site-lead">${formatInline(desc)}</p>` : ''}${headerExtra ? "\n  " + wrapCodeBlocks(headerExtra) : ""}
 </header>
 ${wrapCodeBlocks(content)}
 ${footer}
@@ -530,7 +530,8 @@ const intro = `<section class="site-section">
       <div>
         <button type="button" popovertarget="home-popover">ポップオーバーを開く</button>
         <div id="home-popover" popover>
-          <p>段 3（12%）の面で浮かびます。影は使いません。</p>
+          <p>段 3 の面で浮かびます。影は使いません。</p>
+          <button type="button" popovertarget="home-popover" popovertargetaction="hide">閉じる</button>
         </div>
       </div>
     </div>
@@ -566,7 +567,7 @@ const intro = `<section class="site-section">
   <h3>4. クラスを付ける</h3>
   <p>適用したい範囲の要素に <code>kar-ui</code> クラスを付けます。通常は <code>body</code> で十分です。このクラスの中だけでスタイルが効くので、既存の CSS とは衝突しません。</p>
   <pre>&lt;body class="kar-ui"&gt;</pre>
-  <p>ダークモードは任意です。<code>color-scheme: light dark</code> を指定した時だけ有効になります。詳しい規則は <a href="${installRoot}/llms.txt">llms.txt</a> にあります。</p>
+  <p>配色は既定で OS・ブラウザの設定に追従します。ライト固定は <code>:root { color-scheme: light; }</code>、ダーク固定は <code>:root { color-scheme: dark; }</code> をレイヤー外で指定します。<code>light-dark()</code> 非対応時はライト配色になります。詳しい規則は <a href="${installRoot}/llms.txt">llms.txt</a> にあります。</p>
   <h3>部品ごとに読み込む場合</h3>
   <p>必要な部品だけを使いたい時は、土台の 2 枚に部品の CSS を足します。</p>
   <pre>@import "base/tokens.css";
@@ -618,10 +619,15 @@ const theme = `<section class="site-section">
       <input type="color" id="t-bg" value="#ffffff">
     </div>
     <div class="site-control">
-      <label for="t-dark">ダーク</label>
-      <input type="checkbox" id="t-dark" role="switch">
+      <label for="t-scheme">プレビューの配色</label>
+      <select id="t-scheme">
+        <option value="system">システム設定（既定）</option>
+        <option value="light">ライト固定</option>
+        <option value="dark">ダーク固定</option>
+      </select>
     </div>
   </div>
+  <p>色を変更すると、指定した文字色と背景色の組み合わせが両方の配色で使われます。</p>
 </section>
 <section class="site-section">
   <h2>プレビュー</h2>
@@ -650,28 +656,38 @@ const theme = `<section class="site-section">
 <script>
   const pg = document.getElementById('pg');
   const out = document.getElementById('t-out');
-  const state = { radius: 8, fg: '#000000', bg: '#ffffff', dark: false };
+  const radius = document.getElementById('t-radius');
+  const radiusValue = document.getElementById('t-radius-v');
+  const foreground = document.getElementById('t-fg');
+  const background = document.getElementById('t-bg');
+  const scheme = document.getElementById('t-scheme');
+
   function render() {
-    pg.style.setProperty('--kar-radius-inner', state.radius + 'px');
-    if (state.dark && state.fg === '#000000' && state.bg === '#ffffff') {
-      pg.style.removeProperty('--kar-color-fg');
-      pg.style.removeProperty('--kar-color-bg');
-    } else {
-      pg.style.setProperty('--kar-color-fg', state.fg);
-      pg.style.setProperty('--kar-color-bg', state.bg);
+    const radiusPx = radius.value + 'px';
+    const customColors = foreground.value !== foreground.defaultValue
+      || background.value !== background.defaultValue;
+    pg.style.setProperty('--kar-radius-inner', radiusPx);
+    pg.dataset.scheme = scheme.value;
+    radiusValue.textContent = radiusPx;
+
+    const lines = ['  --kar-radius-inner: ' + radiusPx + ';'];
+    for (const [token, value] of [
+      ['--kar-color-fg', foreground.value],
+      ['--kar-color-bg', background.value],
+    ]) {
+      if (customColors) {
+        pg.style.setProperty(token, value);
+        lines.push('  ' + token + ': ' + value + ';');
+      } else {
+        pg.style.removeProperty(token);
+      }
     }
-    pg.style.colorScheme = state.dark ? 'dark' : 'light';
-    const lines = ['  --kar-radius-inner: ' + state.radius + 'px;'];
-    if (!state.dark || state.fg !== '#000000') lines.push('  --kar-color-fg: ' + state.fg + ';');
-    if (!state.dark || state.bg !== '#ffffff') lines.push('  --kar-color-bg: ' + state.bg + ';');
-    if (state.dark) lines.push('  color-scheme: light dark;');
+    if (scheme.value !== 'system') lines.push('  color-scheme: ' + scheme.value + ';');
     out.textContent = ':root {\\n' + lines.join('\\n') + '\\n}';
-    document.getElementById('t-radius-v').textContent = state.radius + 'px';
   }
-  document.getElementById('t-radius').addEventListener('input', e => { state.radius = e.target.value; render(); });
-  document.getElementById('t-fg').addEventListener('input', e => { state.fg = e.target.value; render(); });
-  document.getElementById('t-bg').addEventListener('input', e => { state.bg = e.target.value; render(); });
-  document.getElementById('t-dark').addEventListener('change', e => { state.dark = e.target.checked; render(); });
+
+  for (const control of [radius, foreground, background]) control.addEventListener('input', render);
+  scheme.addEventListener('change', render);
   render();
 </script>`;
 
@@ -680,7 +696,33 @@ writeFileSync(
   page({ title: 'Theme', desc: 'Token playground.', content: theme, current: 'theme', depth: 0 })
 );
 
-// 5. Refresh deploy/ static assets when --deploy is passed
+// The repository and site use the same feature and integration tables.
+const compatibilityDoc = readFileSync(join(root, 'COMPATIBILITY.md'), 'utf8');
+const compatibilityTables = compatibilityDoc.match(/<table>[\s\S]*?<\/table>/g);
+if (compatibilityTables?.length !== 2) throw new Error('Expected browser and framework compatibility tables.');
+const [browsers, frameworks] = compatibilityTables;
+const compatibility = `<section class="site-section">
+  <h2 id="compat-browsers">Browsers</h2>
+  <p>Versions are the first stable release with each feature. The compiled bundles flatten CSS nesting.</p>
+  <div class="kar-table-wrap site-compat-table" role="region" aria-labelledby="compat-browsers" tabindex="0">${browsers}</div>
+</section>
+<section class="site-section">
+  <h2 id="compat-frameworks">Frameworks</h2>
+  <p>Load the CSS globally in the bundler, then add <code>.kar-ui</code> to a wrapper or the body. Use <code>className</code> in React JSX. Keep portalled markup inside the wrapper or use explicit component classes.</p>
+  <div class="kar-table-wrap site-compat-table" role="region" aria-labelledby="compat-frameworks" tabindex="0">${frameworks}</div>
+  <p>Bundlers can also resolve a CSS import in the global stylesheet.</p>
+  <pre><code>@import "@manpuc/karui/dist/karui.min.css";</code></pre>
+  <p>For plain HTML, use a pinned published stylesheet URL in the document head. This example loads the 2.0.0 release.</p>
+  <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@manpuc/karui@2.0.0/dist/karui.min.css"&gt;</code></pre>
+  <p>Unlayered app CSS takes precedence over KarUI's normal declarations. For layered resets and utilities, put <code>@layer reset, kar-ui, utilities;</code> before the first import. For SSR, render the scope and any fixed-theme attribute in the initial HTML.</p>
+  <p><a href="https://github.com/manpuc/ui.kar.how/blob/main/COMPATIBILITY.md">Browser release notes and integration details</a></p>
+</section>`;
+writeFileSync(
+  join(outDir, 'compatibility.html'),
+  page({ title: 'Compatibility', desc: 'Browser features and framework setup.', content: compatibility, current: 'compatibility', depth: 0, lang: 'en' })
+);
+
+// Refresh deploy/ static assets when --deploy is passed
 if (isDeploy) {
   copyFileSync(join(root, 'site', 'site.css'), join(outDir, 'site.css'));
   copyFileSync(join(root, 'site', 'favicon.svg'), join(outDir, 'favicon.svg'));
@@ -712,4 +754,4 @@ if (isDeploy) {
   }
 }
 
-console.log(`built ${comps.length} component pages + index/theme/elements -> ${isDeploy ? 'deploy' : 'site'}/`);
+console.log(`built ${comps.length} component pages + index/theme/elements/compatibility -> ${isDeploy ? 'deploy' : 'site'}/`);
