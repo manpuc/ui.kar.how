@@ -10,7 +10,9 @@ Changes from upstream:
 - Pill buttons, round controls (switch 48×26px, checkbox and radio 18px)
 - Form controls never drop below 1rem, so mobile Safari does not zoom on focus
 
-Full set: ~11 KB gzip, no JavaScript.
+<!-- bundle-sizes -->
+Core: 9690 bytes · Full: 12773 bytes (gzip -9).
+<!-- /bundle-sizes -->
 
 ## Use
 
@@ -19,15 +21,32 @@ Full set: ~11 KB gzip, no JavaScript.
 <body class="kar-ui">
 ```
 
-Or import the modular source via `index.css`. Rules for writing markup are in
-`llms.txt`; the design specification is `SPEC.md`.
+Starting with v2, `@manpuc/karui` and `dist/karui.min.css` load core.
+To keep all 37 components when upgrading from v1, change the stylesheet path
+to `dist/karui.full.min.css`. Full includes avatar, breadcrumbs, color picker,
+date input, file input, meter, OTP input, password input, skeleton, spinner,
+stepper, and toolbar in addition to core.
+
+```css
+@import "@manpuc/karui"; /* Core */
+```
+
+For full, use `@import "@manpuc/karui/dist/karui.full.min.css";` in place of
+the core import. Add `class="kar-ui"` to the body or a wrapper in either case.
+
+For source imports, use `core.css` for core or `index.css` for full. Individual
+imports are still available. Load `base/tokens.css` and `base/reset.css` first,
+then the component CSS, for example `components/button/button.css`.
+
+See `llms.txt` for markup guidance and `SPEC.md` for the design specification.
 
 ## Component site
 
-Live at https://ui.kar.how — build it with:
+Live at https://ui.kar.how. Building locally requires pnpm and gzip.
 
 ```sh
-node scripts/build-site.mjs
+pnpm install
+pnpm site
 ```
 
 ## License

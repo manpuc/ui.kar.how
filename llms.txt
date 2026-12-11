@@ -4,23 +4,39 @@
 > Changes from upstream: silver-ratio type scale, concentric radii, a 1rem floor for form controls, borderless surfaces, and round controls.
 
 IMPORTANT: The npm package of the upstream is "mdst-ui", NOT "modest-ui".
-This fork is not published; use the local files (index.css imports everything,
-dist/karui.min.css is the bundled build). Full set: gzip ~11 KB.
+
+<!-- bundle-sizes -->
+Core: 9690 bytes · Full: 12773 bytes (gzip -9).
+<!-- /bundle-sizes -->
 
 - Based on: modest-ui 2.1.1 (https://modest-ui.com, GitHub: thisismodest/modest-ui)
 - License: MIT (see LICENSE)
 
 ## Installation
 
-  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="dist/karui.min.css">
+  <body class="kar-ui">
 
-  Or cherry-pick (tokens first):
+  Starting with v2, the @manpuc/karui package root and dist/karui.min.css
+  load core. For all 37 components, replace the stylesheet with
+  dist/karui.full.min.css (package import: @manpuc/karui/dist/karui.full.min.css).
+  This restores the v1 bundle selection. The source entry points are core.css
+  (core) and index.css (full).
+
+  Or cherry-pick (base first):
 
   @import "base/tokens.css";
+  @import "base/reset.css";
   @import "components/button/button.css";
 
 This library is CSS only. JavaScript shown anywhere is example code for
 behaviour you own (switching tabs, showing a toast, revealing a password).
+For browsers without commandfor / command (including Safari before 26.2),
+open and close a dialog or drawer with dialog.showModal() and dialog.close().
+For popovers in browsers with the Popover API, use popovertarget and
+popovertargetaction="hide" for a dedicated close button. If your markup uses
+command attributes, gate any JavaScript fallback on feature detection so
+compatible browsers handle the click natively.
 
 ## Rules for writing markup
 

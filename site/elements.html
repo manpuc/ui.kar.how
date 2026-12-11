@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../index.css">
 <link rel="stylesheet" href="../base/preview.css">
 <link rel="stylesheet" href="./site.css">
+<script src="./command-fallback.js" defer></script>
 </head>
 <body class="kar-ui">
 <div class="site-layout">
@@ -274,6 +275,9 @@ console.log(x);</pre>
           </tbody>
         </table>
   </div>
+  <p>For Safari before 26.2, use the <a href="./command-fallback.js" download>dialog fallback</a>
+    or call <code>showModal()</code> and <code>close()</code> from your own buttons.
+    For popovers, use <code>popovertarget</code> and <code>popovertargetaction</code> on browsers with the Popover API.</p>
 </section>
 
 

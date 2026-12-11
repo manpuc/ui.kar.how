@@ -5,6 +5,7 @@
         "dist",
         "base",
         "components/**/*.css",
+        "core.css",
         "index.css",
         "llms.txt",
         "LICENSE",
@@ -27,10 +28,13 @@
         "url": "git+https://github.com/manpuc/ui.kar.how.git"
     },
     "scripts": {
-        "build": "esbuild index.css --bundle --outfile=dist/karui.css && esbuild index.css --bundle --minify --outfile=dist/karui.min.css",
+        "build": "node scripts/build-css.mjs",
         "dev": "node scripts/dev.mjs",
-        "site": "node scripts/build-site.mjs && node scripts/build-site.mjs --deploy"
+        "site": "node scripts/build-css.mjs && node scripts/build-site.mjs && node scripts/build-site.mjs --deploy"
     },
     "style": "dist/karui.min.css",
-    "version": "1.0.0"
+    "version": "2.0.0",
+    "devDependencies": {
+        "esbuild": "0.28.2"
+    }
 }

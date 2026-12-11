@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const deployDir = join(root, 'deploy');
 
+execFileSync(process.execPath, [join(root, 'scripts', 'build-css.mjs')], { stdio: 'inherit' });
 execFileSync(process.execPath, [join(root, 'scripts', 'build-site.mjs'), '--deploy'], {
   stdio: 'inherit',
 });

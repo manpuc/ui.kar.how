@@ -3,8 +3,12 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { bundleSizes } from './css-sizes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const sizes = bundleSizes(new URL('../', import.meta.url));
+const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+const commandFallbackPages = new Set(['elements', 'dialog', 'drawer']);
 const isDeploy = process.argv.includes('--deploy');
 const outDir = join(root, isDeploy ? 'deploy' : 'site');
 mkdirSync(join(outDir, 'components'), { recursive: true });
@@ -147,6 +151,9 @@ document.addEventListener('click', async e => {
 function page({ title, pageTitle, desc, headerExtra = '', content, extraScripts = '', current, pager = null, depth }) {
   const up = depth === 0 ? '.' : '..';
   const lib = isDeploy ? (depth === 0 ? '.' : '..') : (depth === 0 ? '..' : '../..');
+  const fallbackScript = commandFallbackPages.has(current)
+    ? `\n<script src="${up}/command-fallback.js" defer></script>`
+    : '';
   const navCurrent = id => (current === id ? ' aria-current="page"' : '');
   const nav = `
 <aside class="site-nav">
@@ -198,7 +205,7 @@ function page({ title, pageTitle, desc, headerExtra = '', content, extraScripts 
 <title>${escapeHtml(pageTitle || `${title} — KarUI`)}</title>
 <link rel="stylesheet" href="${lib}/index.css">
 <link rel="stylesheet" href="${lib}/base/preview.css">
-<link rel="stylesheet" href="${up}/site.css">
+<link rel="stylesheet" href="${up}/site.css">${fallbackScript}
 </head>
 <body class="kar-ui">
 <div class="site-layout">
@@ -229,7 +236,8 @@ for (let i = 0; i < comps.length; i++) {
     lib,
     c
   );
-  const body = cleanPreviewMarkup(wrapNonStackedTables(rawBody));
+  const body = cleanPreviewMarkup(wrapNonStackedTables(rawBody))
+    .replaceAll('../../site/command-fallback.js', '../command-fallback.js');
   const headerExtra = m.className ? `<p class="site-meta"><code>${escapeHtml(m.className)}</code></p>` : '';
   const content = `<div class="site-preview">\n${body}\n</div>`;
   const pager = {
@@ -440,6 +448,9 @@ console.log(x);</pre></td></tr>
           </tbody>
         </table>
   </div>
+  <p>For Safari before 26.2, use the <a href="./command-fallback.js" download>dialog fallback</a>
+    or call <code>showModal()</code> and <code>close()</code> from your own buttons.
+    For popovers, use <code>popovertarget</code> and <code>popovertargetaction</code> on browsers with the Popover API.</p>
 </section>
 
 
@@ -463,6 +474,7 @@ writeFileSync(
 );
 
 // 3. Landing page (pitch + copyable install + interactive preview + component index)
+const installRoot = isDeploy ? '.' : '..';
 const heroExtra = `<pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;
 &lt;body class="kar-ui"&gt;</pre>
 <div class="site-actions">
@@ -501,7 +513,7 @@ const intro = `<section class="site-section">
       <div class="site-inline">
         <span class="kar-tag kar-tag--pill kar-success">Stable</span>
         <span class="kar-tag kar-tag--pill">CSS only</span>
-        <span class="kar-badge kar-badge--solid">37</span>
+        <span class="kar-badge kar-badge--solid">${comps.length}</span>
       </div>
       <div class="site-inline" role="radiogroup" aria-label="Surface tier">
         <label><input type="radio" name="home-tier" checked> Step 0 (bg)</label>
@@ -536,21 +548,25 @@ const intro = `<section class="site-section">
 </section>
 <section class="site-section">
   <h2>導入</h2>
-  <p>全部入りの CSS を 1 枚読み込むのが基本です。JS は要りません。</p>
+  <p>v2 では core が既定です。v1 と同じ全 ${comps.length} コンポーネントを使う場合は full を読み込みます。KarUI は CSS のみで使えます。</p>
   <h3>1. パッケージで入れる</h3>
-  <p>npm に <code>@manpuc/karui</code> として公開しています。</p>
+  <p>パッケージ名は <code>@manpuc/karui</code> です。以下の v2 向けの手順は v2 の公開後に使えます。</p>
   <pre>pnpm add @manpuc/karui</pre>
   <p>npm なら <code>npm install @manpuc/karui</code>、bun なら <code>bun add @manpuc/karui</code>、yarn なら <code>yarn add @manpuc/karui</code> です。CSS からはこの1行で読み込めます。</p>
   <pre>@import "@manpuc/karui";</pre>
+  <p>full を使う場合は、上の import を次の行に差し替えます。</p>
+  <pre>@import "@manpuc/karui/dist/karui.full.min.css";</pre>
   <h3>2. CDN で読み込む</h3>
-  <pre>&lt;link rel="stylesheet" href="https://unpkg.com/@manpuc/karui@1.0.0/dist/karui.min.css"&gt;</pre>
+  <pre>&lt;link rel="stylesheet" href="https://unpkg.com/@manpuc/karui@${version}/dist/karui.min.css"&gt;</pre>
+  <p>full を使う場合は、URL のファイル名を <code>karui.full.min.css</code> に差し替えます。</p>
   <h3>3. ファイルを直接置く</h3>
-  <p><a href="./dist/karui.min.css" download>karui.min.css</a>（全部入り、gzip 約 11 KB）をダウンロードして読み込みます。非圧縮版は <a href="./dist/karui.css">karui.css</a>、ソース一式は <a href="https://github.com/manpuc/ui.kar.how">GitHub リポジトリ</a> にあります。</p>
+  <p><a href="${installRoot}/dist/karui.min.css" download>karui.min.css</a>（core、gzip -9 で ${sizes.core} bytes）か、
+    <a href="${installRoot}/dist/karui.full.min.css" download>karui.full.min.css</a>（full、gzip -9 で ${sizes.full} bytes）をダウンロードして読み込みます。</p>
   <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;</pre>
-  <h3>3. クラスを付ける</h3>
+  <h3>4. クラスを付ける</h3>
   <p>適用したい範囲の要素に <code>kar-ui</code> クラスを付けます。通常は <code>body</code> で十分です。このクラスの中だけでスタイルが効くので、既存の CSS とは衝突しません。</p>
   <pre>&lt;body class="kar-ui"&gt;</pre>
-  <p>ダークモードは任意です。<code>color-scheme: light dark</code> を指定した時だけ有効になります。詳しい規則は <a href="./llms.txt">llms.txt</a> にあります。</p>
+  <p>ダークモードは任意です。<code>color-scheme: light dark</code> を指定した時だけ有効になります。詳しい規則は <a href="${installRoot}/llms.txt">llms.txt</a> にあります。</p>
   <h3>部品ごとに読み込む場合</h3>
   <p>必要な部品だけを使いたい時は、土台の 2 枚に部品の CSS を足します。</p>
   <pre>@import "base/tokens.css";
@@ -573,7 +589,7 @@ writeFileSync(
   page({
     title: 'KarUI',
     pageTitle: 'KarUI — Minimal CSS Component Library',
-    desc: 'クラスレスを土台にした軽い CSS コンポーネントライブラリ。白銀比の文字階梯、同心円の角丸、ボーダーレスな面の段差だけで組みます。JS なし、全部入り gzip 約 11 KB。',
+    desc: `クラスレスを土台にした軽い CSS コンポーネントライブラリ。白銀比の文字階梯、同心円の角丸、ボーダーレスな面の段差だけで組みます。gzip -9 で core ${sizes.core} bytes、full ${sizes.full} bytes。`,
     headerExtra: heroExtra,
     content: intro,
     current: 'index',
@@ -669,6 +685,8 @@ if (isDeploy) {
   copyFileSync(join(root, 'site', 'site.css'), join(outDir, 'site.css'));
   copyFileSync(join(root, 'site', 'favicon.svg'), join(outDir, 'favicon.svg'));
   copyFileSync(join(root, 'index.css'), join(outDir, 'index.css'));
+  copyFileSync(join(root, 'core.css'), join(outDir, 'core.css'));
+  copyFileSync(join(root, 'site', 'command-fallback.js'), join(outDir, 'command-fallback.js'));
   copyFileSync(join(root, 'llms.txt'), join(outDir, 'llms.txt'));
   copyFileSync(join(root, 'LICENSE'), join(outDir, 'LICENSE'));
 
