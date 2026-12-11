@@ -15,6 +15,34 @@ body {
   min-height: 100vh;
 }
 
+/* Without native popovers, the demo content is already visible inline. */
+@supports not selector(:popover-open) {
+  button[popovertarget] {
+    display: none;
+  }
+}
+
+/* Native dialogs and drawers degrade to readable inline demo panels. */
+[data-no-dialog] dialog {
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+}
+
+[data-no-dialog] button:is([command="show-modal"], [command="close"])[commandfor] {
+  display: none;
+}
+
+/* Keep the compatibility columns readable while the wrapper scrolls. */
+.site-compat-table table {
+  min-width: 42rem;
+}
+
 /* Sidebar navigation */
 
 .site-nav {
@@ -319,14 +347,19 @@ body {
 .site-playground {
   --kar-radius: var(--kar-radius-inner);
   --kar-radius-container: calc(var(--kar-radius-inner) + var(--kar-space-md));
-  --kar-color-subtle: color-mix(in srgb, var(--kar-color-fg) 4%, var(--kar-color-bg));
-  --kar-color-fill: color-mix(in srgb, var(--kar-color-fg) 8%, var(--kar-color-bg));
-  --kar-color-fill-strong: color-mix(in srgb, var(--kar-color-fg) 12%, var(--kar-color-bg));
   padding: var(--kar-space-6);
   border-radius: calc(var(--kar-radius-inner) + var(--kar-space-md) + var(--kar-space-6));
   background: var(--kar-color-bg);
   color: var(--kar-color-fg);
   overflow: hidden;
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  .site-playground {
+    --kar-color-subtle: color-mix(in srgb, var(--kar-color-fg) 4%, var(--kar-color-bg));
+    --kar-color-fill: color-mix(in srgb, var(--kar-color-fg) 8%, var(--kar-color-bg));
+    --kar-color-fill-strong: color-mix(in srgb, var(--kar-color-fg) 12%, var(--kar-color-bg));
+  }
 }
 
 @supports (color: light-dark(#000, #fff)) {
@@ -343,6 +376,13 @@ body {
       color-mix(in srgb, var(--kar-color-fg) 12%, var(--kar-color-bg)),
       color-mix(in srgb, var(--kar-color-fg) 20%, var(--kar-color-bg))
     );
+  }
+}
+
+@media screen {
+  @supports (color: light-dark(#000, #fff)) {
+    .site-playground[data-scheme="light"] { color-scheme: light; }
+    .site-playground[data-scheme="dark"] { color-scheme: dark; }
   }
 }
 

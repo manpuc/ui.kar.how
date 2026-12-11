@@ -6,7 +6,7 @@
 IMPORTANT: The npm package of the upstream is "mdst-ui", NOT "modest-ui".
 
 <!-- bundle-sizes -->
-Core: 9690 bytes · Full: 12773 bytes (gzip -9).
+Core: 9957 bytes · Full: 13050 bytes (gzip -9).
 <!-- /bundle-sizes -->
 
 - Based on: modest-ui 2.1.1 (https://modest-ui.com, GitHub: thisismodest/modest-ui)
@@ -190,8 +190,15 @@ Notes that differ from upstream:
   beats it. To order against other layers: `@layer reset, kar-ui, utilities;`
 - Flow spacing: children of plain containers inside `.kar-ui` are spaced by
   `--kar-flow-space` (1em).
-- Dark mode is opt-in: `:root { color-scheme: light dark; }` follows the
-  system. Without it pages stay light.
+- The default follows the system. An existing `:root { color-scheme: light dark; }`
+  does the same. In unlayered CSS, use `:root { color-scheme: light; }` for
+  always light or `:root { color-scheme: dark; }` for always dark. An override
+  on a wrapper applies to that subtree. Browsers without `light-dark()`
+  use KarUI's light palette. Guard forced dark with
+  `@supports (color: light-dark(black, white))` to keep native controls light
+  in those browsers, too.
+- Browser feature versions and framework setup: COMPATIBILITY.md in the
+  repository and https://ui.kar.how/compatibility.html on the site.
 - Form errors: a `<small>` straight after an invalid field turns the error colour.
 - Motion: banners appear instantly; dialogs and popovers fade and lift in/out,
   details expand/collapse via grid rows (where `::details-content` is supported),

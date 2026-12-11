@@ -1,5 +1,7 @@
-// Site demos only. Older Safari supports dialog methods before commandfor.
-if (!('commandForElement' in HTMLButtonElement.prototype)) {
+// Site demos only. Keep the content readable even without native dialog.
+if (typeof document.createElement('dialog').showModal !== 'function') {
+  document.documentElement.setAttribute('data-no-dialog', '');
+} else if (!('commandForElement' in HTMLButtonElement.prototype)) {
   document.addEventListener('click', event => {
     const button = event.target.closest('button[commandfor][command]');
     if (!button || event.defaultPrevented) return;

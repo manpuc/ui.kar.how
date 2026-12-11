@@ -375,6 +375,7 @@
   /* Print: always light, and keep blocks and their headings together */
 
   @media print {
+    :root,
     :where(.kar-ui) {
       color-scheme: light;
     }

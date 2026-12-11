@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<title>Compatibility — KarUI</title>
+<link rel="stylesheet" href="./dist/karui.full.min.css">
+<link rel="stylesheet" href="./base/preview.css">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body class="kar-ui">
+<div class="site-layout">
+
+<aside class="site-nav">
+  <a class="site-logo" href="./index.html">KarUI</a>
+  <nav aria-label="Site">
+    <div class="site-nav-group site-nav-group--start">
+      <h2>Getting started</h2>
+      <div class="site-nav-links">
+        <a href="./index.html">Introduction</a>
+        <a href="./theme.html">Theme</a>
+        <a href="./elements.html">Elements</a>
+        <a href="./compatibility.html" aria-current="page">Compatibility</a>
+        <a href="./llms.txt">llms.txt</a>
+      </div>
+    </div>
+    <div class="site-nav-group site-nav-group--components">
+      <h2>Components</h2>
+      <div class="site-nav-links">
+        <a href="./components/avatar.html">Avatar</a>
+        <a href="./components/badge.html">Badge</a>
+        <a href="./components/banner.html">Banner</a>
+        <a href="./components/breadcrumbs.html">Breadcrumbs</a>
+        <a href="./components/button.html">Button</a>
+        <a href="./components/card.html">Card</a>
+        <a href="./components/checkbox.html">Checkbox</a>
+        <a href="./components/code.html">Code</a>
+        <a href="./components/color-picker.html">Color</a>
+        <a href="./components/date-input.html">Date &amp; time</a>
+        <a href="./components/details.html">Details</a>
+        <a href="./components/dialog.html">Dialog</a>
+        <a href="./components/drawer.html">Drawer</a>
+        <a href="./components/dropdown.html">Dropdown</a>
+        <a href="./components/file-input.html">File</a>
+        <a href="./components/form.html">Form</a>
+        <a href="./components/input.html">Text</a>
+        <a href="./components/meter.html">Meter</a>
+        <a href="./components/otp-input.html">OTP</a>
+        <a href="./components/password-input.html">Password</a>
+        <a href="./components/popover.html">Popover</a>
+        <a href="./components/pre.html">Pre</a>
+        <a href="./components/progress.html">Progress</a>
+        <a href="./components/radio.html">Radio</a>
+        <a href="./components/range.html">Range</a>
+        <a href="./components/skeleton.html">Skeleton</a>
+        <a href="./components/spinner.html">Spinner</a>
+        <a href="./components/stepper.html">Stepper</a>
+        <a href="./components/table.html">Table</a>
+        <a href="./components/tabs.html">Tabs</a>
+        <a href="./components/tag.html">Tag</a>
+        <a href="./components/toast.html">Toast</a>
+        <a href="./components/tone.html">Tone</a>
+        <a href="./components/toolbar.html">Toolbar</a>
+        <a href="./components/tooltip.html">Tooltip</a>
+        <a href="./components/typography.html">Typography</a>
+        <a href="./components/utilities.html">Utilities</a>
+      </div>
+    </div>
+  </nav>
+</aside>
+<main class="site-main">
+<header class="site-header">
+  <h1>Compatibility</h1>
+  <p class="site-lead">Browser features and framework setup.</p>
+</header>
+<section class="site-section">
+  <h2 id="compat-browsers">Browsers</h2>
+  <p>Versions are the first stable release with each feature. The compiled bundles flatten CSS nesting.</p>
+  <div class="kar-table-wrap site-compat-table" role="region" aria-labelledby="compat-browsers" tabindex="0"><table>
+<thead><tr><th>Feature</th><th>Chrome / Edge</th><th>Firefox</th><th>Safari macOS</th><th>Safari iOS/iPadOS</th><th>KarUI behavior without it</th></tr></thead>
+<tbody>
+<tr><td>Cascade layers</td><td>99</td><td>97</td><td>15.4</td><td>15.4</td><td>KarUI styles are skipped. Use native semantic markup and an application fallback if you support earlier versions.</td></tr>
+<tr><td>CSS nesting (source stylesheets)</td><td>120</td><td>117</td><td>17.2</td><td>17.2</td><td>Use a dist bundle or lower nesting in your build for earlier versions. Chrome/Edge 112 and Safari 16.5 added partial support.</td></tr>
+<tr><td><code>light-dark()</code></td><td>123</td><td>120</td><td>17.5</td><td>17.5</td><td>Light palette and light native controls by default.</td></tr>
+<tr><td><code>color-mix()</code></td><td>111</td><td>113</td><td>16.2</td><td>16.2</td><td>Static light steps keep controls visible. Semantic tints, mixed hover colors and skeleton gradients can be lost.</td></tr>
+<tr><td><code>:has()</code></td><td>105</td><td>121</td><td>15.4</td><td>15.4</td><td>Native controls still work. Parent-state styling such as wrapping label spacing and form layout may differ.</td></tr>
+<tr><td>Popover and <code>popovertarget</code></td><td>114</td><td>125</td><td>17</td><td>17 (outside-tap dismissal from 18.3)</td><td>Panel content stays visible inline. Hide the inactive triggers with <code>@supports not selector(:popover-open)</code>, or use a disclosure for interactive menus. Include an explicit close button for older iOS.</td></tr>
+<tr><td><code>&lt;dialog&gt;</code> and <code>showModal()</code></td><td>37 / 79</td><td>98</td><td>15.4</td><td>15.4</td><td>The site shows demo content inline. Apps can provide an inline or separate-page alternative for essential actions on earlier engines.</td></tr>
+<tr><td><code>commandfor</code> / <code>command</code></td><td>135</td><td>144</td><td>26.2</td><td>26.2</td><td>Use the native dialog methods in app code for older engines with dialog support. KarUI's site does this on the dialog, drawer and Elements pages. Popovers can use <code>popovertarget</code> independently.</td></tr>
+<tr><td><code>::details-content</code></td><td>131</td><td>143</td><td>18.4</td><td>18.4</td><td>Native disclosure opens and closes with fallback padding and instant content changes.</td></tr>
+<tr><td><code>@starting-style</code></td><td>117</td><td>129</td><td>17.5</td><td>17.5</td><td>Native dialogs, drawers and popovers open without the entry transition.</td></tr>
+<tr><td><code>transition-behavior: allow-discrete</code></td><td>117</td><td>129</td><td>17.4</td><td>17.4</td><td>Overlays may close instantly. Ordinary controls remain usable.</td></tr>
+<tr><td>Anchor positioning (<code>position-area</code>)</td><td>129</td><td>147</td><td>26</td><td>26</td><td>Popovers and tooltips use centered positioning. The native <code>popovertarget</code> button supplies the implicit anchor when supported.</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="site-section">
+  <h2 id="compat-frameworks">Frameworks</h2>
+  <p>Load the CSS globally in the bundler, then add <code>.kar-ui</code> to a wrapper or the body. Use <code>className</code> in React JSX. Keep portalled markup inside the wrapper or use explicit component classes.</p>
+  <div class="kar-table-wrap site-compat-table" role="region" aria-labelledby="compat-frameworks" tabindex="0"><table>
+<thead><tr><th>Framework</th><th>Global CSS entry</th><th>SSR/build considerations</th></tr></thead>
+<tbody>
+<tr><td>React (Vite)</td><td><code>import '@manpuc/karui/dist/karui.min.css'</code> in the JS entry.</td><td>Keep the CSS import in the bundler-managed entry. Render the wrapper with <code>className</code>. <a href="https://vite.dev/guide/features.html#css">Vite CSS</a></td></tr>
+<tr><td>Next.js</td><td>Import the stylesheet in <code>app/layout.tsx</code> (App Router) or <code>pages/_app.tsx</code> (Pages Router).</td><td>Use the root layout's <code>body</code> or a wrapper. Global CSS is included with the server-rendered page. <a href="https://nextjs.org/docs/app/getting-started/css">Next.js CSS</a></td></tr>
+<tr><td>Vue (Vite)</td><td>Import the stylesheet in <code>main.ts</code> or a global CSS entry.</td><td>Keep KarUI out of <code>&lt;style scoped&gt;</code>. Render regular HTML attributes on a wrapper. <a href="https://vuejs.org/api/sfc-css-features.html">Vue SFC CSS</a></td></tr>
+<tr><td>Nuxt</td><td>Use <code>css: ['@manpuc/karui/dist/karui.min.css']</code> in <code>nuxt.config.ts</code>.</td><td>Put the wrapper in <code>app.vue</code> or a layout so the scope is rendered on the server. <a href="https://nuxt.com/docs/4.x/getting-started/styling">Nuxt styling</a></td></tr>
+<tr><td>Svelte / SvelteKit</td><td>Import the stylesheet in the entry or root <code>+layout.svelte</code> script.</td><td>Keep package CSS global. For local overrides of markup owned by a child component, use <code>:global()</code> when needed. <a href="https://svelte.dev/docs/svelte/global-styles">Svelte global styles</a></td></tr>
+<tr><td>Astro</td><td>Import the stylesheet in a shared layout's frontmatter.</td><td>Set the body/wrapper class in the layout. The CSS works with static HTML and needs no client directive. <a href="https://docs.astro.build/en/guides/styling/">Astro styling</a></td></tr>
+</tbody>
+</table></div>
+  <p>Bundlers can also resolve a CSS import in the global stylesheet.</p>
+  <div class="site-code site-code--line">
+<pre><code>@import "@manpuc/karui/dist/karui.min.css";</code></pre>
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
+  <p>For plain HTML, use a pinned published stylesheet URL in the document head. This example loads the 2.0.0 release.</p>
+  <div class="site-code site-code--line">
+<pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@manpuc/karui@2.0.0/dist/karui.min.css"&gt;</code></pre>
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
+  <p>Unlayered app CSS takes precedence over KarUI's normal declarations. For layered resets and utilities, put <code>@layer reset, kar-ui, utilities;</code> before the first import. For SSR, render the scope and any fixed-theme attribute in the initial HTML.</p>
+  <p><a href="https://github.com/manpuc/ui.kar.how/blob/main/COMPATIBILITY.md">Browser release notes and integration details</a></p>
+</section>
+<footer class="site-footer">
+  <div class="site-footer-links">
+    <a href="./index.html">KarUI</a>
+    <a href="./theme.html">Theme</a>
+    <a href="./elements.html">Elements</a>
+    <a href="./compatibility.html">Compatibility</a>
+    <a href="./llms.txt">llms.txt</a>
+    <a href="./LICENSE">MIT License</a>
+  </div>
+</footer>
+</main>
+</div>
+<script>
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('.site-copy');
+  if (!btn) return;
+  const pre = btn.parentElement && btn.parentElement.querySelector('pre');
+  if (!pre) return;
+  const text = pre.textContent ?? '';
+  let ok = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  btn.textContent = 'Copied';
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+});
+</script>
+</body>
+</html>

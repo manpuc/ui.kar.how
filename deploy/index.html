@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <title>KarUI — Minimal CSS Component Library</title>
-<link rel="stylesheet" href="./index.css">
+<link rel="stylesheet" href="./dist/karui.full.min.css">
 <link rel="stylesheet" href="./base/preview.css">
 <link rel="stylesheet" href="./site.css">
 </head>
@@ -21,6 +21,7 @@
         <a href="./index.html" aria-current="page">Introduction</a>
         <a href="./theme.html">Theme</a>
         <a href="./elements.html">Elements</a>
+        <a href="./compatibility.html">Compatibility</a>
         <a href="./llms.txt">llms.txt</a>
       </div>
     </div>
@@ -71,7 +72,7 @@
 <main class="site-main">
 <header class="site-header">
   <h1>KarUI</h1>
-  <p class="site-lead">クラスレスを土台にした軽い CSS コンポーネントライブラリ。白銀比の文字階梯、同心円の角丸、ボーダーレスな面の段差だけで組みます。gzip -9 で core 9690 bytes、full 12773 bytes。</p>
+  <p class="site-lead">クラスレスを土台にした軽い CSS コンポーネントライブラリ。白銀比の文字階梯、同心円の角丸、ボーダーレスな面の段差だけで組みます。gzip -9 で core 9957 bytes、full 13050 bytes。</p>
   <div class="site-code">
 <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;
 &lt;body class="kar-ui"&gt;</pre>
@@ -130,7 +131,8 @@
       <div>
         <button type="button" popovertarget="home-popover">ポップオーバーを開く</button>
         <div id="home-popover" popover>
-          <p>段 3（12%）の面で浮かびます。影は使いません。</p>
+          <p>段 3 の面で浮かびます。影は使いません。</p>
+          <button type="button" popovertarget="home-popover" popovertargetaction="hide">閉じる</button>
         </div>
       </div>
     </div>
@@ -167,13 +169,13 @@
 </div>
   <h3>2. CDN で読み込む</h3>
   <div class="site-code site-code--line">
-<pre>&lt;link rel="stylesheet" href="https://unpkg.com/@manpuc/karui@2.0.0/dist/karui.min.css"&gt;</pre>
+<pre>&lt;link rel="stylesheet" href="https://unpkg.com/@manpuc/karui@2.1.0/dist/karui.min.css"&gt;</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
   <p>full を使う場合は、URL のファイル名を <code>karui.full.min.css</code> に差し替えます。</p>
   <h3>3. ファイルを直接置く</h3>
-  <p><a href="./dist/karui.min.css" download>karui.min.css</a>（core、gzip -9 で 9690 bytes）か、
-    <a href="./dist/karui.full.min.css" download>karui.full.min.css</a>（full、gzip -9 で 12773 bytes）をダウンロードして読み込みます。</p>
+  <p><a href="./dist/karui.min.css" download>karui.min.css</a>（core、gzip -9 で 9957 bytes）か、
+    <a href="./dist/karui.full.min.css" download>karui.full.min.css</a>（full、gzip -9 で 13050 bytes）をダウンロードして読み込みます。</p>
   <div class="site-code site-code--line">
 <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
@@ -184,7 +186,7 @@
 <pre>&lt;body class="kar-ui"&gt;</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
-  <p>ダークモードは任意です。<code>color-scheme: light dark</code> を指定した時だけ有効になります。詳しい規則は <a href="./llms.txt">llms.txt</a> にあります。</p>
+  <p>配色は既定で OS・ブラウザの設定に追従します。ライト固定は <code>:root { color-scheme: light; }</code>、ダーク固定は <code>:root { color-scheme: dark; }</code> をレイヤー外で指定します。<code>light-dark()</code> 非対応時はライト配色になります。詳しい規則は <a href="./llms.txt">llms.txt</a> にあります。</p>
   <h3>部品ごとに読み込む場合</h3>
   <p>必要な部品だけを使いたい時は、土台の 2 枚に部品の CSS を足します。</p>
   <div class="site-code">
@@ -237,11 +239,11 @@
   </ul>
 </section>
 <footer class="site-footer">
-  
   <div class="site-footer-links">
     <a href="./index.html">KarUI</a>
     <a href="./theme.html">Theme</a>
     <a href="./elements.html">Elements</a>
+    <a href="./compatibility.html">Compatibility</a>
     <a href="./llms.txt">llms.txt</a>
     <a href="./LICENSE">MIT License</a>
   </div>

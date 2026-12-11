@@ -103,7 +103,7 @@ iOS Safari はフォントサイズが 16px 未満の入力欄にフォーカス
 - 余白: 0.25rem 刻みの --kar-space-1 から 8、flow-space 1em
 - 動き: 50 / 100 / 200ms ease-out（prefers-reduced-motion 時は 0s）。banner は即時表示、details は grid 行で開閉、dialog / popover はフェード＋微スライド、toast はフェード、drawer はスライド＋フェード
 - フォーカス: 単一のキーボードリング、RTL は論理プロパティ、リセットは .kar-ui 内のみ
-- ダークモード: 元どおり opt-in（color-scheme を書いた時だけ）
+- 配色: `light-dark()` 対応時は既定で OS・ブラウザの設定に追従する。レイヤー外の `:root { color-scheme: light; }` でライト固定、`:root { color-scheme: dark; }` でダーク固定。既存の `color-scheme: light dark` は引き続きシステム追従。非対応時の KarUI 配色はライト固定。
 
 核コンポーネント（V1 の範囲）:
 

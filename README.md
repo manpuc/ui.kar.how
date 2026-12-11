@@ -11,7 +11,7 @@ Changes from upstream:
 - Form controls never drop below 1rem, so mobile Safari does not zoom on focus
 
 <!-- bundle-sizes -->
-Core: 9690 bytes · Full: 12773 bytes (gzip -9).
+Core: 9957 bytes · Full: 13050 bytes (gzip -9).
 <!-- /bundle-sizes -->
 
 ## Use
@@ -37,6 +37,25 @@ the core import. Add `class="kar-ui"` to the body or a wrapper in either case.
 For source imports, use `core.css` for core or `index.css` for full. Individual
 imports are still available. Load `base/tokens.css` and `base/reset.css` first,
 then the component CSS, for example `components/button/button.css`.
+
+## Color scheme
+
+KarUI follows the visitor's system or browser preference by default. Existing
+`:root { color-scheme: light dark; }` declarations keep that behavior. Add an
+unlayered override to fix the scheme.
+
+```css
+:root { color-scheme: light; } /* Always light */
+```
+
+Use `color-scheme: dark` in place of `light` for always dark. A themed wrapper
+can use the same property for a local override. Browsers without
+`light-dark()` use KarUI's light palette. If a forced dark override should
+also leave native controls light on those browsers, wrap it in
+`@supports (color: light-dark(black, white))`.
+
+See [browser and framework compatibility](COMPATIBILITY.md) for version
+requirements, fallbacks, and integration examples.
 
 See `llms.txt` for markup guidance and `SPEC.md` for the design specification.
 

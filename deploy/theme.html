@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <title>Theme — KarUI</title>
-<link rel="stylesheet" href="./index.css">
+<link rel="stylesheet" href="./dist/karui.full.min.css">
 <link rel="stylesheet" href="./base/preview.css">
 <link rel="stylesheet" href="./site.css">
 </head>
@@ -21,6 +21,7 @@
         <a href="./index.html">Introduction</a>
         <a href="./theme.html" aria-current="page">Theme</a>
         <a href="./elements.html">Elements</a>
+        <a href="./compatibility.html">Compatibility</a>
         <a href="./llms.txt">llms.txt</a>
       </div>
     </div>
@@ -72,7 +73,6 @@
 <header class="site-header">
   <h1>Theme</h1>
   <p class="site-lead">Token playground.</p>
-  
 </header>
 <section class="site-section">
   <h2>トークン</h2>
@@ -94,10 +94,15 @@
       <input type="color" id="t-bg" value="#ffffff">
     </div>
     <div class="site-control">
-      <label for="t-dark">ダーク</label>
-      <input type="checkbox" id="t-dark" role="switch">
+      <label for="t-scheme">プレビューの配色</label>
+      <select id="t-scheme">
+        <option value="system">システム設定（既定）</option>
+        <option value="light">ライト固定</option>
+        <option value="dark">ダーク固定</option>
+      </select>
     </div>
   </div>
+  <p>色を変更すると、指定した文字色と背景色の組み合わせが両方の配色で使われます。</p>
 </section>
 <section class="site-section">
   <h2>プレビュー</h2>
@@ -129,36 +134,46 @@
 <script>
   const pg = document.getElementById('pg');
   const out = document.getElementById('t-out');
-  const state = { radius: 8, fg: '#000000', bg: '#ffffff', dark: false };
+  const radius = document.getElementById('t-radius');
+  const radiusValue = document.getElementById('t-radius-v');
+  const foreground = document.getElementById('t-fg');
+  const background = document.getElementById('t-bg');
+  const scheme = document.getElementById('t-scheme');
+
   function render() {
-    pg.style.setProperty('--kar-radius-inner', state.radius + 'px');
-    if (state.dark && state.fg === '#000000' && state.bg === '#ffffff') {
-      pg.style.removeProperty('--kar-color-fg');
-      pg.style.removeProperty('--kar-color-bg');
-    } else {
-      pg.style.setProperty('--kar-color-fg', state.fg);
-      pg.style.setProperty('--kar-color-bg', state.bg);
+    const radiusPx = radius.value + 'px';
+    const customColors = foreground.value !== foreground.defaultValue
+      || background.value !== background.defaultValue;
+    pg.style.setProperty('--kar-radius-inner', radiusPx);
+    pg.dataset.scheme = scheme.value;
+    radiusValue.textContent = radiusPx;
+
+    const lines = ['  --kar-radius-inner: ' + radiusPx + ';'];
+    for (const [token, value] of [
+      ['--kar-color-fg', foreground.value],
+      ['--kar-color-bg', background.value],
+    ]) {
+      if (customColors) {
+        pg.style.setProperty(token, value);
+        lines.push('  ' + token + ': ' + value + ';');
+      } else {
+        pg.style.removeProperty(token);
+      }
     }
-    pg.style.colorScheme = state.dark ? 'dark' : 'light';
-    const lines = ['  --kar-radius-inner: ' + state.radius + 'px;'];
-    if (!state.dark || state.fg !== '#000000') lines.push('  --kar-color-fg: ' + state.fg + ';');
-    if (!state.dark || state.bg !== '#ffffff') lines.push('  --kar-color-bg: ' + state.bg + ';');
-    if (state.dark) lines.push('  color-scheme: light dark;');
+    if (scheme.value !== 'system') lines.push('  color-scheme: ' + scheme.value + ';');
     out.textContent = ':root {\n' + lines.join('\n') + '\n}';
-    document.getElementById('t-radius-v').textContent = state.radius + 'px';
   }
-  document.getElementById('t-radius').addEventListener('input', e => { state.radius = e.target.value; render(); });
-  document.getElementById('t-fg').addEventListener('input', e => { state.fg = e.target.value; render(); });
-  document.getElementById('t-bg').addEventListener('input', e => { state.bg = e.target.value; render(); });
-  document.getElementById('t-dark').addEventListener('change', e => { state.dark = e.target.checked; render(); });
+
+  for (const control of [radius, foreground, background]) control.addEventListener('input', render);
+  scheme.addEventListener('change', render);
   render();
 </script>
 <footer class="site-footer">
-  
   <div class="site-footer-links">
     <a href="./index.html">KarUI</a>
     <a href="./theme.html">Theme</a>
     <a href="./elements.html">Elements</a>
+    <a href="./compatibility.html">Compatibility</a>
     <a href="./llms.txt">llms.txt</a>
     <a href="./LICENSE">MIT License</a>
   </div>

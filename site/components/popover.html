@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Popover — KarUI</title>
-<link rel="stylesheet" href="../../index.css">
+<link rel="stylesheet" href="../../dist/karui.full.min.css">
 <link rel="stylesheet" href="../../base/preview.css">
 <link rel="stylesheet" href="../site.css">
 </head>
@@ -21,6 +21,7 @@
         <a href="../index.html">Introduction</a>
         <a href="../theme.html">Theme</a>
         <a href="../elements.html">Elements</a>
+        <a href="../compatibility.html">Compatibility</a>
         <a href="../../llms.txt">llms.txt</a>
       </div>
     </div>
@@ -135,7 +136,7 @@
             <td>
               <span class="class-name">popover</span>
             </td>
-            <td>Auto-dismiss popover (closes on outside click or ESC)</td>
+            <td>Auto-dismiss popover (Escape or outside click where supported)</td>
           </tr>
           <tr>
             <td>
@@ -154,12 +155,6 @@
               <span class="class-name">commandfor="id" command="…"</span>
             </td>
             <td>On a button: <code class="kar-code">toggle-popover</code>, <code class="kar-code">show-popover</code>, or <code class="kar-code">hide-popover</code>. For Safari before 26.2, use <code class="kar-code">popovertarget</code> with <code class="kar-code">popovertargetaction="toggle"</code>, <code class="kar-code">"show"</code>, or <code class="kar-code">"hide"</code> on browsers with the Popover API.</td>
-          </tr>
-          <tr>
-            <td>
-              <span class="class-name">anchor="id"</span>
-            </td>
-            <td>Anchors popover to an element (use with --anchored)</td>
           </tr>
         </tbody>
       </table>
@@ -188,7 +183,7 @@
 &lt;!-- Anchored popover --&gt;
 &lt;button type="button" id="trigger" popovertarget="anchored"&gt;Open Menu&lt;/button&gt;
 
-&lt;div id="anchored" class="kar-popover kar-popover--anchored" popover anchor="trigger"&gt;
+&lt;div id="anchored" class="kar-popover kar-popover--anchored" popover&gt;
   &lt;p&gt;Anchored below the button&lt;/p&gt;
 &lt;/div&gt;
 
@@ -204,21 +199,27 @@
 
     <!-- Popover elements -->
     <div id="basic-popover" class="kar-popover" popover>
-      <p style="margin: 0">This is a default popover. Click outside or press ESC to close.</p>
+      <p style="margin: 0">This is a default popover. Use Close or press Escape.</p>
+      <button type="button" class="kar-button" popovertarget="basic-popover" popovertargetaction="hide">Close</button>
     </div>
 
-    <div id="small-popover" class="kar-popover kar-popover--sm" popover>Compact popover</div>
+    <div id="small-popover" class="kar-popover kar-popover--sm" popover>
+      <p>Compact popover</p>
+      <button type="button" class="kar-button" popovertarget="small-popover" popovertargetaction="hide">Close</button>
+    </div>
 
     <div id="large-popover" class="kar-popover kar-popover--lg" popover>
       <h3 style="margin: 0 0 0.5rem 0">Large Popover</h3>
       <p style="margin: 0">This is a larger popover with more room for content.</p>
+      <button type="button" class="kar-button" popovertarget="large-popover" popovertargetaction="hide">Close</button>
     </div>
 
-    <div id="anchored-popover" class="kar-popover kar-popover--anchored kar-popover--sm" popover anchor="anchor-btn">
+    <div id="anchored-popover" class="kar-popover kar-popover--anchored kar-popover--sm" popover>
       <div style="display: flex; flex-direction: column; gap: 0.25rem">
         <a href="#edit" style="text-decoration: none; color: inherit">Edit</a>
         <a href="#duplicate" style="text-decoration: none; color: inherit">Duplicate</a>
         <a href="#delete" style="text-decoration: none; color: inherit">Delete</a>
+        <button type="button" class="kar-button" popovertarget="anchored-popover" popovertargetaction="hide">Close</button>
       </div>
     </div>
 </div>
@@ -231,6 +232,7 @@
     <a href="../index.html">KarUI</a>
     <a href="../theme.html">Theme</a>
     <a href="../elements.html">Elements</a>
+    <a href="../compatibility.html">Compatibility</a>
     <a href="../../llms.txt">llms.txt</a>
     <a href="../../LICENSE">MIT License</a>
   </div>
