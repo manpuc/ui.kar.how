@@ -71,7 +71,7 @@
 <main class="site-main">
 <header class="site-header">
   <h1>KarUI</h1>
-  <p class="site-lead">クラスレスを土台にした軽い CSS コンポーネントライブラリ。白銀比の文字階梯、同心円の角丸、ボーダーレスな面の段差だけで組みます。JS なし、全部入り gzip 約 11 KB。</p>
+  <p class="site-lead">クラスレスを土台にした軽い CSS コンポーネントライブラリ。白銀比の文字階梯、同心円の角丸、ボーダーレスな面の段差だけで組みます。gzip -9 で core 9690 bytes、full 12773 bytes。</p>
   <div class="site-code">
 <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;
 &lt;body class="kar-ui"&gt;</pre>
@@ -148,9 +148,9 @@
 </section>
 <section class="site-section">
   <h2>導入</h2>
-  <p>全部入りの CSS を 1 枚読み込むのが基本です。JS は要りません。</p>
+  <p>v2 では core が既定です。v1 と同じ全 37 コンポーネントを使う場合は full を読み込みます。KarUI は CSS のみで使えます。</p>
   <h3>1. パッケージで入れる</h3>
-  <p>npm に <code>@manpuc/karui</code> として公開しています。</p>
+  <p>パッケージ名は <code>@manpuc/karui</code> です。以下の v2 向けの手順は v2 の公開後に使えます。</p>
   <div class="site-code site-code--line">
 <pre>pnpm add @manpuc/karui</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
@@ -160,18 +160,25 @@
 <pre>@import "@manpuc/karui";</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
-  <h3>2. CDN で読み込む</h3>
+  <p>full を使う場合は、上の import を次の行に差し替えます。</p>
   <div class="site-code site-code--line">
-<pre>&lt;link rel="stylesheet" href="https://unpkg.com/@manpuc/karui@1.0.0/dist/karui.min.css"&gt;</pre>
+<pre>@import "@manpuc/karui/dist/karui.full.min.css";</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
+  <h3>2. CDN で読み込む</h3>
+  <div class="site-code site-code--line">
+<pre>&lt;link rel="stylesheet" href="https://unpkg.com/@manpuc/karui@2.0.0/dist/karui.min.css"&gt;</pre>
+<button type="button" class="site-copy" aria-label="Copy code">Copy</button>
+</div>
+  <p>full を使う場合は、URL のファイル名を <code>karui.full.min.css</code> に差し替えます。</p>
   <h3>3. ファイルを直接置く</h3>
-  <p><a href="./dist/karui.min.css" download>karui.min.css</a>（全部入り、gzip 約 11 KB）をダウンロードして読み込みます。非圧縮版は <a href="./dist/karui.css">karui.css</a>、ソース一式は <a href="https://github.com/manpuc/ui.kar.how">GitHub リポジトリ</a> にあります。</p>
+  <p><a href="./dist/karui.min.css" download>karui.min.css</a>（core、gzip -9 で 9690 bytes）か、
+    <a href="./dist/karui.full.min.css" download>karui.full.min.css</a>（full、gzip -9 で 12773 bytes）をダウンロードして読み込みます。</p>
   <div class="site-code site-code--line">
 <pre>&lt;link rel="stylesheet" href="karui.min.css"&gt;</pre>
 <button type="button" class="site-copy" aria-label="Copy code">Copy</button>
 </div>
-  <h3>3. クラスを付ける</h3>
+  <h3>4. クラスを付ける</h3>
   <p>適用したい範囲の要素に <code>kar-ui</code> クラスを付けます。通常は <code>body</code> で十分です。このクラスの中だけでスタイルが効くので、既存の CSS とは衝突しません。</p>
   <div class="site-code site-code--line">
 <pre>&lt;body class="kar-ui"&gt;</pre>

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../code/code.css" />
     <link rel="stylesheet" href="../button/button.css" />
     <link rel="stylesheet" href="dialog.css" />
+    <script src="../../site/command-fallback.js" defer></script>
   </head>
   <body>
     <div class="section">
@@ -108,27 +109,33 @@
 
     <div class="code-section">
       <div class="code-section-header">Usage</div>
-      <pre class="kar-pre"><code>&lt;dialog id="my-dialog" class="kar-dialog"&gt;
+      <p>For Safari before 26.2, save the <a href="../../site/command-fallback.js" download>demo fallback</a>
+        next to your page. It calls <code>showModal()</code> and <code>close()</code> on browsers that
+        support dialog methods and lack <code>commandfor</code>.</p>
+      <pre class="kar-pre"><code>&lt;script src="command-fallback.js" defer&gt;&lt;/script&gt;
+
+&lt;dialog id="my-dialog" class="kar-dialog"&gt;
   &lt;div class="kar-dialog__header"&gt;
     &lt;h2 class="kar-dialog__title"&gt;Dialog Title&lt;/h2&gt;
-    &lt;button class="kar-dialog__close" commandfor="my-dialog" command="close"&gt;✕&lt;/button&gt;
+    &lt;button type="button" class="kar-dialog__close" commandfor="my-dialog" command="close"&gt;✕&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="kar-dialog__body"&gt;
     &lt;p&gt;Dialog content goes here.&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="kar-dialog__footer"&gt;
-    &lt;button class="kar-button kar-button--borderless" commandfor="my-dialog" command="close" autofocus&gt;Cancel&lt;/button&gt;
-    &lt;button class="kar-button kar-button--solid" commandfor="my-dialog" command="close"&gt;Confirm&lt;/button&gt;
+    &lt;button type="button" class="kar-button kar-button--borderless" commandfor="my-dialog" command="close" autofocus&gt;Cancel&lt;/button&gt;
+    &lt;button type="button" class="kar-button kar-button--solid" commandfor="my-dialog" command="close"&gt;Confirm&lt;/button&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;
 
-&lt;button commandfor="my-dialog" command="show-modal"&gt;Open Dialog&lt;/button&gt;
+&lt;button type="button" commandfor="my-dialog" command="show-modal"&gt;Open Dialog&lt;/button&gt;
 
 &lt;!-- Plain dialog inside .kar-ui: no class and no parts, so it's padded
      and its contents are spaced. Add a class to lay it out yourself. --&gt;
+&lt;button type="button" commandfor="note" command="show-modal"&gt;Open Note&lt;/button&gt;
 &lt;dialog id="note"&gt;
   &lt;p&gt;Saved.&lt;/p&gt;
-  &lt;button commandfor="note" command="close"&gt;Close&lt;/button&gt;
+  &lt;button type="button" commandfor="note" command="close"&gt;Close&lt;/button&gt;
 &lt;/dialog&gt;</code></pre>
     </div>
 

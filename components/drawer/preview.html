@@ -20,6 +20,7 @@
         align-items: center;
       }
     </style>
+    <script src="../../site/command-fallback.js" defer></script>
   </head>
   <body>
     <div class="section">
@@ -80,7 +81,7 @@
         <div class="kar-drawer__body">
           <p style="margin: 0">
             This drawer slides in from the right. It uses a native <code class="kar-code">&lt;dialog&gt;</code> element, so you get
-            backdrop, focus trapping, Escape to close, and accessibility for free. No JavaScript required.
+            backdrop, focus trapping, Escape to close, and native dialog semantics.
           </p>
         </div>
         <div class="kar-drawer__footer">
@@ -197,32 +198,35 @@
       <div class="section-header">What you get for free</div>
       <div class="examples">
         <p style="font-size: var(--site-text-read, 0.875rem); color: var(--kar-color-muted); line-height: 1.5">
-          The drawer uses a native <code class="kar-code">&lt;dialog&gt;</code> element with
-          <code class="kar-code">command="show-modal"</code> and <code class="kar-code">command="close"</code>, so there's no JavaScript
-          at all. You get backdrop via <code class="kar-code">::backdrop</code>, focus trapping, <code class="kar-code">Escape</code> to
-          close, scroll lock on the page behind, and proper accessibility (<code class="kar-code">role="dialog"</code>,
-          <code class="kar-code">aria-modal</code>) for free.
+          The drawer uses a native <code class="kar-code">&lt;dialog&gt;</code> element. Supported browsers handle
+          <code class="kar-code">command="show-modal"</code> and <code class="kar-code">command="close"</code> directly.
+          The dialog supplies the <code class="kar-code">::backdrop</code>, focus trapping, and <code class="kar-code">Escape</code> handling.
         </p>
       </div>
     </div>
 
     <div class="code-section">
       <div class="code-section-header">Usage</div>
-      <pre class="kar-pre"><code>&lt;!-- Trigger button --&gt;
-&lt;button commandfor="my-drawer" command="show-modal"&gt;Open Drawer&lt;/button&gt;
+      <p>For Safari before 26.2, save the <a href="../../site/command-fallback.js" download>demo fallback</a>
+        next to your page. It calls <code>showModal()</code> and <code>close()</code> on browsers that
+        support dialog methods and lack <code>commandfor</code>.</p>
+      <pre class="kar-pre"><code>&lt;script src="command-fallback.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- Trigger button --&gt;
+&lt;button type="button" commandfor="my-drawer" command="show-modal"&gt;Open Drawer&lt;/button&gt;
 
 &lt;!-- Right drawer (default) --&gt;
 &lt;dialog id="my-drawer" class="kar-drawer"&gt;
   &lt;div class="kar-drawer__header"&gt;
     &lt;span&gt;Drawer Title&lt;/span&gt;
-    &lt;button class="kar-drawer__close" commandfor="my-drawer" command="close"&gt;&amp;#10005;&lt;/button&gt;
+    &lt;button type="button" class="kar-drawer__close" commandfor="my-drawer" command="close"&gt;&amp;#10005;&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="kar-drawer__body"&gt;
     &lt;p&gt;Content goes here.&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="kar-drawer__footer"&gt;
-    &lt;button commandfor="my-drawer" command="close"&gt;Cancel&lt;/button&gt;
-    &lt;button commandfor="my-drawer" command="close"&gt;Save&lt;/button&gt;
+    &lt;button type="button" commandfor="my-drawer" command="close"&gt;Cancel&lt;/button&gt;
+    &lt;button type="button" commandfor="my-drawer" command="close"&gt;Save&lt;/button&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;
 
