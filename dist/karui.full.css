@@ -8,14 +8,14 @@
     --kar-color-fg: #000;
     --kar-color-bg: #fff;
     --kar-color-border: #000;
-    --kar-color-muted: #666;
+    --kar-color-muted: #5e5e5e;
     --kar-color-subtle: #f5f5f5;
     --kar-color-fill: #ebebeb;
     --kar-color-fill-strong: #e0e0e0;
     --kar-color-focus: #000;
-    --kar-color-danger: #dc2626;
-    --kar-color-warning: #9d6e00;
-    --kar-color-success: #15803d;
+    --kar-color-danger: #b91c1c;
+    --kar-color-warning: #805500;
+    --kar-color-success: #166534;
     --kar-font-sans:
       system-ui,
       -apple-system,
@@ -94,14 +94,14 @@
       --kar-color-fg: light-dark(#000, #fff);
       --kar-color-bg: light-dark(#fff, #1a1a1a);
       --kar-color-border: light-dark(#000, #fff);
-      --kar-color-muted: light-dark(#666, #999);
+      --kar-color-muted: light-dark(#5e5e5e, #b8b8b8);
       --kar-color-subtle: light-dark( color-mix(in srgb, var(--kar-color-fg) 4%, var(--kar-color-bg)), color-mix(in srgb, var(--kar-color-fg) 7%, var(--kar-color-bg)) );
       --kar-color-fill: light-dark( color-mix(in srgb, var(--kar-color-fg) 8%, var(--kar-color-bg)), color-mix(in srgb, var(--kar-color-fg) 14%, var(--kar-color-bg)) );
       --kar-color-fill-strong: light-dark( color-mix(in srgb, var(--kar-color-fg) 12%, var(--kar-color-bg)), color-mix(in srgb, var(--kar-color-fg) 20%, var(--kar-color-bg)) );
       --kar-color-focus: light-dark(#000, #fff);
-      --kar-color-danger: light-dark(#dc2626, #f87171);
-      --kar-color-warning: light-dark(#9d6e00, #db9705);
-      --kar-color-success: light-dark(#15803d, #4ade80);
+      --kar-color-danger: light-dark(#b91c1c, #fca5a5);
+      --kar-color-warning: light-dark(#805500, #fbbf24);
+      --kar-color-success: light-dark(#166534, #4ade80);
     }
   }
 }
@@ -947,6 +947,14 @@
     margin: 0;
     padding: 0;
     opacity: 0;
+  }
+  @supports selector(::-moz-progress-bar) {
+    .kar-date-input > input {
+      padding-inline-end: var(--kar-space-5);
+    }
+    .kar-date-input::after {
+      content: none;
+    }
   }
   @media (forced-colors: active) {
     .kar-date-input::after {
@@ -3107,7 +3115,7 @@
     box-shadow: none;
     color: inherit;
     cursor: pointer;
-    opacity: 0.6;
+    opacity: 0.75;
     font-size: 1em;
     line-height: 1;
     transition: opacity var(--kar-transition-fast);
@@ -3431,6 +3439,7 @@
   }
   :where(.kar-ui) mark,
   .kar-mark {
+    color: inherit;
     background-color: var(--kar-color-subtle);
     padding: 0.1em 0.2em;
   }

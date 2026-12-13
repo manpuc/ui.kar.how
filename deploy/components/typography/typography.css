@@ -159,6 +159,7 @@
 
   :where(.kar-ui) mark,
   .kar-mark {
+    color: inherit;
     background-color: var(--kar-color-subtle);
     padding: 0.1em 0.2em;
   }

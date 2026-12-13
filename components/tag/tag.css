@@ -94,7 +94,7 @@
       box-shadow: none;
       color: inherit;
       cursor: pointer;
-      opacity: 0.6;
+      opacity: 0.75;
       font-size: 1em;
       line-height: 1;
       transition: opacity var(--kar-transition-fast);

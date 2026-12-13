@@ -29,7 +29,7 @@ body {
 }
 
 .class-name .dim {
-  opacity: 0.4;
+  color: var(--kar-color-muted);
 }
 
 .examples {

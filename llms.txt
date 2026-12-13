@@ -6,7 +6,7 @@
 IMPORTANT: The npm package of the upstream is "mdst-ui", NOT "modest-ui".
 
 <!-- bundle-sizes -->
-Core: 9957 bytes · Full: 13050 bytes (gzip -9).
+Core: 9961 bytes · Full: 13075 bytes (gzip -9).
 <!-- /bundle-sizes -->
 
 - Based on: modest-ui 2.1.1 (https://modest-ui.com, GitHub: thisismodest/modest-ui)
@@ -211,9 +211,9 @@ Notes that differ from upstream:
 ## Design tokens (unchanged from upstream unless noted)
 
 Colors: --kar-color-fg #000, --kar-color-bg #fff, --kar-color-fill (fg 8% mixed into bg; field/control surface), --kar-color-border #000 (only the remaining lines above),
---kar-color-muted #666, --kar-color-subtle (fg 4% mixed into bg),
---kar-color-danger #dc2626, --kar-color-warning #9d6e00,
---kar-color-success #15803d.
+--kar-color-muted #5e5e5e, --kar-color-subtle (fg 4% mixed into bg),
+--kar-color-danger #b91c1c, --kar-color-warning #805500,
+--kar-color-success #166534.
 Fonts: --kar-font-sans system-ui stack, --kar-font-mono ui-monospace stack.
 Spacing: --kar-space-1 0.25rem … --kar-space-8 2rem (0.25rem steps);
 aliases xs/sm/md/lg/xl. Border width: 0.0625em (~1px).
