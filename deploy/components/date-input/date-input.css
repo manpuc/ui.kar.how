@@ -83,9 +83,8 @@
 
     /* Chromium's own button, kept as the click target under the drawn icon:
        invisible, stretched over the icon's spot, so clicking the icon opens
-       the picker while the date segments stay typeable. Browsers without
-       this button (iOS Safari, Firefox) open their picker from the field
-       itself, so nothing is needed there. */
+       the picker while the date segments stay typeable. iOS Safari has no
+       in-field button and opens its picker from the field itself. */
     & > input::-webkit-calendar-picker-indicator {
       position: absolute;
       inset-inline-end: calc(var(--kar-space-5) - var(--kar-space-sm));
@@ -95,6 +94,22 @@
       margin: 0;
       padding: 0;
       opacity: 0;
+    }
+  }
+
+  /* Firefox draws its own native calendar/clock button inside date, time, and
+     datetime-local inputs even with appearance: none, and exposes no
+     pseudo-element to hide it. Skip KarUI's overlay icon in Firefox so two
+     icons never appear side by side, and restore standard end padding. */
+  @supports selector(::-moz-progress-bar) {
+    .kar-date-input {
+      & > input {
+        padding-inline-end: var(--kar-space-5);
+      }
+
+      &::after {
+        content: none;
+      }
     }
   }
 

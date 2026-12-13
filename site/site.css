@@ -561,7 +561,8 @@ body {
 
 .site-preview .kar-table input:not([type="checkbox"], [type="radio"], [type="color"]),
 .site-preview .kar-table textarea,
-.site-preview .kar-table .kar-password-input {
+.site-preview .kar-table .kar-password-input,
+.site-preview .kar-table .kar-date-input {
   max-width: 18rem;
 }
 
