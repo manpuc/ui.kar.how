@@ -16,11 +16,11 @@ Tokens only — never hard-code a colour on the site.
 - Step 3 `--kar-color-fill-strong` (12%): strongest surface, popovers.
 - Neighbouring surfaces differ by exactly one step. Never nest the same step against itself; never nest past step 3 — use space instead.
 - Text: `--kar-color-fg` for body (≥4.5:1 on every step it sits on), `--kar-color-muted` only for secondary text that still meets 4.5:1 on its surface.
-- Dark mode is opt-in via `color-scheme`, tokens carry it; the site offers the toggle on the theme page.
+- Color scheme follows the system (`light dark`) by default when `light-dark()` is supported, with unlayered `color-scheme` overrides for fixed light or dark; the site offers a preview selector on the theme page.
 
 ## Typography
 
-- Silver-ratio scale only: `--kar-text-sm` 11.3px (notes, nav meta), base 16px (body), lg 22.6px (h3 / page subheads), xl 32px (h2), 2xl 45.3px (h1, once per page).
+- Silver-ratio scale: `--kar-text-sm` 11.3px (token; readable UI/meta text on the site and components uses the `0.875rem` / 14px floor via `--site-text-read`), base 16px (body), lg 22.6px (h3 / page subheads), xl 32px (h2), 2xl 45.3px (h1, once per page).
 - Line length for prose: 65–75ch. Headings use `text-wrap: balance`.
 - One family: the KarUI system-ui stack. Mono (ui-monospace stack) for code and class names only.
 
@@ -33,7 +33,7 @@ This is the site's strictest rule. Because nothing has a border, space is the on
 - Sections: `--kar-gap-section` (32px).
 - Page regions (header → content, content → footer, sidebar groups): 48–64px, always a multiple of the scale.
 - Every page must pass the squint test: with colours mentally removed, the grouping is still readable from spacing alone.
-- Introduction, theme, and elements pages follow the same section rhythm as component pages: h2 + 32px above, group gaps inside. No page may have headings or blocks touching.
+- Introduction, theme, elements, and compatibility pages follow the same section rhythm as component pages: h2 + 32px above, group gaps inside. No page may have headings or blocks touching.
 
 ## Layout
 
@@ -41,7 +41,7 @@ Structure mirrors ui.manpuc.me (Monolith UI registry): a landing page with the l
 
 ## Components on the site
 
-- Navigation links: plain text rows. The current page is marked by weight and a step-1 surface, never by a coloured bar.
+- Navigation links: plain text rows. The current page is marked by weight and a step-2 surface, never by a coloured bar.
 - Code blocks: step-1 surface, concentric radius, mono text, and a copy button at the top-right corner. The button is a small pill labelled "Copy"; on click it reads "Copied" for 2 seconds, then reverts. This is the one piece of site JavaScript allowed besides the theme playground.
 - Buttons and pills (site and library): text inside a pill or rounded shape starts at an optically aligned inset — inline padding is at least the shape's radius for pills (never less than 1em), so the first glyph sits where the curve settles, not jammed against the arc. The same text-start line is shared by stacked pills and fields.
 - Tables, examples, and previews sit on step-0 or step-1 only, spaced by the scale above.

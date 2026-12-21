@@ -55,8 +55,7 @@
       z-index: 1;
       transition:
         background var(--kar-transition),
-        color var(--kar-transition),
-        border-color var(--kar-transition);
+        color var(--kar-transition);
     }
 
     /* Label */

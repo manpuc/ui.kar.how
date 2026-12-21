@@ -192,11 +192,9 @@
   .kar-badge.kar-badge--solid {
     background: var(--kar-tone, var(--kar-color-fg));
     color: var(--kar-color-bg);
-    border-color: var(--kar-tone, var(--kar-color-fg));
   }
   .kar-badge.kar-badge--subtle {
     background: var(--_tone-subtle, var(--kar-color-subtle));
-    border-color: transparent;
   }
   .kar-badge.kar-badge--dot {
     width: 0.6em;
@@ -205,7 +203,6 @@
     padding: 0;
     font-size: var(--kar-text-base);
     background: var(--kar-tone, var(--kar-color-fg));
-    border-color: transparent;
     overflow: hidden;
     text-indent: -9999px;
   }
@@ -218,7 +215,6 @@
     padding: 0.2em 1em;
   }
   .kar-badge.kar-badge--lg {
-    font-size: 0.875rem;
     padding: 0.3em 1em;
   }
   .kar-badge.kar-badge--top-end {
@@ -245,9 +241,19 @@
     --kar-tone: var(--kar-color-info, var(--kar-color-fg));
   }
   @media (forced-colors: active) {
+    .kar-badge {
+      border: 1px solid CanvasText;
+    }
+    .kar-badge.kar-badge--solid {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
     .kar-badge.kar-badge--dot {
       forced-color-adjust: none;
       background: CanvasText;
+      border: none;
     }
   }
 }
@@ -303,7 +309,8 @@
     line-height: 1;
     transition: opacity var(--kar-transition-fast);
   }
-  .kar-banner .kar-banner__close:hover {
+  .kar-banner .kar-banner__close:hover,
+  .kar-banner .kar-banner__close:focus-visible {
     opacity: 1;
   }
   .kar-banner[data-state=visible] {
@@ -565,6 +572,11 @@
   .kar-card.kar-card--flush > .kar-card__body {
     padding: 0;
   }
+  @media (forced-colors: active) {
+    .kar-card {
+      border: 1px solid CanvasText;
+    }
+  }
 }
 
 /* components/checkbox/checkbox.css */
@@ -583,7 +595,6 @@
     border-radius: 50%;
     cursor: pointer;
     position: relative;
-    transition: border-color var(--kar-transition);
   }
   :where(.kar-ui) input:where([type=checkbox]:not([role=switch]):checked)::after,
   .kar-input:where([type=checkbox]:not([role=switch]):checked)::after {
@@ -631,7 +642,7 @@
     border-radius: 9999px;
     cursor: pointer;
     position: relative;
-    transition: background var(--kar-transition), border-color var(--kar-transition);
+    transition: background var(--kar-transition);
     --_dir: 1;
   }
   :is(:where(.kar-ui) input:where([type=checkbox][role=switch]), .kar-input:where([type=checkbox][role=switch])):dir(rtl) {
@@ -824,10 +835,6 @@
     margin-inline-start: auto;
     width: 1.25em;
     height: 1.25em;
-  }
-  :where(.kar-ui) details.kar-details--section:where([open]) > summary,
-  .kar-details.kar-details--section[open] > summary {
-    border-bottom-color: transparent;
   }
   @supports selector(::details-content) {
     :where(.kar-ui) details,
@@ -1057,7 +1064,6 @@
     margin: 0;
     padding: 0;
     border: none;
-    border-inline-start: none;
     border-radius: 0;
     background: var(--kar-color-bg);
     color: var(--kar-color-fg);
@@ -1067,7 +1073,6 @@
     transform: translateX(calc(100% * var(--_dir)));
     transition:
       transform var(--kar-transition-slow),
-      opacity var(--kar-transition-slow),
       overlay var(--kar-transition-slow) allow-discrete,
       display var(--kar-transition-slow) allow-discrete;
   }
@@ -1102,8 +1107,6 @@
   .kar-drawer.kar-drawer--start {
     inset-inline-end: auto;
     inset-inline-start: 0;
-    border-inline-start: none;
-    border-inline-end: none;
     transform: translateX(calc(-100% * var(--_dir)));
   }
   .kar-drawer.kar-drawer--start[open] {
@@ -1122,8 +1125,6 @@
   }
   .kar-drawer.kar-drawer--full {
     width: 100%;
-    border-inline-start: none;
-    border-inline-end: none;
   }
   .kar-drawer .kar-drawer__header {
     display: flex;
@@ -1248,7 +1249,6 @@
   .kar-dropdown.kar-dropdown--sm {
     padding-block: var(--kar-space-xs);
     padding-inline-end: calc(var(--kar-space-sm) + 1.5em);
-    background-position: var(--_side) var(--kar-space-sm) center;
   }
   :where(.kar-ui) select.kar-dropdown--lg,
   .kar-dropdown.kar-dropdown--lg {
@@ -1463,7 +1463,6 @@
     padding: var(--kar-space-md);
     border: none;
     border-radius: var(--kar-radius-container);
-    background: var(--kar-color-bg);
     color: var(--kar-color-fg);
     background: var(--kar-color-fill-strong);
   }
@@ -1949,7 +1948,8 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--kar-color-muted);
-    padding: var(--kar-space-sm) var(--kar-space-md) var(--kar-space-sm) 0;
+    padding-block: var(--kar-space-sm);
+    padding-inline: 0 var(--kar-space-md);
     border-bottom: var(--kar-border-width) solid var(--kar-color-fill);
   }
   :where(.kar-ui) th:where(:last-child),
@@ -1958,7 +1958,8 @@
   }
   :where(.kar-ui) td,
   .kar-table td {
-    padding: var(--kar-space-md) var(--kar-space-md) var(--kar-space-md) 0;
+    padding-block: var(--kar-space-md);
+    padding-inline: 0 var(--kar-space-md);
     vertical-align: middle;
     border-bottom: none;
   }
@@ -2001,7 +2002,8 @@
   }
   :where(.kar-ui) table.kar-table--sm th,
   .kar-table.kar-table--sm th {
-    padding: var(--kar-space-xs) var(--kar-space-sm) var(--kar-space-xs) 0;
+    padding-block: var(--kar-space-xs);
+    padding-inline: 0 var(--kar-space-sm);
   }
   :where(.kar-ui) table.kar-table--sm th:where(:last-child),
   .kar-table.kar-table--sm th:last-child {
@@ -2009,7 +2011,8 @@
   }
   :where(.kar-ui) table.kar-table--sm td,
   .kar-table.kar-table--sm td {
-    padding: var(--kar-space-sm) var(--kar-space-sm) var(--kar-space-sm) 0;
+    padding-block: var(--kar-space-sm);
+    padding-inline: 0 var(--kar-space-sm);
   }
   :where(.kar-ui) table.kar-table--sm td:where(:last-child),
   .kar-table.kar-table--sm td:last-child {
@@ -2118,6 +2121,7 @@
   }
   :is(.kar-tabs .kar-tabs__tab[data-disabled], .kar-tabs .kar-tabs__tab[data-disabled=true]):hover {
     color: var(--kar-color-muted);
+    background: none;
   }
   .kar-tabs .kar-tabs__panel {
     padding: var(--kar-space-md) 0;
@@ -2170,6 +2174,10 @@
   .kar-tabs.kar-tabs--sm .kar-tabs__panel {
     padding: var(--kar-space-sm) 0;
   }
+  .kar-tabs:where(:not(.kar-tabs--pills, .kar-tabs--vertical)) .kar-tabs__tab[data-state=active]:focus-visible {
+    outline-color: var(--kar-color-bg);
+    outline-offset: -4px;
+  }
   @media (forced-colors: active) {
     .kar-tabs .kar-tabs__tab[data-state=active],
     .kar-tabs.kar-tabs--pills .kar-tabs__tab[data-state=active],
@@ -2215,10 +2223,8 @@
   }
   .kar-tag.kar-tag--subtle {
     background: var(--_tone-subtle, var(--kar-color-subtle));
-    border-color: transparent;
   }
   .kar-tag.kar-tag--borderless {
-    border-color: transparent;
     background: transparent;
   }
   .kar-tag.kar-tag--muted {
@@ -2226,7 +2232,6 @@
     --_tone-subtle: var(--kar-color-subtle);
   }
   .kar-tag.kar-tag--sm {
-    font-size: 0.875rem;
     padding: 0.1875em 1em;
   }
   .kar-tag.kar-tag--lg {
@@ -2235,7 +2240,6 @@
   }
   .kar-tag.kar-tag--pill {
     border-radius: 9999px;
-    padding-inline: 1em;
   }
   .kar-tag.kar-tag--interactive {
     cursor: pointer;
@@ -2281,6 +2285,17 @@
   }
   .kar-tag--info {
     --kar-tone: var(--kar-color-info, var(--kar-color-fg));
+  }
+  @media (forced-colors: active) {
+    .kar-tag:not(.kar-tag--borderless) {
+      border: 1px solid CanvasText;
+    }
+    .kar-tag.kar-tag--solid {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
   }
 }
 

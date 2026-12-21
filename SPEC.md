@@ -34,7 +34,7 @@ modest-ui を、ふじかわさんのツール群（packbridge / converter / mcl
 実装時に判断し変更（2026-12-08）: 単一ファイル構成ではなく、元のモジュール構成を保つ方が差分を追いやすいため、上流のレイアウトをそのまま使う。
 
 - SPEC.md → 本ファイル
-- index.css → 核だけを import する入口
+- core.css / index.css → 核（core.css）と全コンポーネント（index.css）の入口
 - base/tokens.css → トークン定義（色は元の値、文字・角丸・線の扱いが新規定）
 - base/reset.css → 元のまま
 - components/ → 部品ごとの CSS（核の範囲だけを同梱）
@@ -61,7 +61,7 @@ modest-ui を、ふじかわさんのツール群（packbridge / converter / mcl
 | Token | Value | px換算 | 主な用途 |
 |---|---|---|---|
 | --kar-text-xs | 0.5rem | 8px | 装飾・バッジ内の数字など、可読文字には使わない |
-| --kar-text-sm | 0.707rem | 11.3px | 注釈、ラベル、表の補助文字（可読の下限） |
+| --kar-text-sm | 0.707rem | 11.3px | 注釈、ラベル、表の補助文字（トークン定義。現在のコンポーネント可読下限は `0.875rem` / 14px 例外を適用） |
 | --kar-text-base | 1rem | 16px | 本文、入力、ボタン |
 | --kar-text-lg | 1.414rem | 22.6px | 小見出し、カード見出し（h3相当） |
 | --kar-text-xl | 2rem | 32px | 見出し（h2相当） |
@@ -69,8 +69,8 @@ modest-ui を、ふじかわさんのツール群（packbridge / converter / mcl
 | --kar-text-3xl | 4rem | 64px | ヒーロー表示のみ |
 
 - 行間はサイズと逆向きに締める: base 1.5 / lg 1.3 / xl 1.2 / 2xl以上 1.1（元の --kar-line-height: 1.5 を base に維持し、見出し側だけ段階トークンを追加）
-- 見出し h1-h6 は上表のトークンに割り当てる: h1 = 2xl / h2 = xl / h3 = lg / h4 = base / h5 = base（太さで差を付ける）/ h6 = sm。新しい中間サイズは作らない（比率の階梯を崩さないため）。初版案の h4 = lg は h3 と同寸で階層が付かないため、実装時にこの割り当てへ修正した（2026-12-08）
-- 14px や 12px のような階梯外サイズを足してはいけない。足したくなったら、それは階梯の失敗として SPEC を見直す
+- 見出し h1-h6 は上表のトークンに割り当てる: h1 = 2xl / h2 = xl / h3 = lg / h4 = base / h5 = base（太さで差を付ける）/ h6 = 0.875rem（14px 可読性下限例外、`small`・表見出し等の補助テキスト同様）。新しい中間サイズは作らない（比率の階梯を崩さないため）。初版案の h4 = lg は h3 と同寸で階層が付かないため、実装時にこの割り当てへ修正した（2026-12-08）
+- 14px や 12px のような階梯外サイズを足してはいけない（可読性下限の `0.875rem` / 14px 例外を除く）。足したくなったら、それは階梯の失敗として SPEC を見直す
 
 新しい規定 2: 同心円の角丸
 
@@ -82,7 +82,7 @@ modest-ui を、ふじかわさんのツール群（packbridge / converter / mcl
   - 例: 余白 16px のカード内の入力欄 8px → カード 24px
   - 例: 余白 24px のダイアログ内のカード 24px → ダイアログ 48px
 - 元の --kar-radius トークンは廃止し、単一値で全要素の角丸を決める書き方を禁止する
-- ピル形（9999px）はタグとバッジだけに残す（元の Monolith 的な全面ピル化はしない）
+- ピル形（9999px）はボタン・スイッチ・バッジ・タブ・`.kar-tag--pill` に使う
 - 角丸の検証はデモページの入れ子例（ダイアログ > カード > 入力欄）で行う
 
 新しい規定 3: スマホで入力時に拡大されない
@@ -94,14 +94,14 @@ iOS Safari はフォントサイズが 16px 未満の入力欄にフォーカス
 - 保険として、タッチデバイス向けに @media (pointer: coarse) で入力系の font-size が 1rem 未満にならないことを強制する
 - viewport の maximum-scale や user-scalable=no で拡大を止める方法は使わない。利用者側のピンチズームまで奪うためで、アクセシビリティ違反として扱う
 
-継承して変えないトークン（元の値のまま）:
+継承して変えないトークン（色トークンは Phase 2 WCAG AA 調整で更新）:
 
-- 色: --kar-color-fg #000 / --kar-color-bg #fff / --kar-color-border #000 / --kar-color-muted #666 / subtle は前景4%混合
-- 状態色: danger #dc2626 / warning #9d6e00 / success #15803d
+- 色: --kar-color-fg #000 / --kar-color-bg #fff（ダーク #1a1a1a） / --kar-color-border #000 / --kar-color-muted #5e5e5e（ダーク #b8b8b8） / subtle・fill・fill-strong は前景 4% / 8% / 12% 混合（ダーク 7% / 14% / 20%）
+- 状態色: danger #b91c1c（ダーク #fca5a5） / warning #805500（ダーク #fbbf24） / success #166534（ダーク #4ade80）
 - 線: --kar-border-width 0.0625em（約1px）
 - 書体: --kar-font-sans system-ui 系 / --kar-font-mono ui-monospace 系
 - 余白: 0.25rem 刻みの --kar-space-1 から 8、flow-space 1em
-- 動き: 50 / 100 / 200ms ease-out（prefers-reduced-motion 時は 0s）。banner は即時表示、details は grid 行で開閉、dialog / popover はフェード＋微スライド、toast はフェード、drawer はスライド＋フェード
+- 動き: 50 / 100 / 200ms ease-out（prefers-reduced-motion 時は 0s）。banner は即時表示、details は grid 行で開閉、dialog / popover はフェード＋微スライド、toast はフェード、drawer はスライド（backdrop がフェード）
 - フォーカス: 単一のキーボードリング、RTL は論理プロパティ、リセットは .kar-ui 内のみ
 - 配色: `light-dark()` 対応時は既定で OS・ブラウザの設定に追従する。レイヤー外の `:root { color-scheme: light; }` でライト固定、`:root { color-scheme: dark; }` でダーク固定。既存の `color-scheme: light dark` は引き続きシステム追従。非対応時の KarUI 配色はライト固定。
 
@@ -115,7 +115,7 @@ iOS Safari はフォントサイズが 16px 未満の入力欄にフォーカス
 
 - 既定では枠線を描かない。区切りは面の色差（--kar-color-subtle 4% / --kar-color-fill 8%）と余白で付ける
 - カードはできる限り使わない。実画面はフラットな区切り（見出し + 余白）を既定とし、面で囲むのは意味のあるまとまりだけにする。ライブラリ側のカード自体は残すが、面の塗りだけの姿にする
-- 残す線は最小限: 表の見出し行の下の1本（fill 色で弱く）、フォーカスとエラーの状態リング（入力欄の inset 2px）、状態色のアクセント端（バナーとトースト、色付きの場合のみ）、明示的に選ぶ場合の変種（table--bordered、banner の border 変種）
+- 残す線は最小限: 表の見出し行の下の1本（fill 色で弱く）、フォーカスとエラーの状態リング（入力欄の inset 2px）、明示的に選ぶ場合の変種（table--bordered、banner の border 変種）。バナーとトーストの状態色は 6% の面ティントで表現する
 - 影は使わない。ダイアログは背面の暗転と段1の面で、ポップオーバーは最強の段3の面で区別する。--kar-shadow 系トークンは none に固定し、どこからも影を戻せないようにする
 - 操作部品は丸くする: スイッチはピル形（トラック 9999px、つまみ円形）、チェックボックスは円形（チェック時は円形の点）、ラジオは円形のまま、range のつまみは円形のまま
 - ボタンもピル形にする（2026-12-08）: 「押せるものはピル、入力欄は同心円の角丸」という形の役割分担。同心円の例外はボタンとタグだけにする。サイズは一般的な目安に寄せる: スイッチ 48x26px、チェックとラジオは 18px

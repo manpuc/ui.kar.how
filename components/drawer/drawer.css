@@ -14,7 +14,6 @@
     margin: 0;
     padding: 0;
     border: none;
-    border-inline-start: none;
     border-radius: 0;
     background: var(--kar-color-bg);
     color: var(--kar-color-fg);
@@ -32,7 +31,6 @@
     transform: translateX(calc(100% * var(--_dir)));
     transition:
       transform var(--kar-transition-slow),
-      opacity var(--kar-transition-slow),
       overlay var(--kar-transition-slow) allow-discrete,
       display var(--kar-transition-slow) allow-discrete;
 
@@ -70,8 +68,6 @@
   .kar-drawer.kar-drawer--start {
     inset-inline-end: auto;
     inset-inline-start: 0;
-    border-inline-start: none;
-    border-inline-end: none;
     transform: translateX(calc(-100% * var(--_dir)));
 
     &[open] {
@@ -95,8 +91,6 @@
 
   .kar-drawer.kar-drawer--full {
     width: 100%;
-    border-inline-start: none;
-    border-inline-end: none;
   }
 
   /* Header */

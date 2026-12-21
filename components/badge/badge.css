@@ -29,12 +29,10 @@
     &.kar-badge--solid {
       background: var(--kar-tone, var(--kar-color-fg));
       color: var(--kar-color-bg);
-      border-color: var(--kar-tone, var(--kar-color-fg));
     }
 
     &.kar-badge--subtle {
       background: var(--_tone-subtle, var(--kar-color-subtle));
-      border-color: transparent;
     }
 
     &.kar-badge--dot {
@@ -44,7 +42,6 @@
       padding: 0;
       font-size: var(--kar-text-base);
       background: var(--kar-tone, var(--kar-color-fg));
-      border-color: transparent;
       overflow: hidden;
       text-indent: -9999px;
     }
@@ -66,7 +63,6 @@
     }
 
     &.kar-badge--lg {
-      font-size: 0.875rem; /* readability floor: 14px */
       padding: 0.3em 1em;
     }
 
@@ -109,9 +105,21 @@
   /* Windows High Contrast (forced colours) removes fills, so the parts that
      show state are redrawn in the user's system colours. */
   @media (forced-colors: active) {
+    .kar-badge {
+      border: 1px solid CanvasText;
+    }
+
+    .kar-badge.kar-badge--solid {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+
     .kar-badge.kar-badge--dot {
       forced-color-adjust: none;
       background: CanvasText;
+      border: none;
     }
   }
 }
