@@ -30,11 +30,9 @@
 
     &.kar-tag--subtle {
       background: var(--_tone-subtle, var(--kar-color-subtle));
-      border-color: transparent;
     }
 
     &.kar-tag--borderless {
-      border-color: transparent;
       background: transparent;
     }
 
@@ -48,7 +46,6 @@
     /* Sizes */
 
     &.kar-tag--sm {
-      font-size: 0.875rem; /* readability floor: 14px */
       padding: 0.1875em 1em;
     }
 
@@ -61,7 +58,6 @@
 
     &.kar-tag--pill {
       border-radius: 9999px;
-      padding-inline: 1em;
     }
 
     /* Interactive (dismissible / clickable) */
@@ -125,5 +121,18 @@
 
   .kar-tag--info {
     --kar-tone: var(--kar-color-info, var(--kar-color-fg));
+  }
+
+  @media (forced-colors: active) {
+    .kar-tag:not(.kar-tag--borderless) {
+      border: 1px solid CanvasText;
+    }
+
+    .kar-tag.kar-tag--solid {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
   }
 }

@@ -30,7 +30,8 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--kar-color-muted);
-    padding: var(--kar-space-sm) var(--kar-space-md) var(--kar-space-sm) 0;
+    padding-block: var(--kar-space-sm);
+    padding-inline: 0 var(--kar-space-md);
     /* The one structural line kept in the borderless design, in the
        faintest fill colour. */
     border-bottom: var(--kar-border-width) solid var(--kar-color-fill);
@@ -43,7 +44,8 @@
 
   :where(.kar-ui) td,
   .kar-table td {
-    padding: var(--kar-space-md) var(--kar-space-md) var(--kar-space-md) 0;
+    padding-block: var(--kar-space-md);
+    padding-inline: 0 var(--kar-space-md);
     vertical-align: middle;
     border-bottom: none;
   }
@@ -99,7 +101,8 @@
 
   :where(.kar-ui) table.kar-table--sm th,
   .kar-table.kar-table--sm th {
-    padding: var(--kar-space-xs) var(--kar-space-sm) var(--kar-space-xs) 0;
+    padding-block: var(--kar-space-xs);
+    padding-inline: 0 var(--kar-space-sm);
   }
 
   :where(.kar-ui) table.kar-table--sm th:where(:last-child),
@@ -109,7 +112,8 @@
 
   :where(.kar-ui) table.kar-table--sm td,
   .kar-table.kar-table--sm td {
-    padding: var(--kar-space-sm) var(--kar-space-sm) var(--kar-space-sm) 0;
+    padding-block: var(--kar-space-sm);
+    padding-inline: 0 var(--kar-space-sm);
   }
 
   :where(.kar-ui) table.kar-table--sm td:where(:last-child),

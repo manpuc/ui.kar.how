@@ -10,7 +10,7 @@ Fujikawa himself, a solo developer who builds and operates many small web tools 
 
 ## Product Purpose
 
-KarUI is Fujikawa's personal CSS component library (a remake of modest-ui v2.1.1, MIT). The site is its component documentation: every component on its own page with live examples, plus an introduction, a theme playground, and an elements reference. Success is when Fujikawa (or an agent acting for him) can find a component, see exactly how it behaves, and copy the pattern in under a minute — and when the site itself is the best demonstration of the library's rules.
+KarUI is Fujikawa's personal CSS component library (a remake of modest-ui v2.1.1, MIT). The site is its component documentation: every component on its own page with live examples, plus an introduction, a theme playground, an elements reference, and a compatibility guide. Success is when Fujikawa (or an agent acting for him) can find a component, see exactly how it behaves, and copy the pattern in under a minute — and when the site itself is the best demonstration of the library's rules.
 
 ## Brand Personality
 

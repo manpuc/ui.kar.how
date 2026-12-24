@@ -9,7 +9,6 @@
     padding: var(--kar-space-md);
     border: none;
     border-radius: var(--kar-radius-container);
-    background: var(--kar-color-bg);
     color: var(--kar-color-fg);
     /* No shadow: a floating surface takes the strongest step instead. */
     background: var(--kar-color-fill-strong);

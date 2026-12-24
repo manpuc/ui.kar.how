@@ -68,6 +68,7 @@
 
         &:hover {
           color: var(--kar-color-muted);
+          background: none;
         }
       }
     }
@@ -153,6 +154,11 @@
         padding: var(--kar-space-sm) 0;
       }
     }
+  }
+
+  .kar-tabs:where(:not(.kar-tabs--pills, .kar-tabs--vertical)) .kar-tabs__tab[data-state="active"]:focus-visible {
+    outline-color: var(--kar-color-bg);
+    outline-offset: -4px;
   }
 
   /* Windows High Contrast (forced colours) removes fills, so the parts that

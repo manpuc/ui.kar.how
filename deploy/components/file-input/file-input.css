@@ -82,7 +82,6 @@
   .kar-input--solid:where([type="file"])::file-selector-button {
     --_bg: var(--kar-color-fg);
     --_fg: var(--kar-color-bg);
-    border-color: var(--kar-color-fg);
   }
 
   .kar-input--borderless:where([type="file"]),

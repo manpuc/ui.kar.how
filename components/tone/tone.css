@@ -11,7 +11,7 @@
   /* Tone
      One class sets the status colour on any component that has one: button,
      badge, tag, banner, toast, progress, and OTP input. Each component decides
-     how to use it (text, border, fill, or an accent edge).
+     how to use it (text, border, fill, or a surface tint).
 
      Make your own by setting --kar-tone on the element:
        .my-brand { --kar-tone: rebeccapurple; } */

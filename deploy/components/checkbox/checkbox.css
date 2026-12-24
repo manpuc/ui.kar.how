@@ -19,7 +19,6 @@
     border-radius: 50%;
     cursor: pointer;
     position: relative;
-    transition: border-color var(--kar-transition);
   }
 
   :where(.kar-ui) input:where([type="checkbox"]:not([role="switch"]):checked)::after,
@@ -82,9 +81,7 @@
     border-radius: 9999px;
     cursor: pointer;
     position: relative;
-    transition:
-      background var(--kar-transition),
-      border-color var(--kar-transition);
+    transition: background var(--kar-transition);
 
     /* The thumb slides towards the end edge; --_dir flips it in RTL */
     --_dir: 1;

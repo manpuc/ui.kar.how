@@ -80,7 +80,6 @@
     padding-block: var(--kar-space-xs);
     padding-inline-end: calc(var(--kar-space-sm) + 1.5em);
     /* Padding only: a select never drops below 1rem (iOS zoom rule). */
-    background-position: var(--_side) var(--kar-space-sm) center;
   }
 
   :where(.kar-ui) select.kar-dropdown--lg,

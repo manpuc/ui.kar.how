@@ -19,7 +19,6 @@
     border: none;
     border-radius: var(--_radius, 50%);
     cursor: pointer;
-    transition: border-color var(--kar-transition);
   }
 
   :where(.kar-ui) input:where([type="color"]:focus-visible),

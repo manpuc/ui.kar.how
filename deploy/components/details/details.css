@@ -117,11 +117,6 @@
     height: 1.25em;
   }
 
-  :where(.kar-ui) details.kar-details--section:where([open]) > summary,
-  .kar-details.kar-details--section[open] > summary {
-    border-bottom-color: transparent;
-  }
-
   /* Smooth open/close via grid row transition (works in Safari without
      interpolate-size; prefers-reduced-motion zeroes --kar-transition-slow). */
   @supports selector(::details-content) {

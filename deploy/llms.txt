@@ -6,7 +6,7 @@
 IMPORTANT: The npm package of the upstream is "mdst-ui", NOT "modest-ui".
 
 <!-- bundle-sizes -->
-Core: 9961 bytes · Full: 13075 bytes (gzip -9).
+Core: 9926 bytes · Full: 13071 bytes (gzip -9).
 <!-- /bundle-sizes -->
 
 - Based on: modest-ui 2.1.1 (https://modest-ui.com, GitHub: thisismodest/modest-ui)
@@ -59,19 +59,19 @@ compatible browsers handle the click natively.
 ## Type scale — silver ratio (CHANGED from upstream)
 
 Font sizes follow the silver ratio 1 : sqrt(2) (~1.414) from a 1rem base.
-Every two steps exactly double. Never add an off-scale size (no 12px, no 14px).
+Every two steps exactly double. Never add arbitrary off-scale sizes (exception: a 0.875rem / 14px readability floor is used for small UI text such as labels, captions, table headers, h6, small, badges, tags, and code).
 
 | Token            | Value    | Use |
 | ---------------- | -------- | --- |
 | --kar-text-xs   | 0.5rem   | Decorative only. Never for readable text. |
-| --kar-text-sm   | 0.707rem | Captions, labels, table headers. The readable floor. |
+| --kar-text-sm   | 0.707rem | 0.707rem token; component small text uses the 0.875rem (14px) readability floor. |
 | --kar-text-base | 1rem     | Body, inputs, buttons. |
 | --kar-text-lg   | 1.414rem | h3, card headings. |
 | --kar-text-xl   | 2rem     | h2. |
 | --kar-text-2xl  | 2.828rem | h1. |
 | --kar-text-3xl  | 4rem     | Hero display only. |
 
-Headings: h1 = 2xl, h2 = xl, h3 = lg, h4 = base, h5 = base, h6 = sm.
+Headings: h1 = 2xl, h2 = xl, h3 = lg, h4 = base, h5 = base, h6 = 0.875rem (14px readability floor).
 Line height tightens as size grows: base 1.5, lg 1.3, xl 1.2, 2xl and up 1.1.
 
 Form controls (input, textarea, select) never go below 1rem — iOS Safari
@@ -82,7 +82,7 @@ its padding, never its font size. Never disable zoom via the viewport
 ## Surfaces and spacing (the borderless system)
 
 Background colour is a step scale: the foreground mixed into the
-background at 0 / 4 / 8 / 12 percent. Neighbouring surfaces always differ
+background at 0 / 4 / 8 / 12 percent (7 / 14 / 20 percent in dark mode). Neighbouring surfaces always differ
 by exactly one step; never put the same step against itself, and never
 nest past step 3 — separate with space instead.
 
@@ -152,10 +152,9 @@ border: grouping is a fill step (--kar-color-subtle 4%, --kar-color-fill
 lay out flat sections (heading + space) and reach for a surface only when a
 group truly needs one; .kar-card remains, as a fill-only panel.
 Lines that remain, by design: the table header's one faint rule (fill
-colour), focus and error rings on fields (inset 2px), the tone accent edge
-on banner/toast when a status class is set, and opt-in bordered variants
-(.kar-table--bordered, banner border modifiers). Shadows are never used:
-the --kar-shadow tokens are pinned to none. Hover is a tint, never a ring.
+colour), focus and error rings on fields (inset 2px), and opt-in bordered
+variants (.kar-table--bordered, banner border modifiers). Shadows are never
+used: the --kar-shadow tokens are pinned to none. Hover is a tint, never a ring.
 Controls are round: switch = pill track with a round thumb, checkbox =
 circle with a round dot when checked, radio and range thumb = circles.
 Buttons are pills too — shape carries the role: pill means pressable,
@@ -202,7 +201,7 @@ Notes that differ from upstream:
 - Form errors: a `<small>` straight after an invalid field turns the error colour.
 - Motion: banners appear instantly; dialogs and popovers fade and lift in/out,
   details expand/collapse via grid rows (where `::details-content` is supported),
-  toasts fade, and drawers slide and fade. Transitions are 50 / 100 / 200ms
+  toasts fade, and drawers slide (with fading backdrop). Transitions are 50 / 100 / 200ms
   (zeroed under `prefers-reduced-motion: reduce`).
 - Focus: one keyboard ring for everything.
 - Right-to-left: components use logical properties and mirror in `dir="rtl"`.
@@ -210,11 +209,12 @@ Notes that differ from upstream:
 
 ## Design tokens (unchanged from upstream unless noted)
 
-Colors: --kar-color-fg #000, --kar-color-bg #fff, --kar-color-fill (fg 8% mixed into bg; field/control surface), --kar-color-border #000 (only the remaining lines above),
---kar-color-muted #5e5e5e, --kar-color-subtle (fg 4% mixed into bg),
---kar-color-danger #b91c1c, --kar-color-warning #805500,
---kar-color-success #166534.
+Colors: --kar-color-fg #000, --kar-color-bg #fff (dark #1a1a1a), --kar-color-fill (fg 8% mixed into bg; field/control surface), --kar-color-border #000 (only the remaining lines above),
+--kar-color-muted #5e5e5e (dark #b8b8b8), --kar-color-subtle (fg 4% mixed into bg; dark 7%),
+--kar-color-danger #b91c1c (dark #fca5a5), --kar-color-warning #805500 (dark #fbbf24),
+--kar-color-success #166534 (dark #4ade80). Optional hooks: --kar-color-info, --kar-tone,
+--kar-font-text / --kar-font-ui, --kar-focus-ring / --kar-focus-offset.
 Fonts: --kar-font-sans system-ui stack, --kar-font-mono ui-monospace stack.
 Spacing: --kar-space-1 0.25rem … --kar-space-8 2rem (0.25rem steps);
 aliases xs/sm/md/lg/xl. Border width: 0.0625em (~1px).
-Shadows, backdrop, z-overlay, disabled opacity: as upstream.
+Shadows (--kar-shadow, --kar-shadow-sm): none. Backdrop, z-overlay, disabled opacity: as upstream.
