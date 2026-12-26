@@ -1,9 +1,24 @@
 {
     "author": "Kouki Fujikawa (manpuc)",
     "description": "KarUI — a light, borderless CSS component library. Silver-ratio type scale, concentric radii, surface steps instead of borders, no shadows, no JavaScript.",
+    "exports": {
+        ".": {
+            "style": "./dist/karui.min.css",
+            "default": "./dist/karui.min.css"
+        },
+        "./dist/*": "./dist/*",
+        "./core.css": "./core.css",
+        "./index.css": "./index.css",
+        "./base/tokens.css": "./base/tokens.css",
+        "./base/reset.css": "./base/reset.css",
+        "./components/*.css": "./components/*.css",
+        "./llms.txt": "./llms.txt",
+        "./package.json": "./package.json"
+    },
     "files": [
         "dist",
-        "base",
+        "base/tokens.css",
+        "base/reset.css",
         "components/**/*.css",
         "core.css",
         "index.css",
@@ -31,7 +46,8 @@
     "scripts": {
         "build": "node scripts/build-css.mjs",
         "dev": "node scripts/dev.mjs",
-        "site": "node scripts/build-css.mjs && node scripts/build-site.mjs && node scripts/build-site.mjs --deploy"
+        "site": "node scripts/build-css.mjs && node scripts/build-site.mjs && node scripts/build-site.mjs --deploy",
+        "test": "node --test scripts/check.test.mjs"
     },
     "style": "dist/karui.min.css",
     "version": "2.1.0",

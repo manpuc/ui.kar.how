@@ -72,7 +72,7 @@
 <main class="site-main">
 <header class="site-header">
   <h1>Card</h1>
-  <p class="site-lead">A bordered container for grouping content with optional header, body, and footer sections.</p>
+  <p class="site-lead">A surface container for grouping content with optional header, body, and footer sections.</p>
   <p class="site-meta"><code>.kar-card</code></p>
 </header>
 <div class="site-preview">
@@ -138,7 +138,7 @@
               <div class="kar-card kar-card--borderless">
                 <div class="kar-card__header">Borderless</div>
                 <div class="kar-card__body">
-                  <p class="kar-p" style="margin: 0">No outer border. Inner dividers remain.</p>
+                  <p class="kar-p" style="margin: 0">Compatibility modifier; KarUI cards are borderless by default.</p>
                 </div>
               </div>
             </td>
@@ -191,7 +191,7 @@
               <div class="kar-card">
                 <div class="kar-card__header kar-card__header--borderless">Borderless Header</div>
                 <div class="kar-card__body">
-                  <p class="kar-p" style="margin: 0">Header without a bottom border, useful for pricing cards or hero sections.</p>
+                  <p class="kar-p" style="margin: 0">Compatibility modifier; headers have no bottom border by default in KarUI.</p>
                 </div>
               </div>
             </td>
@@ -203,10 +203,10 @@
             <td>
               <div class="kar-card">
                 <div class="kar-card__body">
-                  <p class="kar-p" style="margin: 0">Footer without a top border, useful for tags or metadata.</p>
+                  <p class="kar-p" style="margin: 0">Compatibility modifier; footers have no top border by default in KarUI.</p>
                 </div>
                 <div class="kar-card__footer kar-card__footer--borderless" style="display: flex; gap: var(--kar-space-xs)">
-                  <span style="font-size: var(--site-text-read); color: var(--kar-color-muted)">No divider above</span>
+                  <span style="font-size: var(--site-text-read); color: var(--kar-color-muted)">No border above</span>
                 </div>
               </div>
             </td>
@@ -276,13 +276,13 @@
   &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;!-- Borderless header (no bottom border) --&gt;
+&lt;!-- Borderless header (compatibility modifier; borderless by default) --&gt;
 &lt;div class="kar-card"&gt;
   &lt;div class="kar-card__header kar-card__header--borderless"&gt;Title&lt;/div&gt;
   &lt;div class="kar-card__body"&gt;Content&lt;/div&gt;
 &lt;/div&gt;
 
-&lt;!-- Borderless footer (no top border) --&gt;
+&lt;!-- Borderless footer (compatibility modifier; borderless by default) --&gt;
 &lt;div class="kar-card"&gt;
   &lt;div class="kar-card__body"&gt;Content&lt;/div&gt;
   &lt;div class="kar-card__footer kar-card__footer--borderless"&gt;

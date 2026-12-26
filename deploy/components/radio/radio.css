@@ -164,6 +164,11 @@
         outline-offset: -1px;
       }
 
+      &:has(input[type="radio"]:focus-visible) {
+        outline: var(--kar-focus-ring, 2px solid Highlight);
+        outline-offset: 2px;
+      }
+
       &:has(input[type="radio"]:disabled) {
         border-color: GrayText;
       }

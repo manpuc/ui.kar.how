@@ -3,7 +3,7 @@
 
      A light structure layer so plain forms read well: fields stack with a
      small gap under their label and the flow gap between fields, and
-     fieldsets get a border and a legend.
+     fieldsets get borderless padding and a styled legend.
 
      Everything here has zero specificity, so any rule you write wins. Spacing
      follows --kar-flow-space (between fields) and --kar-space-xs (label to
