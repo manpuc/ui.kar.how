@@ -462,6 +462,7 @@
   .kar-button:disabled,
   .kar-button[aria-disabled=true] {
     --_hover: none;
+    background-image: none;
     opacity: var(--kar-disabled-opacity);
     cursor: not-allowed;
   }
@@ -1274,11 +1275,19 @@
           transparent 0);
       border: 1px solid ButtonBorder;
     }
+    :where(.kar-ui) select:where(:focus),
+    .kar-dropdown:focus {
+      box-shadow: none;
+    }
+    :where(.kar-ui) select:is([aria-invalid=true], :user-invalid, .kar-danger),
+    .kar-dropdown:is([aria-invalid=true], :user-invalid, .kar-danger) {
+      box-shadow: none;
+      border-width: 2px;
+    }
     :where(.kar-ui) select:where(:focus-visible),
     .kar-dropdown:focus-visible {
       outline: var(--kar-focus-ring, 2px solid Highlight);
       outline-offset: var(--kar-focus-offset);
-      box-shadow: none;
     }
     :where(.kar-ui) select:where(:disabled),
     .kar-dropdown:disabled {
@@ -1843,6 +1852,10 @@
       outline: 2px solid Highlight;
       outline-offset: -1px;
     }
+    .kar-radio-card:has(input[type=radio]:focus-visible) {
+      outline: var(--kar-focus-ring, 2px solid Highlight);
+      outline-offset: 2px;
+    }
     .kar-radio-card:has(input[type=radio]:disabled) {
       border-color: GrayText;
     }
@@ -1916,6 +1929,15 @@
     }
     :is(:where(.kar-ui) input:where([type=range]), .kar-input:where([type=range]))::-moz-range-thumb {
       background: CanvasText;
+    }
+    :is(:where(.kar-ui) input:where([type=range]), .kar-input:where([type=range])):disabled {
+      background: GrayText;
+    }
+    :is(:where(.kar-ui) input:where([type=range]), .kar-input:where([type=range])):disabled::-webkit-slider-thumb {
+      background: GrayText;
+    }
+    :is(:where(.kar-ui) input:where([type=range]), .kar-input:where([type=range])):disabled::-moz-range-thumb {
+      background: GrayText;
     }
   }
 }

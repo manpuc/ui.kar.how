@@ -70,6 +70,7 @@
   .kar-button:disabled,
   .kar-button[aria-disabled="true"] {
     --_hover: none;
+    background-image: none;
     opacity: var(--kar-disabled-opacity);
     cursor: not-allowed;
   }

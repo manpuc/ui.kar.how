@@ -81,6 +81,18 @@
       &::-moz-range-thumb {
         background: CanvasText;
       }
+
+      &:disabled {
+        background: GrayText;
+
+        &::-webkit-slider-thumb {
+          background: GrayText;
+        }
+
+        &::-moz-range-thumb {
+          background: GrayText;
+        }
+      }
     }
   }
 }

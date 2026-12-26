@@ -117,7 +117,8 @@
     }
 
     :where(.kar-ui) input:where([type="file"]:focus-visible),
-    .kar-input:where([type="file"]:focus-visible) {
+    .kar-input:where([type="file"]:focus-visible),
+    .kar-input--borderless:where([type="file"]):focus-visible {
       outline: var(--kar-focus-ring, 2px solid Highlight);
       outline-offset: var(--kar-focus-offset);
     }

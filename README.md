@@ -11,7 +11,7 @@ Changes from upstream:
 - Form controls never drop below 1rem, so mobile Safari does not zoom on focus
 
 <!-- bundle-sizes -->
-Core: 9926 bytes · Full: 13071 bytes (gzip -9).
+Core: 9976 bytes · Full: 13115 bytes (gzip -9).
 <!-- /bundle-sizes -->
 
 ## Use

@@ -109,11 +109,21 @@
       border: 1px solid ButtonBorder;
     }
 
+    :where(.kar-ui) select:where(:focus),
+    .kar-dropdown:focus {
+      box-shadow: none;
+    }
+
+    :where(.kar-ui) select:is([aria-invalid="true"], :user-invalid, .kar-danger),
+    .kar-dropdown:is([aria-invalid="true"], :user-invalid, .kar-danger) {
+      box-shadow: none;
+      border-width: 2px;
+    }
+
     :where(.kar-ui) select:where(:focus-visible),
     .kar-dropdown:focus-visible {
       outline: var(--kar-focus-ring, 2px solid Highlight);
       outline-offset: var(--kar-focus-offset);
-      box-shadow: none;
     }
 
     :where(.kar-ui) select:where(:disabled),
